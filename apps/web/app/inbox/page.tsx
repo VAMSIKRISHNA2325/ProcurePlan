@@ -1,0 +1,10 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Shell } from '../../components/shell';
+import { useAuth } from '../../components/auth';
+import { useRecords } from '../../components/data';
+import { command, date } from '../../lib/api';
+import { Empty, ErrorNotice, Icon, Loading, Section } from '../../components/ui';
+function Inbox(){const{identity}=useAuth();const inbox=useRecords('/notifications',identity?.active_membership?.id);const[error,setError]=useState<unknown>(null);const[filter,setFilter]=useState('all');async function read(id:string){try{await command(`/notifications/${id}/read`);await inbox.refresh();}catch(e){setError(e);}}const rows=inbox.rows.filter(n=>filter!=='unread'||!n.read_at);return <><div className="page-heading"><div><span className="eyebrow">Your action inbox</span><h1>Keep the plan moving.</h1><p>Private project updates and decisions that need your attention.</p></div></div><Section title="Project notifications" eyebrow={`${inbox.rows.filter(n=>!n.read_at).length} unread updates`} actions={<div className="segmented"><button className={filter==='all'?'active':''} onClick={()=>setFilter('all')}>All updates</button><button className={filter==='unread'?'active':''} onClick={()=>setFilter('unread')}>Unread</button></div>}><ErrorNotice error={inbox.error||error}/>{inbox.loading?<Loading/>:!rows.length?<Empty title="You're up to date">New approval requests and project changes will arrive here.</Empty>:<div className="notification-list">{rows.map(n=><article key={n.id} className={n.read_at?'':'unread'}><span className="notification-icon"><Icon name="inbox" size={22}/></span><div><strong>{n.title}</strong><small>{date(n.created_at)}{n.read_at?' · Read':' · Unread'}</small><Link className="text-link" href={n.destination||'/workspace'} onClick={()=>{if(!n.read_at)void read(n.id);}}>Open project ↗</Link></div>{!n.read_at&&<button className="button text" onClick={()=>void read(n.id)}>Mark as read</button>}</article>)}</div>}</Section></>;}
+export default function InboxPage(){return <Shell><Inbox/></Shell>;}

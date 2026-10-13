@@ -1,0 +1,92 @@
+{
+  "status": "PASSED",
+  "verified_at": "2026-10-13T21:51:13.987303+00:00",
+  "inventory": {
+    "counts": {
+      "auth_attempts": 89,
+      "organizations": 28,
+      "users": 28,
+      "config_templates": 5,
+      "idempotency": 191,
+      "memberships": 30,
+      "profiles": 22,
+      "projects": 13,
+      "reset_tokens": 0,
+      "audit_logs": 616,
+      "boqs": 8,
+      "documents": 6,
+      "notes": 24,
+      "outbox": 338,
+      "portfolios": 8,
+      "preferences": 13,
+      "schedules": 8,
+      "sessions": 89,
+      "tenders": 7,
+      "bids": 21,
+      "notifications": 543,
+      "purchase_orders": 10,
+      "rfqs": 14,
+      "decision_runs": 52,
+      "deliveries": 7,
+      "invitations": 68,
+      "quotes": 48,
+      "receipts": 16,
+      "awards": 21,
+      "inspections": 16
+    },
+    "documents": [
+      {
+        "id": "8be8e7be-a5d7-4c92-915e-1c844ff997fa",
+        "storage_key": "1982931c-de81-4de0-a5e0-baed696fece9.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      },
+      {
+        "id": "aa7ac7af-3e49-4ddd-a636-dc720667e8a4",
+        "storage_key": "5311950d-2f5a-4ff1-a691-9bce32baad5d.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      },
+      {
+        "id": "d2b6e847-b95b-46db-a43e-f69e212aa8ad",
+        "storage_key": "6bd9dd9f-be67-405d-b3d3-485f94c4d7da.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      },
+      {
+        "id": "d3364c67-1b8e-4d4d-8b21-68520ac37131",
+        "storage_key": "1a6e9d2a-bc3d-4e69-b49b-77cf88f2b357.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      },
+      {
+        "id": "e8ad99ad-f99e-452a-93c0-fdef3a0b7493",
+        "storage_key": "a8ea703d-70df-4039-9270-ce73100fc7aa.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      },
+      {
+        "id": "f4f1cb81-fe0b-4338-a27c-7444e4f084b9",
+        "storage_key": "79700209-3fad-4314-9be7-4222dea79d53.pdf",
+        "size": 61,
+        "sha256": "e2b7c2702dcd30a2beb8eeef2402bd29f9cc8b3bf4e148b4e4f6f589bcf4a777"
+      }
+    ]
+  },
+  "historical_run_id": "ae02e07d-0cf5-446a-8a87-80e72cc1fed2",
+  "historical_input_and_result_match": true,
+  "access_checks": {
+    "other_customer_project": 404,
+    "supplier_competitor_quote": 403,
+    "authorized_private_download": 200,
+    "other_customer_download": "denied",
+    "revoked_session": 401
+  },
+  "transport": "Restored PostgreSQL and restored private files with authoritative ASGI application; in-process HTTP",
+  "backup_seconds": 8.247690600008355,
+  "restore_seconds": 1.0829335000016727,
+  "verification_seconds": 6.35871380000026,
+  "backup_manifest_hashes_verified": true,
+  "target_database": "procureplan_restore_20261013t215019z_disposable",
+  "checkpoint": "API and worker stopped; matching PostgreSQL dump and private evidence manifest"
+}

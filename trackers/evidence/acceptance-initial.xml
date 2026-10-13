@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="1" tests="3" time="126.370" timestamp="2026-10-14T02:55:03.616544+05:30" hostname="VAMSI"><testcase classname="tests.integration.test_acceptance" name="test_postgresql_academic_acceptance_journey" file="tests\integration\test_acceptance.py" line="220" time="5.018"><error message="failed on setup with &quot;sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected&#10;DETAIL:  Process 19455 waits for AccessExclusiveLock on relation 17092 of database 16389; blocked by process 19034.&#10;Process 19034 waits for RowExclusiveLock on relation 17110 of database 16389; blocked by process 19455.&#10;HINT:  See server log for query details.&#10;[SQL: TRUNCATE &quot;inspections&quot;,&quot;awards&quot;,&quot;receipts&quot;,&quot;quotes&quot;,&quot;invitations&quot;,&quot;deliveries&quot;,&quot;decision_runs&quot;,&quot;rfqs&quot;,&quot;purchase_orders&quot;,&quot;notifications&quot;,&quot;bids&quot;,&quot;tenders&quot;,&quot;sessions&quot;,&quot;schedules&quot;,&quot;preferences&quot;,&quot;portfolios&quot;,&quot;outbox&quot;,&quot;notes&quot;,&quot;documents&quot;,&quot;boqs&quot;,&quot;audit_logs&quot;,&quot;reset_tokens&quot;,&quot;projects&quot;,&quot;profiles&quot;,&quot;memberships&quot;,&quot;idempotency&quot;,&quot;config_templates&quot;,&quot;users&quot;,&quot;organizations&quot;,&quot;auth_attempts&quot; CASCADE]&#10;(Background on this error at: https://sqlalche.me/e/20/e3q8)&quot;">self = &lt;sqlalchemy.engine.base.Connection object at 0x000002A2E0152E90&gt;
+dialect = &lt;sqlalchemy.dialects.postgresql.psycopg.PGDialect_psycopg object at 0x000002A2E04C8D70&gt;
+context = &lt;sqlalchemy.dialects.postgresql.psycopg.PGExecutionContext_psycopg object at 0x000002A2E0B99480&gt;
+statement = &lt;sqlalchemy.dialects.postgresql.psycopg.PGCompiler_psycopg object at 0x000002A2E0B59E50&gt;
+parameters = [{}]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -&gt; CursorResult[Any]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        if self._has_events or self.engine._has_events:
+            for fn in self.dispatch.before_cursor_execute:
+                str_statement, effective_parameters = fn(
+                    self,
+                    cursor,
+                    str_statement,
+                    effective_parameters,
+                    context,
+                    context.executemany,
+                )
+    
+        if self._echo:
+            self._log_info(str_statement)
+    
+            stats = context._get_cache_stats()
+    
+            if not self.engine.hide_parameters:
+                self._log_info(
+                    "[%s] %r",
+                    stats,
+                    sql_util._repr_params(
+                        effective_parameters,
+                        batches=10,
+                        ismulti=context.executemany,
+                    ),
+                )
+            else:
+                self._log_info(
+                    "[%s] [SQL parameters hidden due to hide_parameters=True]",
+                    stats,
+                )
+    
+        evt_handled: bool = False
+        try:
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+&gt;                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=55432 user=procureplan database=procureplan_test) at 0x2a2e08c7dd0&gt;
+query = 'TRUNCATE "inspections","awards","receipts","quotes","invitations","deliveries","decision_runs","rfqs","purchase_order...","projects","profiles","memberships","idempotency","config_templates","users","organizations","auth_attempts" CASCADE'
+params = {}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           psycopg.errors.DeadlockDetected: deadlock detected
+E           DETAIL:  Process 19455 waits for AccessExclusiveLock on relation 17092 of database 16389; blocked by process 19034.
+E           Process 19034 waits for RowExclusiveLock on relation 17110 of database 16389; blocked by process 19455.
+E           HINT:  See server log for query details.
+
+.venv\Lib\site-packages\psycopg\cursor.py:117: DeadlockDetected
+
+The above exception was the direct cause of the following exception:
+
+database = Engine(postgresql+psycopg://procureplan:***@127.0.0.1:55432/procureplan_test)
+
+    @pytest.fixture
+    def dataset(database):
+        from sqlalchemy import text
+        from sqlalchemy.orm import Session
+        from app.models import Base
+        from scripts.seed import seed
+    
+        tables = ",".join(f'"{table.name}"' for table in reversed(Base.metadata.sorted_tables))
+        with database.begin() as connection:
+&gt;           connection.execute(text(f"TRUNCATE {tables} CASCADE"))
+
+tests\conftest.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;psycopg.Cursor [closed] [IDLE] (host=127.0.0.1 port=55432 user=procureplan database=procureplan_test) at 0x2a2e08c7dd0&gt;
+query = 'TRUNCATE "inspections","awards","receipts","quotes","invitations","deliveries","decision_runs","rfqs","purchase_order...","projects","profiles","memberships","idempotency","config_templates","users","organizations","auth_attempts" CASCADE'
+params = {}, prepare = None, binary = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool | None = None,
+    ) -&gt; Self:
+        """
+        Execute a query or command to the database.
+        """
+        try:
+            with self._conn.lock:
+                self._conn.wait(
+                    self._execute_gen(query, params, prepare=prepare, binary=binary)
+                )
+        except e._NO_TRACEBACK as ex:
+&gt;           raise ex.with_traceback(None)
+E           sqlalchemy.exc.OperationalError: (psycopg.errors.DeadlockDetected) deadlock detected
+E           DETAIL:  Process 19455 waits for AccessExclusiveLock on relation 17092 of database 16389; blocked by process 19034.
+E           Process 19034 waits for RowExclusiveLock on relation 17110 of database 16389; blocked by process 19455.
+E           HINT:  See server log for query details.
+E           [SQL: TRUNCATE "inspections","awards","receipts","quotes","invitations","deliveries","decision_runs","rfqs","purchase_orders","notifications","bids","tenders","sessions","schedules","preferences","portfolios","outbox","notes","documents","boqs","audit_logs","reset_tokens","projects","profiles","memberships","idempotency","config_templates","users","organizations","auth_attempts" CASCADE]
+E           (Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+.venv\Lib\site-packages\psycopg\cursor.py:117: OperationalError</error></testcase><testcase classname="tests.e2e.test_workspaces" name="test_live_postgresql_role_browser_journey" file="tests\e2e\test_workspaces.py" line="234" time="118.428" /><testcase classname="tests.e2e.test_workspaces" name="test_live_readonly_visual_contrast" file="tests\e2e\test_workspaces.py" line="265" time="0.002"><skipped type="pytest.skip" message="Opt-in only: set PROCUREPLAN_BROWSER_VISUAL_CHECKS=1 after a successful live journey">D:\CREATIONS\ProcurePlan\tests\e2e\test_workspaces.py:269: Opt-in only: set PROCUREPLAN_BROWSER_VISUAL_CHECKS=1 after a successful live journey</skipped></testcase></testsuite></testsuites>

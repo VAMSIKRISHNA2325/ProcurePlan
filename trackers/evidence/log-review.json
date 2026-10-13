@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "services": [
+    "api",
+    "worker",
+    "proxy"
+  ],
+  "reviewed_tail_lines": 250,
+  "database_secret_found": false,
+  "demo_password_found": false,
+  "query_strings_not_logged": "Nginx uses method+URI without args, tokens, cookies or bodies",
+  "log_sha256": "cb532160d1331c72bb095f459eeb4e4457b2e9762962db83a609a1d0fc4c73b8",
+  "limitations": "Bounded current-log review, not a guarantee about future events; PostgreSQL operator logs and backups remain private"
+}

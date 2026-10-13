@@ -1,0 +1,13 @@
+.venv/
+.runtime/
+node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.env
+test-results/
+playwright-report/
+coverage/
+*.log

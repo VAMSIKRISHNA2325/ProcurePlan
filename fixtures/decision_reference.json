@@ -1,0 +1,83 @@
+{
+  "artifact_version": 1,
+  "algorithm_version": "procureplan-1",
+  "simulated": true,
+  "evidence_type": "Independent hand-worked reference expectations, not execution evidence",
+  "source": "docs/CALCULATION_FIXTURES.md; PRD sections 10.1–10.10",
+  "tolerance": {"float_absolute": 1e-9, "money": "Exact Decimal equality after half-up line rounding to INR 0.01"},
+  "factor_rating": {
+    "criteria": [
+      {"id": "experience", "weight": 0.6, "direction": "benefit"},
+      {"id": "lead", "weight": 0.4, "direction": "cost"}
+    ],
+    "alternatives": [
+      {"id": "A", "eligible": true, "values": {"experience": 100, "lead": 10}},
+      {"id": "B", "eligible": true, "values": {"experience": 80, "lead": 20}},
+      {"id": "C", "eligible": false, "values": {"experience": 1000, "lead": 1}}
+    ],
+    "expected": {"normalized": {"A": [100, 100], "B": [80, 50]}, "scores": {"A": 100, "B": 68}, "cohort": ["A", "B"]},
+    "reasoning": "Exclude C first. Eligible max experience=100 and min lead=10. B: 0.6*(80/100*100)+0.4*(10/20*100)=68."
+  },
+  "tender": {
+    "inputs": [
+      {"id": "A", "quoted_total": "10000000.00", "technical_score": 80, "compliant": true},
+      {"id": "B", "quoted_total": "11000000.00", "technical_score": 90, "compliant": true},
+      {"id": "C", "quoted_total": "1.00", "technical_score": 65, "compliant": true}
+    ],
+    "expected": {"ranking": ["B", "A"], "commercial": {"A": 100, "B": 90.9090909090909}, "final": {"A": 86, "B": 90.27272727272727}},
+    "reasoning": "C fails technical threshold 70 and never determines lowest compliant cost. B commercial=100*(10/11); B final=0.7*90+0.3*(1000/11). Factor scores are absent.",
+    "scope_adjustment": {"quoted": "10000000.00", "reviewer_evidenced_adjustment": "200000.00", "evaluated": "10200000.00", "lower_spec_still_noncompliant": true}
+  },
+  "ahp": {
+    "consistent": {"matrix": [[1, 2, 4], [0.5, 1, 2], [0.25, 0.5, 1]], "weights": [0.5714285714285714, 0.2857142857142857, 0.14285714285714285], "lambda_max": 3, "ci": 0, "cr": 0},
+    "inconsistent": {"matrix": [[1, 5, 9], [0.2, 1, 7], [0.1111111111111111, 0.14285714285714285, 1]], "cr": 0.17971427575388504, "acceptable": false},
+    "reasoning": "Consistent matrix ratios correspond to weights 4:2:1. For inconsistent reciprocal 3x3 set r=35/9; lambda=1+cuberoot(r)+cuberoot(1/r), CI=(lambda-3)/2, CR=CI/0.58.",
+    "global": {"customer_supplier_groups": {"cost": 0.3, "quality": 0.4, "schedule": 0.2, "risk": 0.1}, "quality_leaf_weights": [0.22857142857142856, 0.11428571428571428, 0.05714285714285714], "total": 1},
+    "boundary_diagnostics": [{"cr": 0.1, "acceptable": true}, {"cr": 0.1000001, "acceptable": false}],
+    "boundary_disclosure": "These diagnostics test approval independently; neither is claimed to originate from a scale-valid comparison matrix."
+  },
+  "topsis": {
+    "alternatives": [{"id": "A", "values": {"price": 100, "lead": 10}}, {"id": "B", "values": {"price": 200, "lead": 20}}],
+    "criteria": [{"id": "price", "weight": 0.5, "direction": "cost"}, {"id": "lead", "weight": 0.5, "direction": "cost"}],
+    "expected": {"closeness": {"A": 1, "B": 0}, "normalized_rows": [[0.4472135954999579, 0.4472135954999579], [0.8944271909999159, 0.8944271909999159]]},
+    "reasoning": "Each column has the ratio 1:2, so normalized rows are 1/sqrt(5) and 2/sqrt(5). A is the cost ideal in both criteria: Splus(A)=0 and Sminus(B)=0.",
+    "edge_policy": {"identical_closeness": 0.5, "sole_closeness": 0.5, "sole_requires_disclosure": true, "empty_blocks": true, "zero_norm_column_distance": 0}
+  },
+  "portfolio": {
+    "offers": [
+      {"id": "P1A", "package_id": "P1", "supplier_id": "A", "score": 0.9, "cost": "100.00", "quantity": 1, "capacity_key": "A"},
+      {"id": "P1B", "package_id": "P1", "supplier_id": "B", "score": 0.8, "cost": "90.00", "quantity": 1, "capacity_key": "B"},
+      {"id": "P2A", "package_id": "P2", "supplier_id": "A", "score": 0.7, "cost": "100.00", "quantity": 1, "capacity_key": "A"},
+      {"id": "P2B", "package_id": "P2", "supplier_id": "B", "score": 0.95, "cost": "120.00", "quantity": 1, "capacity_key": "B"}
+    ],
+    "independent_enumeration": [
+      {"choice": ["P1A", "P2A"], "score": 1.6, "cost": "200.00", "supplier_count": 1},
+      {"choice": ["P1A", "P2B"], "score": 1.85, "cost": "220.00", "supplier_count": 2},
+      {"choice": ["P1B", "P2A"], "score": 1.5, "cost": "190.00", "supplier_count": 2},
+      {"choice": ["P1B", "P2B"], "score": 1.75, "cost": "210.00", "supplier_count": 1}
+    ],
+    "expected_cases": [
+      {"budget": "220.00", "supplier_limit": 2, "choice": ["P1A", "P2B"]},
+      {"budget": "210.00", "supplier_limit": 1, "choice": ["P1B", "P2B"]},
+      {"budget": "205.00", "supplier_limit": 1, "choice": ["P1A", "P2A"]},
+      {"budget": "190.00", "supplier_limit": 1, "status": "INFEASIBLE"},
+      {"budget": "210.00", "supplier_limit": 1, "capacities": {"A": 2, "B": 2}, "reservations": {"B": 1}, "choice": ["P1A", "P2A"]}
+    ],
+    "reasoning": "Enumerate the Cartesian product of two offers in each of two packages, then discard combinations violating budget, supplier count or aggregate shared capacity. Select maximum summed closeness, then cost/count/stable IDs.",
+    "eight_package_case": {"initial_winners": ["A", "B", "C", "D", "E", "F", "A", "B"], "initial_scores": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9], "four_supplier_choices": ["A", "B", "C", "D", "C", "D", "A", "B"], "four_supplier_scores": [0.9, 0.9, 0.9, 0.9, 0.85, 0.85, 0.9, 0.9], "cost_each": "100.00", "expected_total_cost": "800.00", "expected_score": 7.1, "reasoning": "Only P5 and P6 have alternate offers; replacing E and F with C and D loses 0.05 twice. Six base winners become four suppliers; 8*0.9-2*0.05=7.1."}
+  },
+  "schedule": {
+    "inputs": {"early_start": 100, "staging": 2, "lead": 30, "safety": 3, "approval": 4},
+    "expected": {"required_on_site": 98, "latest_release": 65, "latest_initiation": 61, "latest_po_date": 61, "slack_at_day60": 1, "slack_at_day61": 0, "slack_at_day62": -1},
+    "reasoning": "ROS=100-2=98; release=98-30-3=65; initiation=65-4=61. A predecessor shift of 10 days changes affected successor forecasts by 10 days; released commitments stay frozen. A commissioning target changes variance only."
+  },
+  "performance": {
+    "inputs": {"planned": 100, "due_date": 10, "received_date": 11, "received": 60, "accepted": 50, "rejected": 10, "inspection_finalized": true},
+    "expected": {"pending": 0, "original_outstanding": 40, "replacement_obligation": 10, "qar": 83.33333333333333, "otd": 0, "due_tranches": 1},
+    "reasoning": "60=50+10+0; original balance 100-60=40. Rejected 10 creates a separate replacement obligation. Finalized QAR=50/60*100; late incomplete tranche is 0 on-time out of 1 due commitment.",
+    "price_accuracy": [{"quoted": "100", "final": "110", "raw": 90, "bounded": 90}, {"quoted": "100", "final": "250", "raw": -50, "bounded": 0}, {"quoted": "0", "final": "110", "available": false}],
+    "zero_denominator": null,
+    "missing_reliability_component": "Incomplete index, not an invented score"
+  },
+  "budget": {"project_budget": "1000.00", "fee": "100.00", "works": "200.00", "contingency": "50.00", "other_commitments": "150.00", "expected_available_procurement_budget": "500.00", "reasoning": "1000-100-200-50-150=500. Provisional material estimates do not enter this reconciliation because final commitments replace them."}
+}

@@ -1,0 +1,191 @@
+{
+  "manifest_version": 1,
+  "project": "ProcurePlan Solar",
+  "application_version": "0.1.0",
+  "assembled_at_utc": "2026-10-13T21:14:53.586420+00:00",
+  "status": "WORKING_TREE_ASSEMBLY_NOT_A_RELEASE",
+  "git": {
+    "base_commit": "23ef93ad6808f32968677e2c21aaede8cfa356a4",
+    "source_revision": null,
+    "note": "Base commit does not identify the uncommitted implementation. Capture the final tested release revision separately."
+  },
+  "runtime_configuration": {
+    "python": "3.13.14",
+    "python_constraint": ">=3.13,<3.14",
+    "uv": "0.11.26",
+    "node_container_and_ci": "24.21.0",
+    "node_constraint": ">=24 <25",
+    "postgresql": "17.11",
+    "frontend_build": "npm run build --prefix apps/web (next build --webpack)",
+    "frontend_output": "standalone"
+  },
+  "observed_local_tools": {
+    "inspection_only": true,
+    "python": "3.13.14",
+    "uv": "uv 0.11.26 (396ef7ce4 2026-06-30 x86_64-pc-windows-msvc)",
+    "node": "v24.13.1",
+    "npm": "11.8.0",
+    "platform": "win32",
+    "note": "Tool version output is not compatibility, test, build, deployment or release evidence."
+  },
+  "declared_dependencies": {
+    "python_runtime": [
+      "fastapi==0.143.0",
+      "uvicorn==0.54.0",
+      "sqlalchemy==2.0.52",
+      "alembic==1.20.0",
+      "psycopg[binary]==3.3.6",
+      "pydantic-settings==2.15.0",
+      "argon2-cffi==25.1.0",
+      "python-multipart==0.0.32",
+      "numpy==2.5.4",
+      "ortools==9.15.6755"
+    ],
+    "python_development": [
+      "pytest==9.1.1",
+      "httpx==0.28.1",
+      "playwright==1.63.0",
+      "ruff==0.17.0"
+    ],
+    "web_runtime": {
+      "next": "16.4.0",
+      "react": "19.3.0",
+      "react-dom": "19.3.0"
+    },
+    "web_development": {
+      "typescript": "5.9.3",
+      "@types/node": "24.10.1",
+      "@types/react": "19.2.7",
+      "@types/react-dom": "19.2.3"
+    },
+    "transitive_sources": [
+      "uv.lock",
+      "requirements.lock",
+      "apps/web/package-lock.json"
+    ]
+  },
+  "configured_container_images": {
+    "api_base": "python:3.13.14-slim-bookworm@sha256:67a1e1f215ccda113cfc024e8639049257e88f273898f595b61476d128d387e8",
+    "web_build_and_runtime_base": "node:24.21.0-trixie-slim@sha256:8ec5d7557396cfe32d21c3f9c13072355ceab22b584578ca4bb28af31120cffe",
+    "postgresql": "postgres:17.11-bookworm@sha256:639ab7ceb90e13123085b741fb31ef493fba25463002f6da665352e7b534b652",
+    "proxy": "nginx:1.28.2-alpine@sha256:5b4900b042ccfa8b0a73df622c3a60f2322faeb2be800cbee5aa7b44d241649e"
+  },
+  "final_application_images": {
+    "api_digest": null,
+    "web_digest": null,
+    "status": "NOT_CAPTURED_FOR_FINAL_RELEASE"
+  },
+  "calculations": {
+    "algorithm_version": "procureplan-1",
+    "study_version": "procureplan-study-1",
+    "float_reference_tolerance": 1e-09,
+    "money": "Decimal, INR, 2 decimal places, ROUND_HALF_UP",
+    "data_classification": "SIMULATED_ACADEMIC",
+    "independent_reference": "fixtures/decision_reference.json"
+  },
+  "schema": {
+    "configured_head": "0004_notes",
+    "revision_chain": [
+      "d48effb319b7",
+      "0002_immutable",
+      "0003_outbox",
+      "0004_notes"
+    ],
+    "applied_to_final_release_database": "NOT_ASSERTED_BY_THIS_MANIFEST"
+  },
+  "ci": {
+    "workflow": ".github/workflows/ci.yml",
+    "status": "CONFIGURED_EXECUTION_NOT_ASSERTED",
+    "runner": "ubuntu-24.04",
+    "automatic_checks": [
+      "locked installs",
+      "Ruff",
+      "TypeScript",
+      "Next.js production build",
+      "PostgreSQL migrations",
+      "unit tests",
+      "PostgreSQL integration tests including AS-01 through AS-15"
+    ],
+    "browser": "workflow_dispatch browser_journey=true; isolated seeded app DB, separate pytest control DB, actual API/worker/production web, separate Chromium role contexts",
+    "publishes_or_deploys": false,
+    "action_pins": {
+      "actions/checkout": {
+        "version": "v7.0.1",
+        "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "source": "https://github.com/actions/checkout/releases/tag/v7.0.1"
+      },
+      "astral-sh/setup-uv": {
+        "version": "v10.3.0",
+        "commit": "1c37ad07a6a961277cf70c0d37d6f313000f5884",
+        "source": "https://github.com/astral-sh/setup-uv/releases/tag/v10.3.0"
+      },
+      "actions/setup-node": {
+        "version": "v7.1.0",
+        "commit": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+        "source": "https://github.com/actions/setup-node/releases/tag/v7.1.0"
+      },
+      "actions/upload-artifact": {
+        "version": "v7.0.2",
+        "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "source": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2"
+      }
+    }
+  },
+  "release_gates": {
+    "final_consolidated_suite": "PENDING_FINAL_EVIDENCE",
+    "fresh_checkout_and_compose_smoke": "PENDING_FINAL_EVIDENCE",
+    "restart_and_isolated_database_files_restore": "PENDING_FINAL_EVIDENCE",
+    "requirements_and_accessibility_performance_reconciliation": "PENDING_FINAL_EVIDENCE",
+    "ci_execution": "PENDING",
+    "hosted_release": "PENDING_NAMED_TARGET_AND_AUTHORIZATION",
+    "participant_usability": "NOT_MEASURED",
+    "field_savings_and_engineering_results": "NOT_MEASURED",
+    "authority": [
+      "trackers/TEST_EVIDENCE.md",
+      "docs/REQUIREMENTS_TRACEABILITY.csv",
+      "docs/RELEASE_CHECKLIST.md"
+    ]
+  },
+  "file_hashes": {
+    "algorithm": "SHA-256",
+    "scope": "Selected exact working-tree file bytes; regenerate after changes. The manifest is excluded from its own hashes.",
+    "sha256": {
+      ".python-version": "f8faecf2505680716c6279bf2cdec3d5a5ba2ba852f0d7df45d51ac1ce8d9ade",
+      "pyproject.toml": "0d77b9ad9596de971e3ab32e1abb302ad3bcc87a6cd1db95ad5c543bf4400cec",
+      "uv.lock": "bc004f6d9df8bb6be348512285b22d3f5ca30c2b13148afa09f9d4e3258a9d22",
+      "requirements.lock": "f9e8d53fbee28377f38e18848f433ec1b5948202bc0c5c5ec4322a81ed2e6756",
+      "apps/web/package.json": "c2435276521a34e94c7081500822efd002912ff3f959accf5d07f3c45f36b1e5",
+      "apps/web/package-lock.json": "207b32086f2d26f7699df9ca6f7004eb59534a45b0239c74ffcae3ae679f2289",
+      "apps/web/next.config.ts": "4d8069392fc87f0ceb569ceffa025797764cf5144587ece083fa1e7f8588ce60",
+      "infra/compose.yml": "454dec41ffc73b5e0b81611e4fd617ec9a06efc8292de572927de2984720a494",
+      "infra/api.Dockerfile": "8d077f3b8e5c95960ee205b2abe14ab7be9dd77ac0afff09fe29305048629455",
+      "infra/web.Dockerfile": "8fa911336fbb4e151b2ffb9c895d5bf05fa1932d32e790867b15a5f84048d63c",
+      "infra/nginx.conf": "d2eb0bd7bf804be418574cb8ce4a29ecdd337c395bcde71e6309799aa44feebe",
+      "scripts/dev.py": "bebf1f4241d8c4788d92aec4b7a652428f0fd50e1de07e23ccbf57ab7103ebc3",
+      "scripts/admin_operator.py": "61ca94ae0e481a71eccf1d29f8f5b8c9eec838c4c26aac3b3c59d977c992cf10",
+      "scripts/seed.py": "58a45bd7233af5f6ef5e345936e9120b239a2d02871bbe40d49a801c4ee77041",
+      "fixtures/decision_reference.json": "67b3cf66f7e4df58e356689840e8b1fb653b73bc3c25587ec3a89461abae2603",
+      "docs/source/ProcurePlan_Solar_PRD_v1.0.docx": "61b278baa95d185ae59d12fad508753bb49d595e73f953dd84096460d1781ab6",
+      "docs/source/PRD_TEXT.txt": "7575bac7d912c36466a791467280d92558528b3e19a167c45aaf9e2c81a6afa6",
+      "docs/CALCULATION_SPEC.md": "38362b5339666bb3a2316781ae626c22b288f24fc7d698a7ddb9e3123c3cbaa4",
+      "docs/CALCULATION_FIXTURES.md": "3fbd515f7fa05062288d513a73e5dc2dc8012917dd035ac95500b2c188fcda27",
+      "docs/OPERATOR_GUIDE.md": "7a3f70651f4f44cc92a455ea08d649a9aaba6c29291953671ec963ed2286d64f",
+      "docs/USER_GUIDE.md": "272d9dac3ca50a95b3702dce090a5195ce923fd1897470f3b61af0f101913def",
+      "docs/DEMO_SCRIPT.md": "b94fdc5f16bf48f2f7f3110fc48556035735cf70c9b83fb241e94ede449828ed",
+      "docs/LIMITATIONS.md": "c04796c8824a95f6472a32a9206bca54569061c38eed282acd4a6e550b9f312a",
+      ".github/workflows/ci.yml": "20890f909232ee70a5abe25b510d1cd38498f20e113137950e83d697e54850f9",
+      "apps/api/alembic/versions/0002_immutable_evidence.py": "9bf756417cfd0c85d2bcf1a751537dcd36927061d18678407c5ce343c7adfa58",
+      "apps/api/alembic/versions/0003_outbox_deadline_keys.py": "25f2f31b27f4fd4d538f4a7bfa0af9549a8640ed40a2b1284fda931969b6688b",
+      "apps/api/alembic/versions/0004_frozen_notes.py": "537e1a9ad1375bf3a39b89f25787d08bfdc06a23bcb6001e791d39b7c6668776",
+      "apps/api/alembic/versions/d48effb319b7_initial_relational_domain_and_decision_.py": "9e4b876301af4a9edf0750b2aa6170ec0f5d53a7e25b5cc60cac2c293d5e2404"
+    }
+  },
+  "private_artifacts_excluded": [
+    ".env",
+    ".runtime/demo-credentials.json",
+    ".runtime/reset-links",
+    "database dumps",
+    "private uploads",
+    "session tokens"
+  ]
+}

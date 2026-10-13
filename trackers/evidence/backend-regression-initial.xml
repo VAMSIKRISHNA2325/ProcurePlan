@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="132" time="108.345" timestamp="2026-10-14T02:46:43.895551+05:30" hostname="VAMSI"><testcase classname="tests.unit.test_decisions" name="test_eligibility_retains_every_failure_and_excludes_before_ranking" file="tests\unit\test_decisions.py" line="44" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_eligibility_capacity_requires_same_dimensions_and_current_certificate" file="tests\unit\test_decisions.py" line="84" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_eligibility_mandatory_warranty_date_and_custom_rules" file="tests\unit\test_decisions.py" line="99" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_hand_calculation_and_ineligible_denominator" file="tests\unit\test_decisions.py" line="112" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_all_zero_missing_history_and_fixed_rubric" file="tests\unit\test_decisions.py" line="127" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_invalid_cost[0]" file="tests\unit\test_decisions.py" line="139" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_invalid_cost[-1]" file="tests\unit\test_decisions.py" line="139" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_invalid_cost[nan]" file="tests\unit\test_decisions.py" line="139" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_invalid_cost[inf]" file="tests\unit\test_decisions.py" line="139" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_invalid_cost[None]" file="tests\unit\test_decisions.py" line="139" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_factor_ties_use_shared_rank_and_stable_id_presentation" file="tests\unit\test_decisions.py" line="145" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_factor_finite_large_values_do_not_overflow_normalization" file="tests\unit\test_decisions.py" line="150" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_tender_independent_technical_commercial_expectations" file="tests\unit\test_decisions.py" line="155" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_tender_scope_adjustment_does_not_cure_lower_specification" file="tests\unit\test_decisions.py" line="169" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_tender_weighted_rubric_omission_and_decimal_half_up" file="tests\unit\test_decisions.py" line="193" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_tender_rejects_missing_evidence_and_double_adjustment[adjustments0]" file="tests\unit\test_decisions.py" line="213" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_tender_rejects_missing_evidence_and_double_adjustment[adjustments1]" file="tests\unit\test_decisions.py" line="213" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_customer_mapping_renormalizes_five_to_four_and_freezes_approval_version" file="tests\unit\test_decisions.py" line="227" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_ahp_geometric_mean_weights_and_independent_eigenvalue" file="tests\unit\test_decisions.py" line="238" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_inconsistent_reference_and_no_display_rounding_approval" file="tests\unit\test_decisions.py" line="247" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_trivial_consistency_not_applicable[matrix0-expected0]" file="tests\unit\test_decisions.py" line="258" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_trivial_consistency_not_applicable[matrix1-expected1]" file="tests\unit\test_decisions.py" line="258" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix0]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix1]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix2]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix3]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix4]" file="tests\unit\test_decisions.py" line="265" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix5]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix6]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix7]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix8]" file="tests\unit\test_decisions.py" line="265" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_ahp_invalid_comparisons[matrix9]" file="tests\unit\test_decisions.py" line="265" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_global_ahp_preserves_customer_group_totals_and_six_leaf_inconsistency" file="tests\unit\test_decisions.py" line="294" time="0.002" /><testcase classname="tests.unit.test_decisions" name="test_global_ahp_list_input_and_group_mismatch" file="tests\unit\test_decisions.py" line="306" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_calculation_outputs_do_not_share_mutable_source_snapshots" file="tests\unit\test_decisions.py" line="313" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_hand_worked_cost_reference_complete_intermediates_and_versions" file="tests\unit\test_decisions.py" line="327" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_benefit_reversal_insertion_order_and_zero_column" file="tests\unit\test_decisions.py" line="348" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_mixed_cost_benefit_tradeoff_has_independent_analytic_expectation" file="tests\unit\test_decisions.py" line="357" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_large_finite_values_remain_json_safe" file="tests\unit\test_decisions.py" line="373" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_excludes_nonawardable_quote_versions[eligible]" file="tests\unit\test_decisions.py" line="379" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_excludes_nonawardable_quote_versions[current]" file="tests\unit\test_decisions.py" line="379" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_excludes_nonawardable_quote_versions[comparable]" file="tests\unit\test_decisions.py" line="379" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_excludes_nonawardable_quote_versions[unexpired]" file="tests\unit\test_decisions.py" line="379" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_identical_alternatives_share_half_and_require_choice" file="tests\unit\test_decisions.py" line="386" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_rejects_negative_nonfinite_and_missing_criteria[-1]" file="tests\unit\test_decisions.py" line="394" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_topsis_rejects_negative_nonfinite_and_missing_criteria[nan]" file="tests\unit\test_decisions.py" line="394" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_topsis_rejects_negative_nonfinite_and_missing_criteria[inf]" file="tests\unit\test_decisions.py" line="394" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_topsis_rejects_negative_nonfinite_and_missing_criteria[None]" file="tests\unit\test_decisions.py" line="394" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_solver_matches_four_combination_reference[220-2-expected0-1.85-220.00]" file="tests\unit\test_decisions.py" line="467" time="0.040" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_solver_matches_four_combination_reference[210-1-expected1-1.75-210.00]" file="tests\unit\test_decisions.py" line="467" time="0.015" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_solver_matches_four_combination_reference[205-1-expected2-1.6-200.00]" file="tests\unit\test_decisions.py" line="467" time="0.017" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_solver_matches_four_combination_reference[190-1-None-None-None]" file="tests\unit\test_decisions.py" line="467" time="0.008" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_shared_capacity_and_existing_reservations" file="tests\unit\test_decisions.py" line="490" time="0.022" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_manual_guardrails_coordination_and_score_penalty_are_distinct" file="tests\unit\test_decisions.py" line="501" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_gamma_sensitivity_and_stable_tie_objectives" file="tests\unit\test_decisions.py" line="510" time="0.088" /><testcase classname="tests.unit.test_decisions" name="test_eight_packages_six_initial_winners_have_feasible_four_supplier_alternative" file="tests\unit\test_decisions.py" line="524" time="0.020" /><testcase classname="tests.unit.test_decisions" name="test_portfolio_ineligible_missing_assignment_and_capacity_dimension_errors" file="tests\unit\test_decisions.py" line="544" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_solver_feasible_but_unproven_status_never_claims_optimal" file="tests\unit\test_decisions.py" line="554" time="0.015" /><testcase classname="tests.unit.test_decisions" name="test_procurement_budget_excludes_provisional_material_double_counting" file="tests\unit\test_decisions.py" line="576" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_procurement_dates_integer_reference[60-1]" file="tests\unit\test_decisions.py" line="583" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_procurement_dates_integer_reference[61-0]" file="tests\unit\test_decisions.py" line="583" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_procurement_dates_integer_reference[62--1]" file="tests\unit\test_decisions.py" line="583" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_schedule_dag_successor_shift_keeps_frozen_commitment_and_target_independent" file="tests\unit\test_decisions.py" line="590" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_schedule_calendar_dates_lag_and_earliest_multi_activity_requirement" file="tests\unit\test_decisions.py" line="614" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities0]" file="tests\unit\test_decisions.py" line="635" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities1]" file="tests\unit\test_decisions.py" line="635" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities2]" file="tests\unit\test_decisions.py" line="635" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities3]" file="tests\unit\test_decisions.py" line="635" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities4]" file="tests\unit\test_decisions.py" line="635" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_schedule_rejects_invalid_networks[activities5]" file="tests\unit\test_decisions.py" line="635" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_receipt_kpi_independent_reference_and_duplicate_evidence" file="tests\unit\test_decisions.py" line="663" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_kpi_cohorts_include_overdue_undelivered_and_finalized_only" file="tests\unit\test_decisions.py" line="677" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_replacement_receipt_separate_from_unreceived_original_quantity" file="tests\unit\test_decisions.py" line="702" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_replacement_receipt_cannot_exceed_or_invent_rejected_obligation" file="tests\unit\test_decisions.py" line="722" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_receipt_overreceipt_and_inspection_reconciliation_rejected[receipt0]" file="tests\unit\test_decisions.py" line="740" time="0.001" /><testcase classname="tests.unit.test_decisions" name="test_receipt_overreceipt_and_inspection_reconciliation_rejected[receipt1]" file="tests\unit\test_decisions.py" line="740" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_receipt_overreceipt_and_inspection_reconciliation_rejected[receipt2]" file="tests\unit\test_decisions.py" line="740" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_future_receipts_and_conflicting_duplicate_evidence" file="tests\unit\test_decisions.py" line="753" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_price_accuracy_keeps_raw_negative_and_bounded_reliability_component" file="tests\unit\test_decisions.py" line="764" time="0.000" /><testcase classname="tests.unit.test_decisions" name="test_canonical_source_hash_and_tolerant_replay_keep_money_exact" file="tests\unit\test_decisions.py" line="776" time="0.000" /><testcase classname="tests.unit.test_dev" name="test_destructive_target_requires_acknowledgement_and_disposable_database" file="tests\unit\test_dev.py" line="4" time="0.001" /><testcase classname="tests.unit.test_study" name="test_supplier_price_and_multicriteria_can_differ_without_reviving_ineligible_quote" file="tests\unit\test_study.py" line="55" time="0.004" /><testcase classname="tests.unit.test_study" name="test_direct_additive_hand_formula_and_real_sensitivity_rank_change" file="tests\unit\test_study.py" line="71" time="0.004" /><testcase classname="tests.unit.test_study" name="test_group_scenarios_preserve_local_ahp_leaf_proportions" file="tests\unit\test_study.py" line="103" time="0.007" /><testcase classname="tests.unit.test_study" name="test_constant_zero_criterion_is_disclosed_and_exact_money_is_not_lost" file="tests\unit\test_study.py" line="153" time="0.002" /><testcase classname="tests.unit.test_study" name="test_tender_price_comparison_never_double_counts_factor_or_resurrects_noncompliance" file="tests\unit\test_study.py" line="206" time="0.001" /><testcase classname="tests.unit.test_study" name="test_unchanged_tender_result_is_explicit_and_shortlist_remains_context" file="tests\unit\test_study.py" line="220" time="0.001" /><testcase classname="tests.unit.test_study" name="test_portfolio_compares_independent_winners_with_feasible_limit_and_lowest_cost" file="tests\unit\test_study.py" line="264" time="0.040" /><testcase classname="tests.unit.test_study" name="test_portfolio_capacity_and_gamma_are_retained_in_every_counterfactual" file="tests\unit\test_study.py" line="286" time="0.085" /><testcase classname="tests.unit.test_study" name="test_schedule_storage_heuristic_has_hand_worked_dates_and_preserves_commitments" file="tests\unit\test_study.py" line="332" time="0.001" /><testcase classname="tests.unit.test_study" name="test_missed_order_window_does_not_pretend_to_order_in_the_past" file="tests\unit\test_study.py" line="361" time="0.001" /><testcase classname="tests.unit.test_study" name="test_twenty_supplier_snapshots_keep_the_same_cohort_through_all_scenarios" file="tests\unit\test_study.py" line="372" time="0.012" /><testcase classname="tests.unit.test_study" name="test_wrong_or_unavailable_historical_sources_fail_explicitly" file="tests\unit\test_study.py" line="387" time="0.001" /><testcase classname="tests.integration.test_acceptance" name="test_postgresql_academic_acceptance_journey" file="tests\integration\test_acceptance.py" line="220" time="31.707"><properties><property name="case_label" value="SIMULATED academic procurement; no real invitations or commitments" /><property name="acceptance_ids" value="AS-01,AS-02,AS-03,AS-04,AS-05,AS-06,AS-07,AS-08,AS-09,AS-10,AS-11,AS-12,AS-13,AS-14,AS-15" /></properties><failure message="KeyError: 'approvable'">dataset = {'customer': {'user_id': 'f82e89d8-264c-4c8d-a9ed-e1f27b20cf2c', 'org_id': 'ecea55b4-7249-492c-99ce-d5fcf36cc8f9', 'me...f', 'membership_id': '243042b8-c0f4-4f8c-b055-9f6fedefc3bd', 'email': 'contractor-1@demo.procureplan.local', ...}, ...}
+client_factory = &lt;function client_factory.&lt;locals&gt;.create at 0x0000020003FB9940&gt;
+database = Engine(postgresql+psycopg://procureplan:***@127.0.0.1:55432/procureplan_test)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000020005148950&gt;
+record_property = &lt;function record_property.&lt;locals&gt;.append_property at 0x00000200054FB880&gt;
+
+    def test_postgresql_academic_acceptance_journey(dataset, client_factory, database, monkeypatch, record_property):
+        from app.modules import workflow
+    
+        AcademicClock.set("2026-10-14T06:00:00+00:00")
+        monkeypatch.setattr(workflow, "datetime", AcademicClock)
+        monkeypatch.setattr(workflow, "today", lambda: AcademicClock.now(ZoneInfo("Asia/Kolkata")).date())
+        clients = {
+            slug: client_factory(slug)
+            for slug in [
+                "customer",
+                "reviewer",
+                *[f"contractor-{n}" for n in range(1, 6)],
+                *[f"supplier-{n}" for n in range(1, 7)],
+            ]
+        }
+        journey = Journey(clients)
+        assert database.dialect.name == "postgresql", "Integration evidence requires PostgreSQL"
+        record_property("case_label", "SIMULATED academic procurement; no real invitations or commitments")
+        record_property("acceptance_ids", ",".join(f"AS-{number:02d}" for number in range(1, 16)))
+    
+        # AS-01: Customer creates a 5 MW project, sets priorities and submits the brief.
+        project = journey.post(
+            "customer",
+            "/projects",
+            {
+                "name": "SIMULATED acceptance journey 5 MW",
+                "capacity_dc": "5",
+                "capacity_ac": "4",
+                "location": "Jalandhar, Punjab",
+                "region": "Punjab",
+                "budget": "15000000.00",
+                "start_date": "2026-11-01",
+                "target_date": "2027-08-01",
+                "priorities": {"cost": 24, "quality": 32, "schedule": 16, "risk": 8, "experience": 20},
+                "guardrails": {
+                    "max_suppliers": 4,
+                    "contingency": "500000.00",
+                    "coordination_cost": "0",
+                    "min_quality": "80",
+                    "gamma": 0,
+                },
+            },
+            status=201,
+            project_revision=False,
+        )
+        journey.project_id = project["id"]
+        prefix = f"/projects/{journey.project_id}"
+        journey.post(
+            "reviewer",
+            "/admin/reviewer",
+            {
+                "project_id": project["id"],
+                "org_id": dataset["reviewer"]["org_id"],
+                "reason": "Assign independent academic technical reviewer",
+            },
+            project_revision=False,
+        )
+        submitted = journey.post("customer", prefix + "/submit")
+        assert submitted["status"] == "CONTRACTOR_PREQUALIFICATION", "AS-01"
+        preferences = journey.read("customer", prefix)["preferences"]
+        assert preferences["version"] == 1 and preferences["approved"]
+        assert sum(preferences["data"]["mapping"]["customer_weights"].values()) == pytest.approx(1, abs=TOLERANCE)
+        assert preferences["data"]["mapping"]["supplier_weights"] == pytest.approx(
+            {"cost": 0.3, "quality": 0.4, "schedule": 0.2, "risk": 0.1}
+        )
+    
+        # AS-02: Five contractors; capacity and region failures precede Factor Rating.
+        shortlist = journey.post("customer", prefix + "/shortlist/run")
+        factor = shortlist["data"]["result"]
+        assert len(factor["rankings"]) == 3 and len(factor["excluded"]) == 2, "AS-02"
+        assert [row["id"] for row in factor["rankings"]] == [dataset[f"contractor-{n}"]["org_id"] for n in (1, 2, 3)]
+        assert [row["score"] for row in factor["rankings"]] == pytest.approx([93.6, 90.22, 86.84], abs=TOLERANCE)
+        excluded = {row["id"]: row for row in factor["excluded"]}
+        assert any(f["field"] == "capacity_mw" for f in excluded[dataset["contractor-4"]["org_id"]]["failures"])
+        assert any(f["code"] == "SERVICE_REGION" for f in excluded[dataset["contractor-5"]["org_id"]]["failures"])
+        assert all(row["reasons"] for row in excluded.values())
+    
+        # AS-03: Three invited contractors receive identical baseline and deadline.
+        tender_body = {
+            "org_ids": [row["id"] for row in factor["rankings"]],
+            "deadline": "2026-10-15T06:00:00+00:00",
+            "reason": "Invite the three independently eligible shortlisted organizations",
+        }
+        journey.post(
+            "customer", prefix + "/tenders", {**tender_body, "org_ids": [dataset["contractor-4"]["org_id"]]}, status=422
+        )
+        tender = journey.post("customer", prefix + "/tenders", tender_body, status=201)
+        tender_id = tender["id"]
+        baselines = [journey.read(f"contractor-{n}", f"/tenders/{tender_id}") for n in (1, 2, 3)]
+        assert all(t["data"] == baselines[0]["data"] and t["deadline"] == baselines[0]["deadline"] for t in baselines), (
+            "AS-03"
+        )
+        request(clients["contractor-4"], "GET", f"/tenders/{tender_id}", status=404)
+    
+        # AS-04: B excludes SCADA; C proposes a lower transformer rating.
+        bids, bid_payloads = {}, {}
+        for number, total in ((1, "10000000.00"), (2, "11000000.00"), (3, "8000000.00")):
+            scope = [
+                {
+                    "line_id": line["id"],
+                    "status": "excluded"
+                    if number == 2 and line["id"] == "scada"
+                    else ("lower-spec" if number == 3 and line["id"] == "transformer" else "included"),
+                }
+                for line in tender["data"]["scope"]
+            ]
+            payload = {
+                "total": total,
+                "materials": str(Decimal(total) - Decimal("2000000")),
+                "fee": "1000000.00",
+                "works": "1000000.00",
+                "data": {
+                    "scope": scope,
+                    "preliminary_boq": [
+                        {"id": "bid-only", "quantity": "1", "specification": "Preliminary comparison estimate"}
+                    ],
+                    "technical_proposal": "SIMULATED academic proposal",
+                    "schedule": [],
+                },
+            }
+            bids[number] = journey.post(f"contractor-{number}", f"/tenders/{tender_id}/bids", payload, status=201)
+            bid_payloads[number] = deepcopy(bids[number]["data"])
+        assert len(journey.read("contractor-2", f"/tenders/{tender_id}/bids")) == 1
+        evaluations = [
+            {
+                "bid_id": bids[number]["id"],
+                "technical_scores": {criterion_id: score for criterion_id in tender["data"]["technical_weights"]},
+                "compliant": True,
+                "adjustments": [
+                    {
+                        "id": "SCADA-common-reference",
+                        "scope_id": "scada",
+                        "amount": "200000.00",
+                        "reason": "Independent common-scope SCADA amount and procurement responsibility evidenced",
+                    }
+                ]
+                if number == 2
+                else [],
+                "reason": "Independent simulated technical review; lower specification remains noncompliant",
+            }
+            for number, score in ((1, 90), (2, 80), (3, 95))
+        ]
+        journey.post("reviewer", f"/tenders/{tender_id}/evaluate", {"evaluations": evaluations}, status=409)
+        AcademicClock.set("2026-10-16T06:00:00+00:00")
+        tender_run = journey.post("reviewer", f"/tenders/{tender_id}/evaluate", {"evaluations": evaluations})
+        tender_result = tender_run["data"]["result"]
+        ranking = {row["id"]: row for row in tender_result["rankings"]}
+        assert ranking[bids[2]["id"]]["evaluated_cost"] == "11200000.00", "AS-04"
+        assert tender_result["excluded"][0]["id"] == bids[3]["id"]
+        assert any("transformer" in message for message in tender_result["excluded"][0]["failures"])
+        assert (
+            next(b for b in tender_run["data"]["inputs"]["bids"] if b["id"] == bids[2]["id"])["adjustments"][0]["reviewer"]
+            == dataset["reviewer"]["user_id"]
+        )
+    
+        # AS-05: Combined 70:30 score exposes both technical and commercial dimensions.
+        assert [r["id"] for r in tender_result["rankings"]] == [bids[1]["id"], bids[2]["id"]], "AS-05"
+        assert ranking[bids[1]["id"]]["final_score"] == pytest.approx(93, abs=TOLERANCE)
+        expected_b_commercial = 100 * 10000000 / 11200000
+        assert ranking[bids[2]["id"]]["commercial_score"] == pytest.approx(expected_b_commercial, abs=TOLERANCE)
+        assert ranking[bids[2]["id"]]["final_score"] == pytest.approx(0.7 * 80 + 0.3 * expected_b_commercial, abs=TOLERANCE)
+        assert tender_result["normalization"]["lowest_compliant_evaluated_cost"] == "10000000.00"
+    
+        # AS-06: Award the second-ranked contractor; require/store the reason.
+        award_body = {
+            "bid_id": bids[2]["id"],
+            "run_id": tender_run["id"],
+            "reason": "Customer explicitly selects second-ranked B for the disclosed programme fit",
+        }
+        journey.post("customer", prefix + "/contractor-award", {**award_body, "reason": ""}, status=422)
+        journey.post("customer", prefix + "/contractor-award", {**award_body, "bid_id": bids[3]["id"]}, status=422)
+        contractor_award = journey.post("customer", prefix + "/contractor-award", award_body)
+        assert contractor_award["data"]["non_top"] and contractor_award["data"]["reason"] == award_body["reason"], "AS-06"
+        assert contractor_award["approver_id"] == dataset["customer"]["user_id"]
+        tender_history = deepcopy(tender_run["data"])
+    
+        # AS-07: Independent engineering BOQ Version 2, diff, reviewer then customer.
+        boq_v1 = journey.post(
+            "contractor-2",
+            prefix + "/boqs",
+            {"lines": engineering_lines(1), "change_summary": "Initial independent engineering baseline"},
+            status=201,
+        )
+        boq_v1_snapshot = deepcopy(boq_v1["data"])
+        rfq_initial = {
+            "boq_id": boq_v1["id"],
+            "package": "Academic modules",
+            "line_ids": ["modules"],
+            "org_ids": [dataset[f"supplier-{n}"]["org_id"] for n in (1, 2, 3)],
+            "deadline": "2026-10-25T06:00:00+00:00",
+            "warranty": 12,
+        }
+        journey.post("contractor-2", prefix + "/rfqs", rfq_initial, status=409)
+        boq_v2 = journey.post(
+            "contractor-2",
+            prefix + "/boqs",
+            {
+                "lines": engineering_lines(2),
+                "change_summary": "Modules quantity and transformer specification revised with engineering rationale",
+            },
+            status=201,
+        )
+        diff = journey.read("customer", f"/boqs/{boq_v2['id']}/diff")
+        assert (
+            diff["previous_version"] == 1
+            and diff["version"] == 2
+            and {line["line_id"] for line in diff["changed"]} == {"modules", "transformer"}
+        ), "AS-07"
+        assert boq_v2["data"]["independent_engineering"] and boq_v2["data"]["supersedes"] == boq_v1["id"]
+        approval = {
+            "decision": "approve",
+            "reason": "Independent simulated engineering review and documented customer approval",
+        }
+        journey.post("customer", f"/boqs/{boq_v2['id']}/approve", approval, status=409)
+        reviewed = journey.post("reviewer", f"/boqs/{boq_v2['id']}/review", approval)
+        assert reviewed["status"] == "REVIEWED"
+        approved_boq = journey.post("customer", f"/boqs/{boq_v2['id']}/approve", approval)
+        assert approved_boq["status"] == "APPROVED"
+        original_schedule = journey.post("contractor-2", prefix + "/schedule", schedule_body(), status=201)
+        assert not original_schedule["data"]["unmapped_lines"]
+    
+        rfqs, quotations, ahp_runs, rank_runs = {}, {}, {}, {}
+        cheap_failed_quote = None
+        for index, category in enumerate(PACKAGES):
+            winner, bundle = WINNERS[index], BUNDLED[index]
+            invited = sorted({1, 2, 3, 4, winner, *([6] if category == "modules" else [])})
+            rfq = journey.post(
+                "contractor-2",
+                prefix + "/rfqs",
+                {
+                    "boq_id": boq_v2["id"],
+                    "package": "Academic " + category,
+                    "line_ids": [category],
+                    "org_ids": [dataset[f"supplier-{n}"]["org_id"] for n in invited],
+                    "deadline": "2026-10-25T06:00:00+00:00",
+                    "warranty": 12,
+                },
+                status=201,
+            )
+            rfqs[category] = rfq
+            assert 3 &lt;= len(invited) &lt;= 5
+            for supplier in invited:
+                quote = journey.post(
+                    f"supplier-{supplier}",
+                    f"/rfqs/{rfq['id']}/quotes",
+                    quotation(category, supplier, winner, bundle, capacity_failure=category == "modules" and supplier == 6),
+                    status=201,
+                )
+                quotations[(category, supplier)] = quote
+                if category == "modules" and supplier == 6:
+                    cheap_failed_quote = quote
+    
+            # AS-09: CR 0.18 blocks approval before a corrected six-leaf hierarchy.
+            if category == "modules":
+                inconsistent = journey.post("contractor-2", f"/rfqs/{rfq['id']}/ahp", ahp_body(True))
+                diagnostic = inconsistent["data"]["result"]["groups"]["quality"]
+                assert (
+                    diagnostic["cr"] == pytest.approx(0.17971427575388504, abs=TOLERANCE) and not diagnostic["acceptable"]
+                ), "AS-09"
+                assert inconsistent["status"] == "INCONSISTENT"
+                journey.post("contractor-2", f"/runs/{inconsistent['id']}/approve", status=422)
+                journey.post("contractor-2", f"/rfqs/{rfq['id']}/rank", {"ahp_run_id": inconsistent["id"]}, status=409)
+            ahp = journey.post("contractor-2", f"/rfqs/{rfq['id']}/ahp", ahp_body())
+            leaf_weights = ahp["data"]["result"]["weights"]
+            assert [leaf_weights[k] for k in ("q1", "q2", "q3")] == pytest.approx(
+                [0.4 * 4 / 7, 0.4 * 2 / 7, 0.4 / 7], abs=TOLERANCE
+            )
+            assert sum(leaf_weights.values()) == pytest.approx(1, abs=TOLERANCE)
+            ahp = journey.post("contractor-2", f"/runs/{ahp['id']}/approve")
+            ahp_runs[category] = ahp
+            ranked = journey.post("contractor-2", f"/rfqs/{rfq['id']}/rank", {"ahp_run_id": ahp["id"]})
+            rank_runs[category] = ranked
+            results = ranked["data"]["result"]
+            assert results["rankings"][0]["id"] == quotations[(category, winner)]["id"]
+            assert results["rankings"][0]["closeness"] == pytest.approx(1, abs=TOLERANCE)
+            for quote_id, values in zip(results["cohort"], results["raw_matrix"]):
+                matching_quote = next(q for q in quotations.values() if q["id"] == quote_id)
+                assert values[results["criteria"].index("cost")] == float(matching_quote["total"])
+                assert values[results["criteria"].index("lead")] == matching_quote["data"]["lead_days"]
+            assert results["positive_ideal"] and results["negative_ideal"] and results["distances"]
+    
+        # AS-08: The cheapest offer fails quoted capacity and cannot enter TOPSIS.
+        module_result = rank_runs["modules"]["data"]["result"]
+        assert Decimal(cheap_failed_quote["total"]) &lt; min(
+            Decimal(q["total"]) for (category, n), q in quotations.items() if category == "modules" and n != 6
+        )
+        assert cheap_failed_quote["id"] not in module_result["cohort"], "AS-08"
+        failed = next(row for row in module_result["eligibility"]["excluded"] if row["id"] == cheap_failed_quote["id"])
+        assert any(failure.get("field") == "quote_capacity" for failure in failed["failures"])
+    
+        # AS-11: Six rank-one vendors become a feasible four-vendor portfolio.
+        initial_run_ids = [rank_runs[category]["id"] for category in PACKAGES]
+        impact_reason = "Four-supplier guardrail requires disclosed alternatives for cables and switchgear; preserve technical eligibility"
+        proposed_old = journey.post(
+            "contractor-2", prefix + "/portfolios", {"run_ids": initial_run_ids, "reason": impact_reason}, status=201
+        )
+        initial_result = proposed_old["data"]["result"]
+        rank_one = initial_result["alternatives"]["per_package_rank_one"]
+        assert rank_one["supplier_count"] == 6 and not rank_one["feasible"], "AS-11"
+        assert initial_result["supplier_count"] == 4 and initial_result["feasible"]
+        oracle = enumerate_portfolio(proposed_old["data"]["offers"], Decimal("12500000"), 4)
+        assert oracle and initial_result["selection"] == oracle[2]
+        assert Decimal(initial_result["effective_cost"]) == Decimal("84000.00")
+        assert set(initial_result["suppliers"]) == {dataset[f"supplier-{n}"]["org_id"] for n in (1, 2, 3, 4)}
+        bad_manual = journey.post(
+            "contractor-2",
+            prefix + "/portfolios",
+            {
+                "run_ids": initial_run_ids,
+                "selections": rank_one["selection"],
+                "reason": "Deliberately invalid six-supplier manual allocation",
+            },
+            status=422,
+        )
+        assert "constraints" in str(bad_manual).lower()
+    
+        # AS-10: Negotiated quote revision invalidates old ranking/allocation, preserving history.
+        old_quote = deepcopy(quotations[("modules", 1)])
+        old_rank_data = deepcopy(rank_runs["modules"]["data"])
+        first_rfq = rfqs["modules"]["id"]
+        journey.post(
+            "contractor-2",
+            f"/rfqs/{first_rfq}/negotiations",
+            {
+                "org_id": dataset["supplier-1"]["org_id"],
+                "message": "Please improve the simulated landed cost without changing common technical scope",
+            },
+        )
+        assert journey.read("supplier-1", f"/rfqs/{first_rfq}")["negotiations"]
+        assert not journey.read("supplier-2", f"/rfqs/{first_rfq}")["negotiations"]
+        revised_quote = journey.post(
+            "supplier-1", f"/rfqs/{first_rfq}/quotes", quotation("modules", 1, 1, 1, revision=True), status=201
+        )
+        quotations[("modules", 1)] = revised_quote
+        assert revised_quote["version"] == 2 and revised_quote["id"] != old_quote["id"], "AS-10"
+        assert journey.read("contractor-2", f"/runs/{rank_runs['modules']['id']}")["status"] == "STALE"
+        assert journey.read("contractor-2", f"/runs/{ahp_runs['modules']['id']}")["status"] == "APPROVED"
+        journey.post(
+            "customer",
+            f"/portfolios/{proposed_old['id']}/approve",
+            {"reason": "Must reject the stale pre-negotiation proposal"},
+            status=409,
+        )
+        journey.post(
+            "contractor-2", prefix + "/portfolios", {"run_ids": initial_run_ids, "reason": impact_reason}, status=409
+        )
+        reranked = journey.post("contractor-2", f"/rfqs/{first_rfq}/rank", {"ahp_run_id": ahp_runs["modules"]["id"]})
+        rank_runs["modules"] = reranked
+        assert (
+            revised_quote["id"] in reranked["data"]["result"]["cohort"]
+            and old_quote["id"] not in reranked["data"]["result"]["cohort"]
+        )
+        assert journey.read("supplier-1", f"/quotes/{old_quote['id']}")["data"] == old_quote["data"]
+        replay = request(clients["contractor-2"], "POST", f"/runs/{initial_run_ids[0]}/replay").json()
+        assert replay["input_hash_matches"] and replay["result_matches"]
+    
+        current_run_ids = [rank_runs[category]["id"] for category in PACKAGES]
+        portfolio = journey.post(
+            "contractor-2", prefix + "/portfolios", {"run_ids": current_run_ids, "reason": impact_reason}, status=201
+        )
+        oracle = enumerate_portfolio(portfolio["data"]["offers"], Decimal("12500000"), 4)
+        assert portfolio["data"]["result"]["selection"] == oracle[2]
+        assert Decimal(portfolio["total"]) == Decimal("83500.00")
+        approved_portfolio = journey.post(
+            "customer",
+            f"/portfolios/{portfolio['id']}/approve",
+            {"reason": "Customer approves the current feasible four-supplier allocation with disclosed impacts"},
+        )
+        assert approved_portfolio["status"] == "APPROVED"
+        budget_after_approval = journey.read("customer", prefix)["project"]
+        assert Decimal(budget_after_approval["reserved"]) == Decimal("83500.00")
+        assert Decimal(budget_after_approval["budget"]) - Decimal(budget_after_approval["fee"]) - Decimal(
+            budget_after_approval["works"]
+        ) - Decimal(budget_after_approval["contingency"]) == Decimal("12500000.00")
+    
+        # AS-12: Chosen transformer lead makes its PO date earlier than earlier installations.
+        prepared = journey.post("contractor-2", prefix + "/purchase-orders", {"portfolio_id": portfolio["id"]}, status=201)
+        orders = prepared["purchase_orders"]
+        assert len(orders) == 4
+        all_lines = {line["line_id"]: line for po in orders for line in po["data"]["lines"]}
+        transformer, modules = all_lines["transformer"], all_lines["modules"]
+        assert transformer["required_on_site"] &gt; modules["required_on_site"]
+        assert transformer["procurement_dates"]["latest_release"] &lt; modules["procurement_dates"]["latest_release"], "AS-12"
+        assert transformer["procurement_dates"]["latest_po_date"] == transformer["procurement_dates"]["latest_initiation"]
+        assert transformer["procurement_dates"]["latest_release"] == "2026-11-16"
+        assert transformer["procurement_dates"]["latest_initiation"] == "2026-11-12"
+        assert all(line["boq_id"] == boq_v2["id"] and line["award_id"] and line["quote_id"] for line in all_lines.values())
+        released_snapshots = {}
+        for po in orders:
+            release_key, release_body = str(uuid4()), {"expected_revision": journey.revision}
+            journey.post("contractor-2", f"/purchase-orders/{po['id']}/release", release_body, status=403)
+            released = journey.post("customer", f"/purchase-orders/{po['id']}/release", release_body, key=release_key)
+            replayed_release = journey.post(
+                "customer", f"/purchase-orders/{po['id']}/release", release_body, key=release_key
+            )
+            assert replayed_release == released
+            assert released["status"] == "RELEASED" and released["approver_id"] == dataset["customer"]["user_id"]
+            released_snapshots[po["id"]] = deepcopy(released["data"])
+        assert Decimal(journey.read("customer", prefix)["project"]["reserved"]) == Decimal("83500.00")
+    
+        # AS-13: Shift predecessor by ten days; forecasts move and released terms stay frozen.
+        shifted = journey.post("contractor-2", prefix + "/schedule", schedule_body(10), status=201)
+        assert shifted["version"] == 2
+        original_dates = {m["id"]: m for m in original_schedule["data"]["result"]["material_requirements"]}
+        shifted_dates = {m["id"]: m for m in shifted["data"]["result"]["material_requirements"]}
+        for category in PACKAGES:
+            assert date.fromisoformat(shifted_dates[category]["required_on_site"]) - date.fromisoformat(
+                original_dates[category]["required_on_site"]
+            ) == timedelta(days=10), "AS-13"
+            assert shifted_dates[category]["slack"] - original_dates[category]["slack"] == 10
+        assert len(shifted["data"]["result"]["released_commitments"]) == 8
+        for po in orders:
+            assert journey.read("customer", f"/purchase-orders/{po['id']}")["data"] == released_snapshots[po["id"]]
+        from app.worker import drain_once
+    
+        for _ in range(20):
+            if drain_once() == 0:
+                break
+        else:
+            pytest.fail("Notification worker failed to drain bounded academic outbox")
+        with Session(database) as db:
+            changed_event = db.scalar(
+                select(Audit)
+                .where(Audit.project_id == project["id"], Audit.action == "schedule.changed")
+                .order_by(Audit.created_at.desc())
+            )
+            assert changed_event.data["schedule_id"] == shifted["id"]
+            changed_outboxes = list(
+                db.scalars(select(Outbox.id).where(Outbox.project_id == project["id"], Outbox.event == "schedule.changed"))
+            )
+            notified_users = set(
+                db.scalars(select(Notification.user_id).where(Notification.outbox_id.in_(changed_outboxes)))
+            )
+            assert {
+                dataset["customer"]["user_id"],
+                *[dataset[f"supplier-{n}"]["user_id"] for n in (1, 2, 3, 4)],
+            } &lt;= notified_users
+        assert any(
+            note["title"] == "Project procurement forecast changed"
+            for note in journey.read("customer", "/notifications")["notifications"]
+        )
+    
+        # AS-14: Supplier progress, physical receipt and finalized inspection are separate.
+        AcademicClock.set("2027-03-10T06:00:00+00:00")
+        modules_order = next(po for po in orders if any(line["line_id"] == "modules" for line in po["data"]["lines"]))
+        po_id = modules_order["id"]
+        assert modules_order["supplier_org_id"] == dataset["supplier-1"]["org_id"]
+        journey.post("supplier-1", f"/purchase-orders/{po_id}/acknowledge")
+        journey.post(
+            "supplier-1",
+            f"/purchase-orders/{po_id}/deliveries",
+            {
+                "line_id": "modules",
+                "status": "DELIVERED",
+                "data": {
+                    "message": "Supplier reports partial simulated delivery; independent receipt still required",
+                    "expected_arrival": "2027-03-10",
+                },
+            },
+        )
+        supplier_metrics = journey.read("supplier-1", prefix + "/performance")["suppliers"][0]
+        assert Decimal(supplier_metrics["kpis"]["received"]) == 0
+        receipt_key = str(uuid4())
+        receipt_body = {
+            "line_id": "modules",
+            "quantity": "60",
+            "received_date": "2027-03-10",
+            "expected_revision": journey.revision,
+        }
+        receipt = journey.post("contractor-2", f"/purchase-orders/{po_id}/receipts", receipt_body, key=receipt_key)
+        assert journey.post("contractor-2", f"/purchase-orders/{po_id}/receipts", receipt_body, key=receipt_key) == receipt
+        pending = journey.read("supplier-1", prefix + "/performance")["suppliers"][0]["kpis"]
+        assert Decimal(pending["received"]) == 60 and Decimal(pending["pending"]) == 60 and pending["qar"] is None
+        journey.post(
+            "contractor-2",
+            f"/purchase-orders/{po_id}/receipts",
+            {"line_id": "modules", "quantity": "41", "received_date": "2027-03-10"},
+            status=422,
+        )
+        journey.post(
+            "contractor-2",
+            f"/receipts/{receipt['id']}/inspect",
+            {"accepted": "50", "rejected": "9", "reason": "Unreconciled inspection must be rejected"},
+            status=422,
+        )
+        inspection = journey.post(
+            "contractor-2",
+            f"/receipts/{receipt['id']}/inspect",
+            {
+                "accepted": "50",
+                "rejected": "10",
+                "reason": "Independent finalized inspection found ten defective simulated units",
+            },
+        )
+        performance = journey.read("supplier-1", prefix + "/performance")["suppliers"][0]
+        kpis = performance["kpis"]
+        assert (
+            Decimal(kpis["received"]) == 60
+            and Decimal(kpis["accepted"]) == 50
+            and Decimal(kpis["rejected"]) == 10
+            and Decimal(kpis["pending"]) == 0
+        ), "AS-14"
+        assert kpis["qar"] == pytest.approx(100 * 50 / 60, abs=TOLERANCE) and kpis["otd"] == 0
+        assert Decimal(kpis["replacement_obligation"]) == 10
+        assert Decimal(modules["quantity"]) - Decimal(receipt["quantity"]) == 40
+        assert kpis["samples"]["receipts"] == 1 and kpis["samples"]["finalized_receipts"] == 1
+        assert performance["reliability"]["value"] == pytest.approx(56, abs=TOLERANCE)
+        assert journey.read("customer", f"/purchase-orders/{po_id}")["data"] == released_snapshots[po_id]
+    
+        # AS-15: Supplier competitor URL returns access denied and durable audit evidence.
+        denied_path = f"/quotes/{revised_quote['id']}"
+        denied = request(clients["supplier-2"], "GET", denied_path, status=403)
+        assert "own quotation" in denied.json()["detail"], "AS-15"
+        own_quotes = journey.read("supplier-2", f"/rfqs/{first_rfq}/quotes")
+        assert own_quotes and all(q["org_id"] == dataset["supplier-2"]["org_id"] for q in own_quotes)
+    
+        # Read-only database checks prove immutable snapshots and nonduplicated history.
+        with Session(database) as db:
+            for number in (1, 2, 3):
+                assert db.get(Bid, bids[number]["id"]).data == bid_payloads[number]
+            assert db.get(Boq, boq_v1["id"]).data == boq_v1_snapshot
+            assert db.get(DecisionRun, tender_run["id"]).data == tender_history
+            assert db.get(DecisionRun, initial_run_ids[0]).data == old_rank_data
+            assert db.get(Quote, old_quote["id"]).data == old_quote["data"]
+            assert db.get(Quote, revised_quote["id"]).version == 2
+            assert (
+                db.scalar(
+                    select(func.count())
+                    .select_from(Award)
+                    .where(Award.project_id == project["id"], Award.active.is_(True), Award.kind == "contractor")
+                )
+                == 1
+            )
+            assert (
+                db.scalar(
+                    select(func.count())
+                    .select_from(Award)
+                    .where(Award.project_id == project["id"], Award.active.is_(True), Award.kind == "supplier")
+                )
+                == 8
+            )
+            assert (
+                db.scalar(select(func.count()).select_from(PurchaseOrder).where(PurchaseOrder.project_id == project["id"]))
+                == 4
+            )
+            assert db.scalar(select(func.count()).select_from(Receipt).where(Receipt.project_id == project["id"])) == 1
+            assert (
+                db.scalar(select(func.count()).select_from(Inspection).where(Inspection.project_id == project["id"])) == 1
+            )
+            assert (
+                db.scalar(
+                    select(func.count())
+                    .select_from(Audit)
+                    .where(Audit.project_id == project["id"], Audit.action == "purchase_order.released")
+                )
+                == 4
+            )
+            performance_snapshot = db.scalar(
+                select(Note).where(Note.project_id == project["id"], Note.kind == "PERFORMANCE_SNAPSHOT")
+            )
+            assert (
+                performance_snapshot.resource_id == inspection["id"] and performance_snapshot.data["as_of"] == "2027-03-10"
+            )
+            assert performance_snapshot.data["sample_count"] == 1 and performance_snapshot.data["confidence"] == "simulated"
+            denied_events = list(
+                db.scalars(
+                    select(Audit).where(Audit.actor_id == dataset["supplier-2"]["user_id"], Audit.action == "access.denied")
+                )
+            )
+            assert any(
+                event.data.get("path") == "/api/v1" + denied_path and event.data.get("status") == 403
+                for event in denied_events
+            ), "AS-15 requires durable denied-access evidence"
+        assert journey.read("customer", prefix)["project"]["status"] == "IN_EXECUTION"
+    
+&gt;       metrics = journey.read("customer", prefix + "/reports/operations")["content"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_acceptance.py:796: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_acceptance.py:72: in read
+    return request(self.clients[role], "GET", path).json()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_acceptance.py:59: in request
+    response = client.request(method, "/api/v1" + path, json=body, headers={"Idempotency-Key": key or str(uuid4())})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:457: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+.venv\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv\Lib\site-packages\anyio\from_thread.py:340: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\mrvam\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Users\mrvam\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py:402: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:265: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\applications.py:1216: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps\api\app\main.py:31: in boundary
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\middleware\base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv\Lib\site-packages\starlette\middleware\base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2786: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1817: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2869: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1843: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1308: in handle
+    await effective_context.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:165: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:151: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:727: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:362: in run_endpoint_function
+    return await run_in_threadpool(
+.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2706: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1100: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+apps\api\app\modules\workflow.py:3798: in get_report
+    return report_data(db, actor, project, family)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps\api\app\modules\workflow.py:3615: in report_data
+    content = operations_metrics(db, project)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps\api\app\modules\workflow.py:3488: in operations_metrics
+    sum(r.data["result"]["approvable"] for r in ahps),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+.0 = &lt;list_iterator object at 0x0000020005C4A6E0&gt;
+
+&gt;           sum(r.data["result"]["approvable"] for r in ahps),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            len(ahps),
+            "All calculated AHP versions, including inconsistent judgments",
+        ),
+        "override_rate": rate(
+            sum(bool(a.data.get("non_top")) for a in awards), len(awards), "Active contractor and supplier awards"
+        ),
+        "cost_variance_remaining": str(available_budget(project)),
+        "active_supplier_count": len({a.org_id for a in awards if a.kind == "supplier"}),
+        "coordination_cost": str(
+            sum(
+                (
+                    Decimal(str(p.data["result"]["coordination_cost"]))
+                    for p in rows(db, Portfolio, project_id=project.id)
+                    if p.status == "APPROVED"
+                ),
+                Decimal(0),
+            )
+        ),
+        "material_procurement_slack": [{"line_id": k, "slack": v.get("slack")} for k, v in dates.items()],
+        "overdue_release_line_count": sum(
+            po.status == "DRAFT"
+            and any(
+                date.fromisoformat(line["procurement_dates"]["latest_release"]) &lt; today() for line in po.data["lines"]
+            )
+            for po in orders
+        ),
+        "decision_lead_times_days": [
+            {
+                "award_id": a.id,
+                "days": (a.created_at - project.created_at).total_seconds() / 86400,
+                "basis": "Project record creation to recorded award; not participant task timing",
+            }
+            for a in awards
+        ],
+        "disclosure": "Observed workflow cohorts only; zero denominators are unmeasured. Repeated decision versions are disclosed, never treated as new organizations.",
+    }
+E   KeyError: 'approvable'
+
+apps\api\app\modules\workflow.py:3488: KeyError</failure></testcase><testcase classname="tests.integration.test_controls" name="test_cancel_unreleased_awards_releases_reservation_once" file="tests\integration\test_controls.py" line="21" time="3.756" /><testcase classname="tests.integration.test_controls" name="test_po_amendment_requires_independent_review_and_preserves_commitment" file="tests\integration\test_controls.py" line="43" time="1.673" /><testcase classname="tests.integration.test_controls" name="test_password_reset_single_use_expiry_revokes_existing_sessions" file="tests\integration\test_controls.py" line="81" time="0.915" /><testcase classname="tests.integration.test_controls" name="test_login_rate_limit_and_reset_request_do_not_disclose_accounts" file="tests\integration\test_controls.py" line="116" time="1.969" /><testcase classname="tests.integration.test_controls" name="test_required_rfq_evidence_excludes_missing_documents" file="tests\integration\test_controls.py" line="128" time="3.699"><failure message="AssertionError: Expected 201; got 200: {&quot;project_id&quot;:&quot;86f7c3c3-ad1e-4e56-a46d-16d33aa1dc48&quot;,&quot;boq_id&quot;:&quot;78b967a8-9576-4004-9fe6-eb6052cf6ea6&quot;,&quot;package&quot;:&quot;Security modules&quot;,&quot;version&quot;:2,&quot;deadline&quot;:&quot;2026-11-01T06:00:00+00:00&quot;,&quot;status&quot;:&quot;OPEN&quot;,&quot;data&quot;:{&quot;lines&quot;:[{&quot;id&quot;:&quot;modules&quot;,&quot;unit&quot;:&quot;unit&quot;,&quot;category&quot;:&quot;modules&quot;,&quot;quantity&quot;:&quot;100&quot;,&quot;mandatory&quot;:true,&quot;activity_id&quot;:&quot;install&quot;,&quot;description&quot;:&quot;Simulated modules&quot;,&quot;safety_days&quot;:0,&quot;dependencies&quot;:[],&quot;staging_days&quot;:0,&quot;approval_days&quot;:0,&quot;specification&quot;:&quot;Reviewed simulated common specification&quot;,&quot;responsibility&quot;:&quot;contractor&quot;}],&quot;terms&quot;:&quot;Academic simulated RFQ; no real commercial commitment&quot;,&quot;criteria&quot;:[{&quot;id&quot;:&quot;cost&quot;,&quot;group&quot;:&quot;cost&quot;,&quot;direction&quot;:&quot;cost&quot;},{&quot;id&quot;:&quot;quality&quot;,&quot;group&quot;:&quot;quality&quot;,&quot;direction&quot;:&quot;benefit&quot;},{&quot;id&quot;:&quot;lead&quot;,&quot;group&quot;:&quot;schedule&quot;,&quot;direction&quot;:&quot;cost&quot;},{&quot;id&quot;:&quot;risk&quot;,&quot;group&quot;:&quot;risk&quot;,&quot;direction&quot;:&quot;cost&quot;}],&quot;documents&quot;:[&quot;compliance.pdf&quot;],&quot;capacity_window&quot;:&quot;default&quot;,&quot;warranty_months&quot;:12,&quot;required_on_site&quot;:{&quot;modules&quot;:&quot;2027-03-01&quot;},&quot;procurement_dates&quot;:{&quot;modules&quot;:{&quot;id&quot;:&quot;modules&quot;,&quot;as_of&quot;:&quot;2026-10-16&quot;,&quot;slack&quot;:126,&quot;status&quot;:&quot;TIME_REMAINS&quot;,&quot;activity_id&quot;:&quot;install&quot;,&quot;latest_po_date&quot;:&quot;2027-02-19&quot;,&quot;latest_release&quot;:&quot;2027-02-19&quot;,&quot;required_on_site&quot;:&quot;2027-03-01&quot;,&quot;latest_initiation&quot;:&quot;2027-02-19&quot;}},&quot;criteria_template_id&quot;:null,&quot;required_certificates&quot;:[&quot;Simulated supplier compliance&quot;],&quot;criteria_template_version&quot;:1,&quot;amendment_reason&quot;:&quot;Require common simulated certificate evidence&quot;,&quot;supersedes&quot;:&quot;c84afaac-ee0c-4643-bcb2-00e9c4970376&quot;},&quot;revision&quot;:1,&quot;id&quot;:&quot;db077bec-543c-4fa7-bb39-d0bd78413f8c&quot;,&quot;created_at&quot;:&quot;2026-10-13T21:17:31.212000+00:00&quot;,&quot;project_revision&quot;:20}&#10;assert 200 == 201&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">review_case = &lt;tests.integration.test_security_review.ReviewCase object at 0x000002000557F610&gt;
+
+    def test_required_rfq_evidence_excludes_missing_documents(review_case):
+        case = review_case
+&gt;       amended = case.post(
+            "contractor-1",
+            f"/rfqs/{case.rfq['id']}/amend",
+            {
+                "deadline": "2026-11-01T06:00:00+00:00",
+                "reason": "Require common simulated certificate evidence",
+                "data": {"documents": ["compliance.pdf"]},
+            },
+            status=201,
+        )
+
+tests\integration\test_controls.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_security_review.py:90: in post
+    result = checked(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+response = &lt;Response [200 OK]&gt;, status = 201
+
+    def checked(response, status=200):
+&gt;       assert response.status_code == status, f"Expected {status}; got {response.status_code}: {response.text}"
+E       AssertionError: Expected 201; got 200: {"project_id":"86f7c3c3-ad1e-4e56-a46d-16d33aa1dc48","boq_id":"78b967a8-9576-4004-9fe6-eb6052cf6ea6","package":"Security modules","version":2,"deadline":"2026-11-01T06:00:00+00:00","status":"OPEN","data":{"lines":[{"id":"modules","unit":"unit","category":"modules","quantity":"100","mandatory":true,"activity_id":"install","description":"Simulated modules","safety_days":0,"dependencies":[],"staging_days":0,"approval_days":0,"specification":"Reviewed simulated common specification","responsibility":"contractor"}],"terms":"Academic simulated RFQ; no real commercial commitment","criteria":[{"id":"cost","group":"cost","direction":"cost"},{"id":"quality","group":"quality","direction":"benefit"},{"id":"lead","group":"schedule","direction":"cost"},{"id":"risk","group":"risk","direction":"cost"}],"documents":["compliance.pdf"],"capacity_window":"default","warranty_months":12,"required_on_site":{"modules":"2027-03-01"},"procurement_dates":{"modules":{"id":"modules","as_of":"2026-10-16","slack":126,"status":"TIME_REMAINS","activity_id":"install","latest_po_date":"2027-02-19","latest_release":"2027-02-19","required_on_site":"2027-03-01","latest_initiation":"2027-02-19"}},"criteria_template_id":null,"required_certificates":["Simulated supplier compliance"],"criteria_template_version":1,"amendment_reason":"Require common simulated certificate evidence","supersedes":"c84afaac-ee0c-4643-bcb2-00e9c4970376"},"revision":1,"id":"db077bec-543c-4fa7-bb39-d0bd78413f8c","created_at":"2026-10-13T21:17:31.212000+00:00","project_revision":20}
+E       assert 200 == 201
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests\integration\test_security_review.py:37: AssertionError</failure></testcase><testcase classname="tests.integration.test_controls" name="test_custom_brief_freezes_scope_and_validates_unique_lines" file="tests\integration\test_controls.py" line="162" time="0.617" /><testcase classname="tests.integration.test_foundation" name="test_real_postgresql_migration_constraints" file="tests\integration\test_foundation.py" line="13" time="0.288" /><testcase classname="tests.integration.test_foundation" name="test_sessions_workspace_csrf_revocation" file="tests\integration\test_foundation.py" line="23" time="0.630" /><testcase classname="tests.integration.test_foundation" name="test_role_revocation_takes_effect_immediately" file="tests\integration\test_foundation.py" line="46" time="0.480" /><testcase classname="tests.integration.test_foundation" name="test_expired_sessions_are_denied" file="tests\integration\test_foundation.py" line="54" time="0.847" /><testcase classname="tests.integration.test_foundation" name="test_cross_organization_project_isolation" file="tests\integration\test_foundation.py" line="65" time="0.826" /><testcase classname="tests.integration.test_foundation" name="test_private_evidence_and_malicious_upload" file="tests\integration\test_foundation.py" line="75" time="0.874" /><testcase classname="tests.integration.test_foundation" name="test_profile_verification_role_and_audit" file="tests\integration\test_foundation.py" line="111" time="0.903" /><testcase classname="tests.integration.test_foundation" name="test_immutable_audit_and_transactional_outbox" file="tests\integration\test_foundation.py" line="131" time="0.655" /><testcase classname="tests.integration.test_foundation" name="test_optimistic_revision_idempotent_retry_and_payload_binding" file="tests\integration\test_foundation.py" line="157" time="0.918" /><testcase classname="tests.integration.test_operations" name="test_export_snapshot_is_frozen_and_private" file="tests\integration\test_operations.py" line="18" time="1.145" /><testcase classname="tests.integration.test_operations" name="test_csv_formula_cells_are_escaped" file="tests\integration\test_operations.py" line="43" time="0.002" /><testcase classname="tests.integration.test_operations" name="test_closure_requires_original_quantity_inspections_and_replacements" file="tests\integration\test_operations.py" line="51" time="2.465" /><testcase classname="tests.integration.test_performance" name="test_twenty_supplier_ahp_and_topsis_api_timings" file="tests\integration\test_performance.py" line="115" time="10.203"><properties><property name="NFR-04" value="20 suppliers / 7 criteria / 10 warm cycles; AHP+approval p95=0.281390s; TOPSIS p95=0.548938s" /></properties></testcase><testcase classname="tests.integration.test_security_review" name="test_losing_contractor_summary_omits_competitor_awards_and_financials" file="tests\integration\test_security_review.py" line="232" time="2.443" /><testcase classname="tests.integration.test_security_review" name="test_typed_document_policies_deny_losing_bidder_and_foreign_resource_spoof" file="tests\integration\test_security_review.py" line="262" time="2.825" /><testcase classname="tests.integration.test_security_review" name="test_supplier_member_cannot_review_own_selected_commercial_quote" file="tests\integration\test_security_review.py" line="304" time="5.528" /><testcase classname="tests.integration.test_security_review" name="test_new_ahp_version_blocks_old_recommendations_but_preserves_replay" file="tests\integration\test_security_review.py" line="357" time="5.069" /><testcase classname="tests.integration.test_security_review" name="test_predicted_revision_cannot_restore_cancelled_contractor_authority" file="tests\integration\test_security_review.py" line="402" time="3.878" /><testcase classname="tests.integration.test_security_review" name="test_membership_revocation_during_preflight_blocks_the_real_command" file="tests\integration\test_security_review.py" line="438" time="3.964" /><testcase classname="tests.integration.test_security_review" name="test_freshness_tracks_participating_profiles_without_global_invalidation[3-False]" file="tests\integration\test_security_review.py" line="476" time="3.636" /><testcase classname="tests.integration.test_security_review" name="test_freshness_tracks_participating_profiles_without_global_invalidation[1-True]" file="tests\integration\test_security_review.py" line="476" time="3.361" /><testcase classname="tests.integration.test_worker" name="test_savepoint_failure_preserves_other_jobs_and_backoff" file="tests\integration\test_worker.py" line="29" time="0.352" /><testcase classname="tests.integration.test_worker" name="test_malformed_job_reaches_visible_failure_limit_without_spin" file="tests\integration\test_worker.py" line="75" time="0.350" /><testcase classname="tests.integration.test_worker" name="test_explicit_private_recipients_and_generic_titles" file="tests\integration\test_worker.py" line="96" time="0.303" /><testcase classname="tests.integration.test_worker" name="test_scheduled_deadlines_order_dates_and_receipts_are_deduped" file="tests\integration\test_worker.py" line="302" time="0.621" /><testcase classname="tests.integration.test_worker" name="test_scheduler_requires_explicit_timezone" file="tests\integration\test_worker.py" line="353" time="0.001" /><testcase classname="tests.integration.test_workflow" name="test_project_creation_retry_does_not_create_another_project" file="tests\integration\test_workflow.py" line="40" time="0.642" /><testcase classname="tests.integration.test_workflow" name="test_draft_validation_and_customer_isolation" file="tests\integration\test_workflow.py" line="65" time="0.795" /><testcase classname="tests.integration.test_workflow" name="test_receipt_replay_defects_replacements_and_kpi_denominators" file="tests\integration\test_workflow.py" line="185" time="1.290" /><testcase classname="tests.integration.test_workflow" name="test_supplier_receipt_permission_and_project_commercial_projection" file="tests\integration\test_workflow.py" line="258" time="0.692" /><testcase classname="tests.integration.test_workflow" name="test_inconsistent_ahp_and_superseded_baseline_cannot_be_approved" file="tests\integration\test_workflow.py" line="281" time="1.190" /><testcase classname="tests.integration.test_workflow" name="test_shared_capacity_is_reserved_transactionally_across_projects" file="tests\integration\test_workflow.py" line="378" time="3.094" /></testsuite></testsuites>

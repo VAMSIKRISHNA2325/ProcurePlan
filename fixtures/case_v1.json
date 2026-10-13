@@ -1,0 +1,14 @@
+{
+  "version": "solar-5mw-1",
+  "classification": "SIMULATED academic data; no certified engineering or field savings claims",
+  "capacity_dc_mw": "5",
+  "capacity_ac_mw": "4",
+  "currency": "INR",
+  "region": "Punjab",
+  "contractors": 5,
+  "eligible_contractors": 3,
+  "packages": ["modules", "inverters", "structures", "transformer", "cables", "switchgear", "scada", "civil"],
+  "suppliers": 6,
+  "exceptions": ["capacity failure", "region failure", "SCADA omission", "lower-spec transformer", "cheapest capacity failure", "CR 0.17971427575388504", "quote revision", "six suppliers vs limit four", "transformer long lead", "predecessor moved ten days", "late partial defective receipt"],
+  "generation": "scripts/seed.py participant/bootstrap records; acceptance API journey supplies workflow evidence"
+}

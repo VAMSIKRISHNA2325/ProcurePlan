@@ -1,0 +1,222 @@
+name: ProcurePlan verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      browser_journey:
+        description: Run the simulated local browser journey with its own seeded database
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: procureplan-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONPATH: apps/api
+  ENVIRONMENT: development
+  NEXT_TELEMETRY_DISABLED: "1"
+  API_INTERNAL_URL: http://127.0.0.1:8000
+
+jobs:
+  verify:
+    name: Locked build, migrations and PostgreSQL tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.11-bookworm@sha256:639ab7ceb90e13123085b741fb31ef493fba25463002f6da665352e7b534b652
+        env:
+          POSTGRES_USER: procureplan
+          POSTGRES_DB: procureplan_test
+          # Disposable runner only. No hosted or local operator credential is used.
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U procureplan -d procureplan_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://procureplan:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:55432/procureplan_test
+      TEST_DATABASE_URL: postgresql+psycopg://procureplan:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:55432/procureplan_test
+      APP_ORIGIN: http://localhost:3000
+      UPLOAD_DIR: .runtime/test-evidence-files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned uv and Python
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.26"
+          python-version: "3.13.14"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+      - name: Install pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.21.0"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          uv python install 3.13.14
+          uv sync --locked
+          npm ci --prefix apps/web --no-fund --no-audit
+          mkdir -p .runtime/ci
+      - name: Lint and build production frontend
+        run: |
+          .venv/bin/python -m ruff check apps/api scripts tests
+          npm run typecheck --prefix apps/web
+          npm run build --prefix apps/web
+      - name: Apply all PostgreSQL migrations
+        run: .venv/bin/python -m alembic -c apps/api/alembic.ini upgrade head
+      - name: Run unit and real PostgreSQL integration tests
+        # One pytest process: dataset fixtures truncate this disposable DB.
+        run: .venv/bin/python -m pytest tests/unit tests/integration -q --junitxml=.runtime/ci/backend.xml
+      - name: Retain backend result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .runtime/ci/backend.xml
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
+  browser:
+    name: Opt-in separate-role simulated browser journey
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.browser_journey
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.11-bookworm@sha256:639ab7ceb90e13123085b741fb31ef493fba25463002f6da665352e7b534b652
+        env:
+          POSTGRES_USER: procureplan
+          POSTGRES_DB: procureplan_browser_disposable
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U procureplan -d procureplan_browser_disposable"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      # The live API/worker use this app DB. No integration dataset fixture runs here.
+      DATABASE_URL: postgresql+psycopg://procureplan:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:55432/procureplan_browser_disposable
+      # conftest changes only the pytest process, never the external API process.
+      TEST_DATABASE_URL: postgresql+psycopg://procureplan:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:55432/procureplan_browser_control_test
+      APP_ORIGIN: http://localhost:3140
+      UPLOAD_DIR: .runtime/ci-evidence-files
+      PROCUREPLAN_BROWSER_TESTS: "1"
+      PROCUREPLAN_BROWSER_URL: http://localhost:3140
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.26"
+          python-version: "3.13.14"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.21.0"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install and build browser application
+        run: |
+          uv python install 3.13.14
+          uv sync --locked
+          npm ci --prefix apps/web --no-fund --no-audit
+          npm run build --prefix apps/web
+          .venv/bin/python -m playwright install --with-deps chromium
+          mkdir -p .runtime/ci trackers/evidence
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          evidence = Path("trackers/evidence")
+          for old_artifact in [evidence / "browser-metrics.json", *evidence.glob("browser-*.png")]:
+              if old_artifact.is_file():
+                  old_artifact.unlink()
+          PY
+      - name: Prepare separate databases and private simulated seed
+        run: |
+          .venv/bin/python - <<'PY'
+          import os
+          import psycopg
+          from psycopg import sql
+          url = os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1)
+          with psycopg.connect(url, autocommit=True) as connection:
+              connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier("procureplan_browser_control_test")))
+          PY
+          .venv/bin/python -m alembic -c apps/api/alembic.ini upgrade head
+          .venv/bin/python scripts/seed.py
+      - name: Start live API, worker and production web
+        run: |
+          nohup .venv/bin/python -m uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 8000 --no-access-log > .runtime/ci/api.log 2>&1 &
+          echo "$!" > .runtime/ci/api.pid
+          nohup .venv/bin/python -m app.worker > .runtime/ci/worker.log 2>&1 &
+          echo "$!" > .runtime/ci/worker.pid
+          (cd apps/web && exec npm run start) > .runtime/ci/web.log 2>&1 &
+          echo "$!" > .runtime/ci/web.pid
+          .venv/bin/python - <<'PY'
+          import time
+          import urllib.error
+          import urllib.request
+          deadline = time.monotonic() + 90
+          paths = ["/api/v1/health", "/api/v1/ready", "/"]
+          while time.monotonic() < deadline:
+              try:
+                  for path in paths:
+                      with urllib.request.urlopen("http://localhost:3140" + path, timeout=3) as response:
+                          if response.status != 200:
+                              raise RuntimeError("Application not ready")
+                  break
+              except (OSError, urllib.error.URLError, RuntimeError):
+                  time.sleep(1)
+          else:
+              raise SystemExit("Live browser application did not become ready within 90 seconds")
+          PY
+      - name: Run actual separate-role browser journey
+        id: browser_run
+        run: |
+          echo "started=true" >> "$GITHUB_OUTPUT"
+          .venv/bin/python -m pytest tests/e2e -q --junitxml=.runtime/ci/browser.xml
+      - name: Stop only recorded application processes
+        if: always()
+        run: |
+          for service in web worker api; do
+            pid_file=".runtime/ci/${service}.pid"
+            if [ -f "$pid_file" ]; then
+              service_pid=$(cat "$pid_file")
+              case "$service_pid" in
+                ''|*[!0-9]*) exit 1 ;;
+                *) kill "$service_pid" 2>/dev/null || true ;;
+              esac
+            fi
+          done
+      - name: Retain selected simulated browser evidence
+        if: always() && steps.browser_run.outputs.started == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: simulated-browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .runtime/ci/browser.xml
+            trackers/evidence/browser-metrics.json
+            trackers/evidence/browser-*.png
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+          # Never upload .env, demo credentials, reset tokens, DB dumps or general logs.

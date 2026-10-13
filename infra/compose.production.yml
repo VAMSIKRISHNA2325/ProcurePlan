@@ -1,0 +1,27 @@
+# Preparation only. Requires a named authorized host, real certificates and secrets.
+services:
+  postgres:
+    ports: !reset []
+    restart: unless-stopped
+  migrate:
+    environment:
+      ENVIRONMENT: production
+      APP_ORIGIN: ${PUBLIC_ORIGIN:?Set the authorized HTTPS origin}
+  api:
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      APP_ORIGIN: ${PUBLIC_ORIGIN:?Set the authorized HTTPS origin}
+  worker:
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      APP_ORIGIN: ${PUBLIC_ORIGIN:?Set the authorized HTTPS origin}
+  web:
+    restart: unless-stopped
+  proxy:
+    restart: unless-stopped
+    ports: !override ["${PUBLIC_BIND:-127.0.0.1}:443:443"]
+    volumes:
+      - ./nginx.tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${TLS_DIR:?Set the private certificate directory}:/etc/nginx/tls:ro

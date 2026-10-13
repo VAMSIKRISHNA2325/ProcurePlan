@@ -1,0 +1,257 @@
+{
+  "evidence_version": 1,
+  "requirement_id": "NFR-04",
+  "classification": "SIMULATED_POSTGRESQL_API_MEASUREMENT",
+  "measured_at_utc": "2026-10-13T21:23:47.106262+00:00",
+  "runtime": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "logical_cpu_count": 12,
+    "python": "3.13.14",
+    "python_implementation": "CPython",
+    "packages": {
+      "fastapi": "0.143.0",
+      "sqlalchemy": "2.0.52",
+      "psycopg": "3.3.6",
+      "numpy": "2.5.4",
+      "ortools": "9.15.6755"
+    }
+  },
+  "dataset": {
+    "suppliers": 20,
+    "eligible_suppliers": 20,
+    "criteria": 7,
+    "packages": 1,
+    "boq_lines": 1,
+    "simulated": true,
+    "project_id": "99b4acff-ebef-457a-b27d-24a90138bd18",
+    "rfq_id": "3e7e0ce6-6413-40a4-a3b8-5fddb4f7d419",
+    "logical_as_of": "2026-10-16T06:00:00+00:00",
+    "quote_ids": [
+      "104f8039-0aab-47e0-a743-88f0f8fcdfc4",
+      "1421554a-d277-4c6d-b4dd-2509561990f1",
+      "1890e45d-5362-4aea-a2f1-88f9136a5701",
+      "1e06694f-0a8f-4719-ad36-f6c43793fc9e",
+      "2c791495-d65d-4d91-a1a7-40d9b690e1cf",
+      "37cda0d9-5f3c-48b1-b533-7aff8bd7be74",
+      "4396fbe0-1a10-4820-8483-386e10b0b031",
+      "5c3f78e4-f28e-4259-a822-36f2b0390cec",
+      "5c7befe2-df33-4dee-8d2d-901e75928f51",
+      "5f24376d-a001-469e-9b9f-2b442c6fe6c2",
+      "66ab0620-eeb6-4bf5-8428-d2d2a57ffa97",
+      "9b8707ef-c2a1-44f1-bef2-b1b276c81ced",
+      "9c306f23-39f7-4d8d-9e4a-cc405d41ddef",
+      "c742f699-5abb-49f4-a64c-3f015cc83e41",
+      "ce4ae432-abb5-4cb9-87de-c561fb61b8df",
+      "d0abf0b6-248e-4ee3-ac05-d1ba7b83ab7a",
+      "eaa05751-3158-47d1-aef3-b0c76ec31733",
+      "f1ec70e9-51e0-4425-8ca0-001487bcc535",
+      "fe438591-aa41-4095-9e50-26c61b9c1d42",
+      "fe833e2c-5d3b-4c0a-871f-9c7527ab7649"
+    ],
+    "quote_versions": {
+      "1e06694f-0a8f-4719-ad36-f6c43793fc9e": 2,
+      "f1ec70e9-51e0-4425-8ca0-001487bcc535": 1,
+      "4396fbe0-1a10-4820-8483-386e10b0b031": 1,
+      "37cda0d9-5f3c-48b1-b533-7aff8bd7be74": 1,
+      "9c306f23-39f7-4d8d-9e4a-cc405d41ddef": 1,
+      "ce4ae432-abb5-4cb9-87de-c561fb61b8df": 1,
+      "5f24376d-a001-469e-9b9f-2b442c6fe6c2": 1,
+      "eaa05751-3158-47d1-aef3-b0c76ec31733": 1,
+      "c742f699-5abb-49f4-a64c-3f015cc83e41": 1,
+      "1890e45d-5362-4aea-a2f1-88f9136a5701": 1,
+      "9b8707ef-c2a1-44f1-bef2-b1b276c81ced": 1,
+      "1421554a-d277-4c6d-b4dd-2509561990f1": 2,
+      "104f8039-0aab-47e0-a743-88f0f8fcdfc4": 1,
+      "66ab0620-eeb6-4bf5-8428-d2d2a57ffa97": 1,
+      "fe833e2c-5d3b-4c0a-871f-9c7527ab7649": 1,
+      "5c3f78e4-f28e-4259-a822-36f2b0390cec": 1,
+      "5c7befe2-df33-4dee-8d2d-901e75928f51": 1,
+      "2c791495-d65d-4d91-a1a7-40d9b690e1cf": 1,
+      "d0abf0b6-248e-4ee3-ac05-d1ba7b83ab7a": 1,
+      "fe438591-aa41-4095-9e50-26c61b9c1d42": 1
+    },
+    "supplier_profile_rows": 24,
+    "postgresql_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+  },
+  "protocol": {
+    "measured_cycles": 10,
+    "warmup_cycles_excluded": 1,
+    "transport": "Authenticated FastAPI TestClient ASGI requests with real PostgreSQL",
+    "included": [
+      "Request middleware, session, CSRF, role and relationship checks",
+      "Version validation and locked command transaction",
+      "Eligibility/source snapshot queries, calculations and hashes",
+      "Audit/outbox/idempotency writes, PostgreSQL commit and JSON response parsing"
+    ],
+    "excluded": [
+      "Fixture cloning, seeded workflow setup and login",
+      "Warmup cycle",
+      "TCP, reverse proxy and browser/network latency"
+    ],
+    "scope": "Local academic API calculation evidence; not a load, production-hosting or participant study",
+    "conditions": "Background processes and CPU utilization were not isolated or measured."
+  },
+  "ahp_calculation": {
+    "samples": 10,
+    "seconds": [
+      0.16967980000481475,
+      0.20885060000000522,
+      0.25328640000952873,
+      0.2571211000031326,
+      0.25594709999859333,
+      0.2369844000058947,
+      0.25072979999822564,
+      0.2754949999944074,
+      0.2771805999946082,
+      0.29174739999871235
+    ],
+    "minimum_seconds": 0.16967980000481475,
+    "maximum_seconds": 0.29174739999871235,
+    "mean_seconds": 0.24770222000079228,
+    "median_seconds": 0.25461675000406103,
+    "p50_seconds": 0.25328640000952873,
+    "p95_seconds": 0.29174739999871235,
+    "p99_seconds": 0.29174739999871235,
+    "percentile_method": "Nearest rank; ceil(percentile * sample_count), one-based"
+  },
+  "ahp_approval": {
+    "samples": 10,
+    "seconds": [
+      0.14892150000378024,
+      0.2144731000007596,
+      0.18096640000294428,
+      0.19322849999298342,
+      0.17720869999902789,
+      0.18448470000294037,
+      0.197715899994364,
+      0.1696252999972785,
+      0.14594260000740178,
+      0.16059060000407044
+    ],
+    "minimum_seconds": 0.14594260000740178,
+    "maximum_seconds": 0.2144731000007596,
+    "mean_seconds": 0.17731573000055506,
+    "median_seconds": 0.17908755000098608,
+    "p50_seconds": 0.17720869999902789,
+    "p95_seconds": 0.2144731000007596,
+    "p99_seconds": 0.2144731000007596,
+    "percentile_method": "Nearest rank; ceil(percentile * sample_count), one-based"
+  },
+  "ahp_calculation_plus_approval": {
+    "samples": 10,
+    "seconds": [
+      0.318601300008595,
+      0.4233237000007648,
+      0.434252800012473,
+      0.450349599996116,
+      0.4331557999976212,
+      0.4214691000088351,
+      0.44844569999258965,
+      0.4451202999916859,
+      0.42312320000201,
+      0.4523380000027828
+    ],
+    "minimum_seconds": 0.318601300008595,
+    "maximum_seconds": 0.4523380000027828,
+    "mean_seconds": 0.42501795000134734,
+    "median_seconds": 0.4337043000050471,
+    "p50_seconds": 0.4331557999976212,
+    "p95_seconds": 0.4523380000027828,
+    "p99_seconds": 0.4523380000027828,
+    "percentile_method": "Nearest rank; ceil(percentile * sample_count), one-based"
+  },
+  "topsis": {
+    "samples": 10,
+    "seconds": [
+      0.8112305999966338,
+      0.7207754999981262,
+      0.7617638000083389,
+      0.7646918999962509,
+      0.6792620999913197,
+      0.7867301999940537,
+      0.6298869000020204,
+      0.7795127999997931,
+      0.8007484999980079,
+      0.7824914999946486
+    ],
+    "minimum_seconds": 0.6298869000020204,
+    "maximum_seconds": 0.8112305999966338,
+    "mean_seconds": 0.7517093799979193,
+    "median_seconds": 0.772102349998022,
+    "p50_seconds": 0.7646918999962509,
+    "p95_seconds": 0.8112305999966338,
+    "p99_seconds": 0.8112305999966338,
+    "percentile_method": "Nearest rank; ceil(percentile * sample_count), one-based"
+  },
+  "immutable_run_sources": [
+    {
+      "ahp_run_id": "7d055a96-85a7-49d1-b07a-25d81271d355",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "2a23d225-028b-4037-96c7-186e3a1c8f6b",
+      "topsis_input_hash": "efb301f46fa1396456204366f107af4e8f49b43b7f5f9c60f248be5cc11924d1"
+    },
+    {
+      "ahp_run_id": "8c3def44-939e-4c70-aa83-f28b34d3e3a5",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "8aaa45b6-3341-4bae-84a3-0541f81be0a4",
+      "topsis_input_hash": "d9e09fe8b4873c4578430cdeea7222f6797a8cadbca0312a178d6f3df6ca9f5a"
+    },
+    {
+      "ahp_run_id": "e1fa9c96-76e1-4786-b510-88ab3d282d69",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "e738623d-da2f-40f9-a92a-3e0cb853cae1",
+      "topsis_input_hash": "bfb59dfe8de17381937ad03703ac43b34e4b91417525fe7dba54140317bfa701"
+    },
+    {
+      "ahp_run_id": "9ae9ff24-b9bf-4f7f-a27d-0f290958e9b1",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "eddaef7b-59f2-41aa-9b97-50736ecdab0f",
+      "topsis_input_hash": "9ea05b5c84c6d46086ee96f3d71f1f84016eb4f43249cb88b2e37ce678df8939"
+    },
+    {
+      "ahp_run_id": "1c6cf744-d1fb-460e-89c4-326a7ab531f6",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "c5397c55-cd00-4bc8-a4d0-dc66dc7ccf0b",
+      "topsis_input_hash": "66d0e67682ee75547d2c13b2dafcd55010212b26fb136c0942e1b9b0ef633ca1"
+    },
+    {
+      "ahp_run_id": "8a65b2ed-5bff-4234-99bc-59f7ad411754",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "a26c39da-a714-4cb4-ae30-a135dde65ecc",
+      "topsis_input_hash": "f7b5fdf544a52e6e40452d3dbb295dde08c97d4e66d151be4058c4e672ae9a55"
+    },
+    {
+      "ahp_run_id": "bc1744a2-3b29-43c6-8ee9-7f789f7c7db2",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "3e9e2ba3-3986-4ed5-8f11-7ac42b9a0603",
+      "topsis_input_hash": "3a7c926fb30c68d044e62b930c23f889b6ac0e18db4701142f334e83f59f7c06"
+    },
+    {
+      "ahp_run_id": "9ead7c35-9d76-461a-aba1-c159fe6abe66",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "8b19886d-6994-46e8-9bd0-44fd6e020e3c",
+      "topsis_input_hash": "f215f4b94c300d4989af9144526510e84337bc691176d16366f6f22c4f920480"
+    },
+    {
+      "ahp_run_id": "43be0b5a-94cb-4de4-9fde-2a1d8767e318",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "b3277894-ce5c-45cf-b506-18a02cac47f4",
+      "topsis_input_hash": "79fc2a07ad6cd01ec92eb6c87275700ad216a8885355bf06c9a4756698bb4588"
+    },
+    {
+      "ahp_run_id": "1faf75da-a368-4d96-ae55-97e159148d4e",
+      "ahp_input_hash": "c8ae789d8cb6c5d5d6f1e6a03b6750345dca84cf363f8734efbd2e87795ac4a5",
+      "topsis_run_id": "dac950c5-9160-44b5-ba1d-5ff4e53b0fa5",
+      "topsis_input_hash": "1db1597ab8cef3ef8e1061dcc30c33bf7c9334de1ddc696776fc0434d6e11c60"
+    }
+  ],
+  "gate": {
+    "threshold_seconds": 3,
+    "ahp_p95_within_threshold": true,
+    "topsis_p95_within_threshold": true,
+    "all_measured_cycles_within_threshold": true
+  },
+  "disclaimer": "Simulated academic fixtures; no real procurement, measured field performance or project savings are established."
+}

@@ -1,0 +1,9 @@
+.git
+.venv
+.runtime
+.env
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+trackers/evidence

@@ -3,7 +3,7 @@ from pathlib import Path
 from uuid import uuid4
 import hashlib
 import secrets
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
@@ -573,16 +573,37 @@ def grant_membership(body: Grant, request: Request, actor=Depends(current_actor)
 
 
 @router.get("/notifications")
-def notifications(actor=Depends(current_actor), db=Depends(get_db)):
+def notifications(
+    unread_only: bool = False,
+    offset: int = Query(default=0, ge=0, le=1000000),
+    actor=Depends(current_actor),
+    db=Depends(get_db),
+):
+    conditions = [Notification.user_id == actor.user_id]
+    if unread_only:
+        conditions.append(Notification.read_at.is_(None))
     rows = list(
         db.scalars(
             select(Notification)
-            .where(Notification.user_id == actor.user_id)
-            .order_by(Notification.created_at.desc())
+            .where(*conditions)
+            .order_by(Notification.created_at.desc(), Notification.id.desc())
+            .offset(offset)
             .limit(100)
         )
     )
-    return {"notifications": [serialize(n) for n in rows], "unread": sum(n.read_at is None for n in rows)}
+    unread = db.scalar(
+        select(func.count())
+        .select_from(Notification)
+        .where(Notification.user_id == actor.user_id, Notification.read_at.is_(None))
+    )
+    total = db.scalar(select(func.count()).select_from(Notification).where(*conditions))
+    return {
+        "notifications": [serialize(n) for n in rows],
+        "unread": unread,
+        "total": total,
+        "offset": offset,
+        "has_more": offset + len(rows) < total,
+    }
 
 
 @router.post("/notifications/{notification_id}/read")

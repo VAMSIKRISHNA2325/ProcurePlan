@@ -2930,6 +2930,18 @@ def complete_project(
                 "Every engineering line and current purchase order must be fulfilled and closed before project completion",
                 422,
             )
+        for baseline in boq.data["lines"]:
+            delivered = [line for po in orders for line in po.data["lines"] if line["line_id"] == baseline["id"]]
+            if any(
+                line["unit"] != baseline["unit"] or line.get("specification") != baseline["specification"]
+                for line in delivered
+            ) or sum((Decimal(str(line["quantity"])) for line in delivered), Decimal(0)) != Decimal(
+                str(baseline["quantity"])
+            ):
+                fail(
+                    "Closed order quantities, units and specifications must reconcile with the current approved engineering baseline",
+                    422,
+                )
         if any(p.status in {"PROPOSED", "REVIEWED"} for p in rows(db, Portfolio, project_id=project.id)):
             fail("Resolve pending procurement approvals before completing the project")
         project.status = "COMPLETED"

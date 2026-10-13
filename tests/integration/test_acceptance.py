@@ -862,6 +862,53 @@ def test_postgresql_academic_acceptance_journey(dataset, client_factory, databas
             f"/purchase-orders/{po['id']}/close",
             {"reason": "All original and replacement quantities reconciled"},
         )
+    # A changed approved baseline cannot be marked complete using old closed quantities.
+    increased_lines = deepcopy(boq_v2["data"]["lines"])
+    increased_lines[0]["quantity"] = "150"
+    changed_boq = journey.post(
+        "contractor-2",
+        prefix + "/boqs",
+        {
+            "lines": increased_lines,
+            "change_summary": "SIMULATED post-delivery engineering increase requires new procurement",
+        },
+        status=201,
+    )
+    journey.post(
+        "reviewer",
+        f"/boqs/{changed_boq['id']}/review",
+        {"decision": "approve", "reason": "Reviewed changed simulated engineering quantities"},
+    )
+    journey.post(
+        "customer",
+        f"/boqs/{changed_boq['id']}/approve",
+        {"decision": "approve", "reason": "Customer approves revised scope; delivery still must reconcile"},
+    )
+    journey.post(
+        "customer",
+        prefix + "/complete",
+        {"reason": "Old delivered units cannot satisfy increased approved scope"},
+        status=422,
+    )
+    reconciled_boq = journey.post(
+        "contractor-2",
+        prefix + "/boqs",
+        {
+            "lines": boq_v2["data"]["lines"],
+            "change_summary": "SIMULATED customer scope revision restores reconciled delivered baseline",
+        },
+        status=201,
+    )
+    journey.post(
+        "reviewer",
+        f"/boqs/{reconciled_boq['id']}/review",
+        {"decision": "approve", "reason": "Independent review confirms final delivered engineering scope"},
+    )
+    journey.post(
+        "customer",
+        f"/boqs/{reconciled_boq['id']}/approve",
+        {"decision": "approve", "reason": "Customer accepts the final reconciled engineering baseline"},
+    )
     completed = journey.post(
         "customer", prefix + "/complete", {"reason": "Customer confirms all approved scope received and inspected"}
     )

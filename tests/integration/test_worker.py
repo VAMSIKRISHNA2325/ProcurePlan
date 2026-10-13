@@ -354,3 +354,31 @@ def test_scheduled_deadlines_order_dates_and_receipts_are_deduped(database, data
 def test_scheduler_requires_explicit_timezone():
     with pytest.raises(ValueError, match="timezone-aware"):
         worker.schedule_once(datetime(2027, 3, 10))
+
+
+def test_unread_count_covers_entire_private_inbox(database, dataset, client_factory):
+    with Session(database) as db:
+        for _ in range(105):
+            db.add(
+                Outbox(
+                    event="project.created", data={"recipients": [dataset["customer"]["org_id"]]}, available_at=AS_OF
+                )
+            )
+        db.add(
+            Outbox(event="project.created", data={"recipients": [dataset["supplier-1"]["org_id"]]}, available_at=AS_OF)
+        )
+        db.commit()
+    while worker.drain_once(AS_OF):
+        pass
+    customer = client_factory()
+    response = customer.get("/api/v1/notifications").json()
+    assert len(response["notifications"]) == 100 and response["unread"] == 105
+    older = customer.get("/api/v1/notifications?offset=100").json()
+    assert len(older["notifications"]) == 5 and older["has_more"] is False
+    assert not {n["id"] for n in response["notifications"]} & {n["id"] for n in older["notifications"]}
+    assert customer.post(f"/api/v1/notifications/{response['notifications'][0]['id']}/read").status_code == 200
+    assert customer.get("/api/v1/notifications").json()["unread"] == 104
+    unread = customer.get("/api/v1/notifications?unread_only=true&offset=100").json()
+    assert len(unread["notifications"]) == 4 and unread["total"] == 104
+    supplier = client_factory("supplier-1")
+    assert supplier.get("/api/v1/notifications").json()["unread"] == 1

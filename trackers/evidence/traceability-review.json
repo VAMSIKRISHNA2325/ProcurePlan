@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_WORDING_PRESERVED_AND_EVIDENCE_RECONCILED",
+  "verified_at_utc": "2026-10-13T22:38:33.324018+00:00",
+  "source_revision": "8e2d5831843cbaf50afa8baf040d5b0baf07d43f",
+  "planning_baseline": "23ef93ad6808f32968677e2c21aaede8cfa356a4",
+  "requirements": {
+    "total": 79,
+    "done": 77,
+    "verifying": [
+      "NFR-01",
+      "NFR-11"
+    ]
+  },
+  "tasks": {
+    "total": 56,
+    "done": 51,
+    "verifying": [
+      "P01-04",
+      "P12-02",
+      "P12-04",
+      "P13-03"
+    ],
+    "blocked": [
+      "P13-04"
+    ]
+  },
+  "source_columns_compared_exactly": [
+    "Requirement_ID",
+    "Type",
+    "Priority",
+    "Module",
+    "Source_Requirement",
+    "Source_Acceptance",
+    "Planned_Phase"
+  ],
+  "boundary": "DONE means recorded software verification, not real engineering effectiveness, participant usability, external CI or hosted deployment."
+}

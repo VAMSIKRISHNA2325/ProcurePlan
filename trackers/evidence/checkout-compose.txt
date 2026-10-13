@@ -1,0 +1,256 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.10kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from api.Dockerfile
+#2 transferring dockerfile: 613B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from web.Dockerfile
+#3 transferring dockerfile: 839B 0.0s done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:24.21.0-trixie-slim@sha256:8ec5d7557396cfe32d21c3f9c13072355ceab22b584578ca4bb28af31120cffe
+#4 DONE 0.0s
+
+#5 [web internal] load .dockerignore
+#5 transferring context: 149B done
+#5 DONE 0.0s
+
+#6 [web build 1/6] FROM docker.io/library/node:24.21.0-trixie-slim@sha256:8ec5d7557396cfe32d21c3f9c13072355ceab22b584578ca4bb28af31120cffe
+#6 resolve docker.io/library/node:24.21.0-trixie-slim@sha256:8ec5d7557396cfe32d21c3f9c13072355ceab22b584578ca4bb28af31120cffe 0.0s done
+#6 DONE 0.0s
+
+#7 [web internal] load build context
+#7 transferring context: 2.36kB done
+#7 DONE 0.0s
+
+#8 [web build 3/6] COPY apps/web/package.json apps/web/package-lock.json ./
+#8 CACHED
+
+#9 [web build 4/6] RUN npm ci --no-fund --no-audit
+#9 CACHED
+
+#10 [web build 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [web build 5/6] COPY apps/web ./
+#11 CACHED
+
+#12 [api internal] load metadata for docker.io/library/python:3.13.14-slim-bookworm@sha256:67a1e1f215ccda113cfc024e8639049257e88f273898f595b61476d128d387e8
+#12 DONE 2.7s
+
+#5 [worker internal] load .dockerignore
+#5 transferring context: 149B done
+#5 DONE 0.0s
+
+#13 [api 1/8] FROM docker.io/library/python:3.13.14-slim-bookworm@sha256:67a1e1f215ccda113cfc024e8639049257e88f273898f595b61476d128d387e8
+#13 resolve docker.io/library/python:3.13.14-slim-bookworm@sha256:67a1e1f215ccda113cfc024e8639049257e88f273898f595b61476d128d387e8 0.0s done
+#13 DONE 0.0s
+
+#14 [migrate internal] load build context
+#14 transferring context: 2.35kB done
+#14 DONE 0.0s
+
+#15 [migrate 2/8] WORKDIR /app
+#15 CACHED
+
+#16 [migrate 4/8] RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+#16 CACHED
+
+#17 [migrate 5/8] COPY apps/api ./apps/api
+#17 CACHED
+
+#18 [migrate 3/8] COPY requirements.lock ./requirements.lock
+#18 CACHED
+
+#19 [migrate 6/8] COPY scripts ./scripts
+#19 CACHED
+
+#20 [migrate 7/8] COPY fixtures ./fixtures
+#20 CACHED
+
+#21 [api 8/8] RUN groupadd --gid 10001 procureplan && useradd --uid 10001 --gid 10001 --create-home procureplan && mkdir -p /private/evidence && chown -R procureplan:procureplan /private /app
+#21 CACHED
+
+#22 [web build 6/6] RUN mkdir -p public && npm run build
+#22 0.330 
+#22 0.330 > procureplan-web@0.1.0 build
+#22 0.330 > next build --webpack
+#22 0.330 
+#22 0.720 ▲ Next.js 16.4.0 (webpack)
+#22 1.040 ✓ Running next.config.ts took 318ms
+#22 1.057 
+#22 1.084   Creating an optimized production build ...
+#22 ...
+
+#21 [migrate 8/8] RUN groupadd --gid 10001 procureplan && useradd --uid 10001 --gid 10001 --create-home procureplan && mkdir -p /private/evidence && chown -R procureplan:procureplan /private /app
+#21 CACHED
+
+#23 [worker] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:8939bc15f93e0814ce1ef147c0561f9ba8cd2f18264b2f520cdd602e030444b7 done
+#23 exporting config sha256:a388e2af9397e4751b6fc142b597fb9f14427abd312f826b9ee97cf602069d5c done
+#23 exporting attestation manifest sha256:ace83a5650bd1e47b54fda864276b15c508dc065d800b1b8ca4dd1073d2bb7a9 0.1s done
+#23 exporting manifest list sha256:bb8d302fda8ce7e2141c19018899bb430d6efe47a7d402c6c1067e46d2ac2c45 0.0s done
+#23 naming to docker.io/library/procureplan-checkout-worker:latest 0.0s done
+#23 unpacking to docker.io/library/procureplan-checkout-worker:latest 0.1s done
+#23 DONE 0.3s
+
+#24 [migrate] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:f6a8815b7696d7878672b6da5cc2a18bd24089395d23869b1f281673c56a8126 done
+#24 exporting config sha256:c33b83af7ac9e754c4321aa683a557b96f43f15e363c0f619053516bc8013462 0.0s done
+#24 exporting attestation manifest sha256:82eb10e0d06f1673bc00e28f2464962b94fe9dacecf4d70e57150801001b4030 0.0s done
+#24 exporting manifest list sha256:b9ef27c1498839c0ff3723db81785b482dbc5dc0136d606890b47f10344a69e8 0.0s done
+#24 naming to docker.io/library/procureplan-checkout-migrate:latest done
+#24 unpacking to docker.io/library/procureplan-checkout-migrate:latest 0.1s done
+#24 DONE 0.3s
+
+#25 [api] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:8704d746bc9e83e518c8dd3815ad7b625a990e380e8d947e58df19da93e7ef91 done
+#25 exporting config sha256:e1eee77a32e30dd4cbe63251dfc996fa46114fd574bd386207d1fbaa17120875 done
+#25 exporting attestation manifest sha256:a66ec947b6d06b6cd63676cb98ed5cf52f0d82349821840c1f0bb54eb843c429 0.0s done
+#25 exporting manifest list sha256:598302efb00e3864c3124bcb11c936a15e9be1df536b16cedbb64587732abafb 0.0s done
+#25 naming to docker.io/library/procureplan-checkout-api:latest done
+#25 unpacking to docker.io/library/procureplan-checkout-api:latest 0.1s done
+#25 DONE 0.3s
+
+#22 [web build 6/6] RUN mkdir -p public && npm run build
+#22 ...
+
+#26 [worker] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#27 [api] resolving provenance for metadata file
+#27 DONE 0.1s
+
+#28 [migrate] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#22 [web build 6/6] RUN mkdir -p public && npm run build
+#22 8.398 ✓ Compiled successfully in 5.5s
+#22 8.401   Running TypeScript ...
+#22 11.13   Finished TypeScript in 2.7s ...
+#22 11.14   Collecting page data using 11 workers ...
+#22 13.11   Generating static pages using 11 workers (0/10) ...
+#22 13.47   Generating static pages using 11 workers (2/10) 
+#22 13.47   Generating static pages using 11 workers (4/10) 
+#22 13.47   Generating static pages using 11 workers (7/10) 
+#22 13.50 ✓ Generating static pages using 11 workers (10/10) in 396ms
+#22 13.60   Finalizing page optimization ...
+#22 13.60   Collecting build traces ...
+#22 28.16 
+#22 28.17 Route (app)
+#22 28.17 ┌ ○ /
+#22 28.17 ├ ○ /_not-found
+#22 28.17 ├ ○ /admin
+#22 28.17 ├ ○ /icon.svg
+#22 28.17 ├ ○ /inbox
+#22 28.17 ├ ○ /login
+#22 28.17 ├ ○ /profile
+#22 28.17 ├ ƒ /projects/[id]
+#22 28.17 ├ ○ /projects/new
+#22 28.17 └ ○ /workspace
+#22 28.17 
+#22 28.17 
+#22 28.17 ○  (Static)   prerendered as static content
+#22 28.17 ƒ  (Dynamic)  server-rendered on demand
+#22 28.17 
+#22 DONE 28.3s
+
+#10 [web build 2/6] WORKDIR /app
+#10 CACHED
+
+#29 [web stage-1 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#29 DONE 0.4s
+
+#30 [web stage-1 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#30 DONE 0.1s
+
+#31 [web stage-1 5/5] COPY --from=build --chown=node:node /app/public ./public
+#31 DONE 0.1s
+
+#32 [web] exporting to image
+#32 exporting layers
+#32 exporting layers 2.0s done
+#32 exporting manifest sha256:0055a0d2df720188bfea766ba9f31c2d32b8303210cb50471a085488e0cb6e9c 0.0s done
+#32 exporting config sha256:a64dd81b4b6c412159165c9de233974a5b6016c12325c82e33d76d1f68ce0d0c 0.0s done
+#32 exporting attestation manifest sha256:36b4c3f76752534eb63b7ee2ba7767b57bac09155b20fc58d3272d9f34abf8b7 0.0s done
+#32 exporting manifest list sha256:cfdfe91184fbf116b75eb919e4fce6d47b9175540ba9fc10cd66dc174d58cc2f 0.0s done
+#32 naming to docker.io/library/procureplan-checkout-web:latest done
+#32 unpacking to docker.io/library/procureplan-checkout-web:latest
+#32 unpacking to docker.io/library/procureplan-checkout-web:latest 0.6s done
+#32 DONE 2.8s
+
+#33 [web] resolving provenance for metadata file
+#33 DONE 0.0s
+ Image procureplan-checkout-migrate Building 
+ Image procureplan-checkout-api Building 
+ Image procureplan-checkout-worker Building 
+ Image procureplan-checkout-web Building 
+ Image procureplan-checkout-worker Built 
+ Image procureplan-checkout-migrate Built 
+ Image procureplan-checkout-api Built 
+ Image procureplan-checkout-web Built 
+ Volume procureplan-checkout_pgdata Creating 
+ Volume procureplan-checkout_evidence Creating 
+ Network procureplan-checkout_default Creating 
+ Volume procureplan-checkout_pgdata Creating 
+ Volume procureplan-checkout_evidence Creating 
+ Network procureplan-checkout_default Creating 
+ Volume procureplan-checkout_evidence Created 
+ Volume procureplan-checkout_evidence Created 
+ Volume procureplan-checkout_pgdata Created 
+ Volume procureplan-checkout_pgdata Created 
+ Network procureplan-checkout_default Created 
+ Network procureplan-checkout_default Created 
+ Container procureplan-checkout-postgres-1 Creating 
+ Container procureplan-checkout-postgres-1 Created 
+ Container procureplan-checkout-migrate-1 Creating 
+ Container procureplan-checkout-migrate-1 Created 
+ Container procureplan-checkout-api-1 Creating 
+ Container procureplan-checkout-worker-1 Creating 
+ Container procureplan-checkout-worker-1 Created 
+ Container procureplan-checkout-api-1 Created 
+ Container procureplan-checkout-web-1 Creating 
+ Container procureplan-checkout-web-1 Created 
+ Container procureplan-checkout-proxy-1 Creating 
+ Container procureplan-checkout-proxy-1 Created 
+ Container procureplan-checkout-postgres-1 Starting 
+ Container procureplan-checkout-postgres-1 Started 
+ Container procureplan-checkout-postgres-1 Waiting 
+ Container procureplan-checkout-postgres-1 Healthy 
+ Container procureplan-checkout-migrate-1 Starting 
+ Container procureplan-checkout-migrate-1 Started 
+ Container procureplan-checkout-migrate-1 Waiting 
+ Container procureplan-checkout-migrate-1 Waiting 
+ Container procureplan-checkout-migrate-1 Exited 
+ Container procureplan-checkout-worker-1 Starting 
+ Container procureplan-checkout-migrate-1 Exited 
+ Container procureplan-checkout-api-1 Starting 
+ Container procureplan-checkout-api-1 Started 
+ Container procureplan-checkout-api-1 Waiting 
+ Container procureplan-checkout-worker-1 Started 
+ Container procureplan-checkout-api-1 Healthy 
+ Container procureplan-checkout-web-1 Starting 
+ Container procureplan-checkout-web-1 Started 
+ Container procureplan-checkout-api-1 Waiting 
+ Container procureplan-checkout-web-1 Waiting 
+ Container procureplan-checkout-api-1 Healthy 
+ Container procureplan-checkout-web-1 Healthy 
+ Container procureplan-checkout-proxy-1 Starting 
+ Container procureplan-checkout-proxy-1 Started 
+ Container procureplan-checkout-postgres-1 Waiting 
+ Container procureplan-checkout-migrate-1 Waiting 
+ Container procureplan-checkout-api-1 Waiting 
+ Container procureplan-checkout-worker-1 Waiting 
+ Container procureplan-checkout-web-1 Waiting 
+ Container procureplan-checkout-proxy-1 Waiting 
+ Container procureplan-checkout-postgres-1 Healthy 
+ Container procureplan-checkout-web-1 Healthy 
+ Container procureplan-checkout-worker-1 Healthy 
+ Container procureplan-checkout-migrate-1 Exited 
+ Container procureplan-checkout-api-1 Healthy 
+ Container procureplan-checkout-proxy-1 Healthy 

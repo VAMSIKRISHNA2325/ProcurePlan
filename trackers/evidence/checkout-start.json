@@ -1,0 +1,45 @@
+{
+  "started_at_utc": "2026-10-13T22:35:57.728456+00:00",
+  "classification": "ISOLATED_LOCAL_SIMULATED_CHECK",
+  "source_revision": "8e2d5831843cbaf50afa8baf040d5b0baf07d43f",
+  "database_port": 55433,
+  "origin": "http://localhost:3141",
+  "does_not_modify_live_demo": true,
+  "dependency_install": "Pinned Dockerfile and hash/npm locks; Docker cache may reuse identical dependency layers",
+  "host_bootstrap": "NOT_RUN_IN_THIS_CHECK",
+  "start_seconds_including_cached_build": 63.47495780000463,
+  "public_checks": {
+    "/": 200,
+    "/login": 200,
+    "/api/v1/health": 200,
+    "/api/v1/ready": 200
+  },
+  "role_checks": {
+    "customer": {
+      "login": 200,
+      "workspace": "customer",
+      "projects": 200
+    },
+    "contractor": {
+      "login": 200,
+      "workspace": "contractor",
+      "projects": 200
+    },
+    "supplier": {
+      "login": 200,
+      "workspace": "supplier",
+      "projects": 200
+    },
+    "admin": {
+      "login": 200,
+      "workspace": "admin",
+      "projects": 200
+    }
+  },
+  "customer_project_count": 1,
+  "repeat_seed_preserves_credentials": true,
+  "schema_head": "0004_notes",
+  "status": "PASSED",
+  "isolated_containers_stopped_volumes_retained": true,
+  "finished_at_utc": "2026-10-13T22:37:43.677514+00:00"
+}

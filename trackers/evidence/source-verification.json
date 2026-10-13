@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-10-13T22:42:22.452151+00:00",
+  "source_revision": "8e2d5831843cbaf50afa8baf040d5b0baf07d43f",
+  "backend_application_and_test_revision": "28a5d112cae2e2c46d35f6ab5a532fe8af3bd419",
+  "revision_note": "Backend tests ran on unchanged API/tests in 28a5d11; 8e2d583 changes only the web Dockerfile public-directory creation and clean checkout rebuild verifies it. UI separator text-only correction is covered by successful Docker production builds.",
+  "build": {
+    "command": ".venv/Scripts/python.exe scripts/dev.py build",
+    "ruff": "PASSED",
+    "typescript": "PASSED",
+    "production_next_build": "PASSED",
+    "host_node": "24.13.1",
+    "container_node": "24.21.0"
+  },
+  "backend": {
+    "command": ".venv/Scripts/python.exe scripts/dev.py test",
+    "tests": 133,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 60.055,
+    "warnings": 4,
+    "junit": "trackers/evidence/backend-final.xml"
+  },
+  "live_smoke": {
+    "origin": "http://localhost:3140",
+    "health": 200,
+    "ready": 200,
+    "frontend": 200
+  },
+  "applied_schema_head": "0004_notes",
+  "images": {
+    "procureplan-api:latest": {
+      "id": "sha256:ea800b7c8b7204e332f3ffbda852035d0a1c3de6b4a3792663bd8dd045a887ab",
+      "created": "2026-10-13T22:17:33.889210265Z",
+      "registry_repo_digests": [
+        "procureplan-api@sha256:ea800b7c8b7204e332f3ffbda852035d0a1c3de6b4a3792663bd8dd045a887ab"
+      ]
+    },
+    "procureplan-web:latest": {
+      "id": "sha256:5bcb79830ca623decf2553a59db20dba49def82bc60d288234de0e0b71900fab",
+      "created": "2026-10-13T22:36:52.809605628Z",
+      "registry_repo_digests": [
+        "procureplan-web@sha256:5bcb79830ca623decf2553a59db20dba49def82bc60d288234de0e0b71900fab"
+      ]
+    }
+  },
+  "external_ci": "NOT_RUN",
+  "hosted_deployment": "NOT_RUN",
+  "container_external_catalog": "NOT_RUN_AUTO_REVIEW_REJECTION_AND_LOGIN_ABSENT"
+}

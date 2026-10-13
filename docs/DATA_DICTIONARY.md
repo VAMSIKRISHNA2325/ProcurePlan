@@ -25,13 +25,16 @@ All IDs are UUID strings, created_at is UTC, money is numeric(18,2), unit rates 
 | Delivery / deliveries | project_id, po_id, line_id, status, data, actor_id | Supplier progress distinct from physical receipt |
 | Receipt / receipts | project_id, po_id, line_id, quantity, received_date, data, actor_id | Positive quantity; cumulative original and replacement totals separate |
 | Inspection / inspections | project_id, receipt_id, accepted, rejected, data, actor_id | Nonnegative inspected quantities; one final inspection per receipt |
-| Note / notes | project_id, resource_id, kind, org_id nullable, data, actor_id | Common tender clarifications / private RFQ negotiation |
+| Note / notes | project_id, resource_id, kind, org_id nullable, data, actor_id | Common tender clarifications, private RFQ negotiation, controlled amendment/performance evidence and frozen report snapshots |
 | Document / documents | project_id nullable, org_id, resource_kind, resource_id nullable, filename, storage_key, mime, size, sha256, actor_id | Private keys; allowlisted attachments only |
 | Audit / audit_logs | project_id nullable, actor_id, org_id, action, data | Append only; no passwords/tokens; exact source IDs |
-| Outbox / outbox | project_id nullable, event, data, attempts, available_at, processed_at nullable | Same transaction as important actions |
+| Outbox / outbox | event, dedupe_key nullable, data, attempts, available_at, processed_at nullable | Same transaction as important actions; payload carries project/recipient scope, unique deadline dedupe key, bounded retry/dead-letter state |
 | Notification / notifications | user_id, project_id nullable, outbox_id, title, destination, read_at nullable | Unique outbox/user; no competitor commercial payload |
 | Idempotency / idempotency | actor_id, action, key, payload_hash, response | Unique actor/action/key; mismatch fails |
 | ResetToken / reset_tokens | user_id, token_hash, expires_at, consumed_at nullable | Single use hashed secret |
 | AuthAttempt / auth_attempts | identity_hash, succeeded, created_at | Persisted login/reset rate limit, no credentials |
+| ConfigTemplate / config_templates | kind, name, version, data, reason, actor_id | Unique kind/version; tender, supplier or project settings; immutable versioned template and audited reason |
 
 Project summary states are a milestone view; per-package states govern concurrent sourcing/execution. Approved customer mappings and supplier guardrails are versioned preferences. Profile data uses explicitly dimensioned capacity resources: category, unit, window, amount. Calculations retain frozen evidence sources and sample confidence labels.
+
+There are 30 domain tables, excluding Alembic's version table. The current model and four migrations are authoritative. REPORT_SNAPSHOT notes store exact escaped CSV bytes, source versions and generation metadata; current relationship policies protect archived retrieval. Custom project type/reference scope is retained in the versioned preference payload rather than a second browser-owned project record. Notifications are user scoped and support stable 100-row pagination; unread count is calculated over the entire user's inbox.

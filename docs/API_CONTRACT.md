@@ -7,7 +7,7 @@ Same-origin /api/v1. All authenticated responses are private/no-store. UUID IDs;
 - GET /health; GET /ready (real DB readiness).
 - POST /auth/login {email,password}; GET /auth/me returns {user:{id,name,email},memberships:[{id,role,org_id,org_name}],active_membership,csrf_token}; POST /auth/workspace {membership_id}; POST /auth/logout; POST /auth/reset-request {email}; POST /auth/reset {token,password}.
 - GET /profiles; GET /profiles/me; PUT /profiles/me {data,expected_revision}; POST /profiles/{id}/verify {status,reason,expected_revision} (admin, audit).
-- GET /notifications; POST /notifications/{id}/read.
+- GET /notifications?unread_only=false&offset=0 returns notifications (at most 100), exact whole-user unread count, filtered total, offset and has_more. Stable newest-first ordering uses created_at and ID. POST /notifications/{id}/read only affects that user's notification.
 - POST /documents (multipart project_id/resource_kind/resource_id/file); GET /documents/{id}/download.
 - GET /admin/audit; POST /admin/reviewer {project_id,org_id,reason}; CLI initializes first admin.
 
@@ -38,3 +38,13 @@ Same-origin /api/v1. All authenticated responses are private/no-store. UUID IDs;
 ## UI conventions
 
 Shared login; assigned workspace selector; role navigation. /workspace holds stage, next action, approvals and project list. /projects/{id} renders overview, shortlist/tender, engineering BOQ, sourcing/decision, portfolio, orders, schedule, deliveries and reports according to backend role projection. Forms show stale and validation errors. Material approvals show a review dialog with source versions and reason. No totals or permissions are trusted from the browser.
+
+## Implemented additions and final contract
+
+The generated [openapi.json](openapi.json) is the exact route/request contract; [contracts.ts](../apps/web/lib/contracts.ts) is generated from its DTO schemas. ProjectCreate supports ground_mounted_solar or custom project_type and a validated optional reference_scope. RFQs retain package-specific required evidence and certificates; missing mandatory documents excludes an offer before ranking.
+
+GET /projects/{id}/exports lists private archived exports; GET /exports/{id} returns immutable CSV bytes after current relationship checks. Reports also include study and operations families. Study counterfactuals disclose frozen input versions and have no award authority; real participant usability is NOT_MEASURED.
+
+POST /portfolios/{id}/cancel cancels unreleased procurement reservations with a reason; released commitments block ordinary cancellation. POST /purchase-orders/{id}/close requires original quantities, finalized inspections and rejected-goods replacements to reconcile. POST /projects/{id}/complete is customer-only and additionally checks closed order quantities, units and specifications against every latest approved engineering BOQ line. A later approved increase cannot be completed against old closed quantities.
+
+Released purchase-order amendments preserve original terms and require independent reviewer/customer approval. This release supports controlled terms/date amendments before execution. Financial or quantity changes require a fresh approved baseline and sourcing rather than rewriting released commercial evidence.

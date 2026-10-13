@@ -1,5 +1,7 @@
 # ProcurePlan Solar Codex Build Kit
 
+Implementation update, 14 October 2026: the local application is now available. Use [README.md](README.md) for commands and [SESSION_HANDOFF.md](trackers/SESSION_HANDOFF.md) for executed evidence and open verification. The original planning-kit introduction below is preserved as the baseline description.
+
 This kit tells Codex how to implement the complete P0 and P1 software described by the supplied ProcurePlan Solar PRD. It contains planning files, not application code. No application tests or deployment have been performed.
 
 ## Start

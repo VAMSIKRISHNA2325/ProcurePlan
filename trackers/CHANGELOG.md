@@ -2,13 +2,16 @@
 
 ## Planning baseline dated 14 October 2026
 
-Created the roadmap, execution instructions, reference fixtures and blank implementation trackers from the supplied PRD. This entry does not mean application software has been implemented.
+Created the roadmap, execution instructions, reference fixtures and blank implementation trackers from the supplied PRD. Commit `23ef93a`; this baseline did not contain an application.
 
-## Entry template
+## Local implementation - 14 October 2026
 
-Date, commit and task ID:
-Problem or required behavior:
-Change made:
-Affected data/state/permissions:
-Verification performed and evidence:
-Remaining limitation or migration step:
+Initial application source is preserved in `977b93d`. Final corrections are committed as `8e2d5831843cbaf50afa8baf040d5b0baf07d43f`. Implemented Next.js/TypeScript, authoritative FastAPI, real PostgreSQL/Alembic, pure versioned decisions, private evidence, audit/outbox, four workspaces and Docker Compose. Includes the complete qualification/tender/engineering BOQ/RFQ/AHP-TOPSIS/portfolio/buyer PO/delivery/inspection/report workflow and every P0/P1 functional requirement.
+
+The customer controls strategic weights and PO release. Eligibility precedes all ranking; tender score uses compliant normalized scope instead of reusing shortlist score. Freshness checks, exact Decimal budgets, shared capacity locks, idempotency and immutable snapshots protect approvals and commitments. Replacements and finalized inspection cohorts remain separate from supplier progress. Frozen exports/studies preserve versioned simulated evidence and role confidentiality.
+
+Applied user direction for a generic usable UI: system fonts, white/gray panels/sidebar, plain blue controls, descriptive headings and no decorative hero/artwork/animations. Added exact whole-inbox counts/paging and latest-approved-baseline completion reconciliation. Generated TypeScript build cache is ignored instead of tracked. Non-destructive draft and completed simulated seeds retain private generated credentials outside Git.
+
+Verification: 133 final unit/PostgreSQL tests passed, all 15 API acceptance scenarios, critical browser journey across four role contexts, 5,833 final contrast samples with zero failures, independent numeric fixtures, 20-supplier API timings, clean committed-checkout Compose startup, restart persistence and isolated database/files restore with replay/access checks. Production Python/npm advisory audits report zero known findings after multipart correction. Original 79 source requirement records remain exact; actual paths/gates are reconciled in traceability and master tracker.
+
+Remaining: actual NFR-01 first-use participants, authorized cloud/NFR-11 smoke, remote CI execution and external container CVE catalog. Automatic approval review rejected Docker Scout metadata egress; no bypass occurred. No real commercial commitment, public deployment, measured field savings or engineering certification is claimed. `LOCAL_SOFTWARE_VERIFIED` is recorded; full `LOCAL_READY`/`HOSTED_READY` remain undeclared.

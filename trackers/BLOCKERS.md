@@ -1,27 +1,20 @@
 # Blockers and rectification log
 
-No repository inspection has run in this planning task. No implementation blocker is confirmed yet. OPEN_EXTERNAL hosting choice in DECISIONS.md is a future deployment dependency, not a reason to stop local implementation.
+Review date: 14 October 2026. Final local source `8e2d5831843cbaf50afa8baf040d5b0baf07d43f`. No known open critical/high defect in the tested procurement flow; unavailable verification is kept open rather than treated as a clean result.
 
-## Status and severity
+| ID | Status / severity | Finding, correction and evidence | Next executable action |
+| --- | --- | --- | --- |
+| B-01 | RESOLVED / HIGH | Python production audit reported multipart advisories. Upgraded to 0.0.32, regenerated uv/hash lock, rebuilt images; final Python/npm production audits report zero known findings. Initial result retained in `python-audit-initial.json`. | Re-audit locks on upgrades. |
+| B-02 | RESOLVED / HIGH | Simultaneous integration invocations reset the same disposable fixtures and deadlocked TRUNCATE. Retained `acceptance-initial.xml`; fixture now holds a session-level PostgreSQL advisory lock across an invocation. Serialized final suite 133/133 and acceptance/browser pass. | Keep suites serialized per disposable database; CI uses separate app/control DBs. |
+| B-03 | RESOLVED / HIGH | Host-script filename `operator.py` shadowed Linux standard-library operator during backup. Renamed to `admin_operator.py`, updated wrapper/docs, reran live image checkpoint, restore, permissions and replay. Initial backup failure retained. | Use documented wrapper; recovery-final.json is closure evidence. |
+| B-04 | RESOLVED / HIGH | nginx static upstream cached previous container IP after recreation, producing stale readiness routing. Added DNS-resolving shared upstreams using Docker resolver in both proxy configurations; nginx config test, container refresh and health smoke pass. | Retain resolver when editing proxy routes. |
+| B-05 | RESOLVED / MEDIUM | A blue-on-green report navigation text pair failed normal-text contrast. Neutral/darker active colors corrected. Final generic UI 5,833 computed samples, zero failures; laptop/tablet role views and dialogs inspected. | Repeat relevant visual check on new color/state changes. |
+| B-06 | RESOLVED / MEDIUM | Inbox unread number counted only the newest 100 notifications and older records were inaccessible. Server counts full user-scoped inbox; 100-row paging and server unread filter added; 105-record integration and live browser checks pass. | Keep pagination metadata authoritative; inbox-browser.json. |
+| B-07 | RESOLVED / HIGH | Closed orders could satisfy line-ID coverage despite a later approved quantity/specification change. Completion now reconciles exact total quantities, units and specifications with latest approved engineering baseline. Final AS rejects 150-unit scope against 100 closed units, then completes newly approved reconciled scope. | Preserve baseline reconciliation on future financial/quantity amendment work. |
+| B-08 | OPEN / verification dependency | Docker Scout API-image scan was rejected by automatic approval review: external service may receive private image/package metadata without named-destination authorization. Web scan also requires Docker login. No transmission/login/bypass occurred. Local non-root/package inventory and dependency audits completed. | User may authorize Docker Scout metadata egress and provide authenticated local Docker access, or explicitly defer that external catalog. Pending async question remains unanswered. |
+| B-09 | OPEN / academic verification | NFR-01 first-time-user understanding has not been measured. Automated next-action, keyboard and contrast checks cannot establish participant understanding. Studies label zero participants and NOT_MEASURED. | Observe real first-time users identifying current stage and next action without training; record consented tasks, observations, failures and corrections. |
+| B-10 | OPEN_EXTERNAL / deployment | NFR-11 hosted portability/P13-04 have no named host, provider credentials, spending/deployment authorization, actual TLS or hosted smoke. Local Compose and prepared HTTPS artifacts pass only local checks. | Supply authorized host/access/secrets/TLS and monitoring/backup destinations; run isolated staging, migrate, role/access/health smoke, then record HOSTED_READY only if passed. |
+| B-11 | OPEN_EXTERNAL / verification | CI workflow/pins and script syntax reviewed; no remote CI run has been executed or observed. Local equivalents pass. No prior production image rollback has been performed because this is the first release. | Execute CI in an authorized repository; retain run URL/results. Rehearse compatible image rollback when a prior staged release exists. |
+| B-12 | RESOLVED / HIGH | Clean committed checkout exposed a web Dockerfile COPY failure: Git had not retained the empty public directory. Build now creates public before Next production build (commit 8e2d583). Corrected isolated startup, migrations, four role logins and repeat seed pass. Verification harness also now decodes Docker output explicitly as UTF-8 on Windows. Both initial failure records retained. | Preserve clean-checkout verification; checkout-start.json and checkout-compose.txt close this defect. |
 
-Status: OPEN, INVESTIGATING, FIX_IN_PROGRESS, VERIFYING, RESOLVED or DEFERRED_WITH_REASON.
-Severity: CRITICAL for confidentiality/data loss or impossible core flow; HIGH for broken required behavior; MEDIUM for limited impact; LOW for minor polish. Release policy is in RELEASE_CHECKLIST.md.
-
-## Entry template
-
-- Blocker ID:
-- First observed timestamp and commit:
-- Affected task, requirement and phase:
-- Symptom and expected behavior:
-- Minimal reproduction and exact failing command:
-- Relevant error/evidence path, with secrets redacted:
-- Root cause hypothesis:
-- Attempts and observed outcomes:
-- Chosen correction:
-- Owner and next executable action:
-- Independent tasks that can continue:
-- Resolution verification command and result:
-- Regression test or guard:
-- Final status and closure evidence:
-
-Never close a blocker because the command was skipped, the test was disabled or a screenshot hid the failure.
+Lower-scope limitations and deliberate version-one boundaries are in `docs/LIMITATIONS.md`. No reset or live restore is needed to complete any open action. Live demo data, released terms, source wording and private credentials remain preserved.

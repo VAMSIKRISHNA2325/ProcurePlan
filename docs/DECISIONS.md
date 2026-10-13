@@ -38,22 +38,22 @@ Status: proposed academic defaults for development; not evidence of mentor or us
 Do not retroactively edit an approved decision silently; create a successor entry.
 
 
-## Implemented defaults and validation record ? 14 October 2026
+## Implemented defaults and validation record - 14 October 2026
 
 The kickoff authorizes these proposed academic defaults for implementation. This record distinguishes software checks from mentor validation, which remains pending.
 
 | Defaults | Rationale | Configuration / version boundary | Actual validation |
 | --- | --- | --- | --- |
-| D01?02 customer buyer/open book | Preserve approval authority and avoid adding provisional materials twice | Buyer role is fixed in this release; landed quote lines and approved project guardrails are versioned | AS06,AS11,AS12; cancellation and release tests |
-| D03 simulated5MW/INR | Supplied academic case; separate AC/DC dimensions | Customer brief, custom scope, units and money DTOs; simulated organization flag | AS01 and custom brief test; completed_case_v1 from actual API journey |
-| D04 contractor70:30/threshold70 | PRD initial award model | Immutable admin tender template, frozen per tender; never included Factor Rating in final score | Independent normalized bid scores and AS04?06 |
-| D05?06 allP0/P1/one supplier per package | Preserve scope and avoid unauthorized split quantities | Portfolio max suppliers/budget/quality/dates; no split awards | Exhaustive independent allocation oracle, AS08?11 and capacity race |
-| D07?08 hierarchy/GM/eigenvalueCR | Preserve customer strategic ownership and reproducible local judgments | Preference/AHP versions, RI table and algorithm version; CR ceiling0.10 | Independent matrices, AS09, frozen replay and supersession regressions |
-| D09 reviewer/buyer approvals | Prevent technical or interested-party self approval | Explicit assigned reviewer; relationship disclosures and immutable approval records | Four role browsers and multi-role negative tests |
-| D10 calendar days/FS/date separation | Academic schedule with explicit clock and buffers | Versioned DAG, line lead/staging/safety/approval days; PO commitments frozen | Independent dependency/date cases; AS12?14; terms/date amendment test |
-| D11?14 confidentiality/runtime/sessions/in-app | Single authoritative API and private role evidence | Same-origin boundary, revocable cookies/CSRF, private file volume, versioned templates and retry outbox | PostgreSQL/security/browser suite; locks/builds; final dependency audits |
-| D15 hosting | Avoid provisioning without named-target/spend authorization | Local Compose; prepared HTTPS override requires PUBLIC_ORIGIN/TLS_DIR/authorized host | Local health/role smoke; HTTPS config parsed only. Hosted smoke NOT_RUN |
-| D16?18 KPI/gamma/missing history | Disclose denominators, avoid inventing evidence | Frozen performance cohorts; customer gamma defaults0; neutral history50 with sample/confidence; study perturbations are counterfactual | Hand KPI cases, AS14, gamma/sensitivity and historical snapshot tests |
-| D19 generic usable interface | User direction during implementation | System fonts, neutral sidebar, simple controls/tables, descriptive headings; decorative artwork and animations removed | Typecheck/production Docker build; final browser visual check |
+| D-01/D-02 customer buyer/open book | Preserve approval authority and avoid adding provisional materials twice | Buyer role is fixed in this release; landed quote lines and approved project guardrails are versioned | AS-06, AS-11, AS-12; cancellation and release tests |
+| D-03 simulated 5 MW/INR | Supplied academic case; separate AC/DC dimensions | Customer brief, custom scope, units and money DTOs; simulated organization flag | AS-01 and custom brief test; completed_case_v1 from actual API journey |
+| D-04 contractor 70:30/threshold 70 | PRD initial award model | Immutable admin tender template, frozen per tender; never includes Factor Rating in final score | Independent normalized bid scores and AS-04 through AS-06 |
+| D-05/D-06 all P0/P1/one supplier per package | Preserve scope and avoid unauthorized split quantities | Portfolio max suppliers/budget/quality/dates; no split awards | Exhaustive independent allocation oracle, AS-08 through AS-11 and capacity race |
+| D-07/D-08 hierarchy/GM/eigenvalue CR | Preserve customer strategic ownership and reproducible local judgments | Preference/AHP versions, RI table and algorithm version; CR ceiling 0.10 | Independent matrices, AS-09, frozen replay and supersession regressions |
+| D-09 reviewer/buyer approvals | Prevent technical or interested-party self approval | Explicit assigned reviewer; relationship disclosures and immutable approval records | Four role browsers and multi-role negative tests |
+| D-10 calendar days/FS/date separation | Academic schedule with explicit clock and buffers | Versioned DAG, line lead/staging/safety/approval days; PO commitments frozen | Independent dependency/date cases; AS-12 through AS-14; terms/date amendment test |
+| D-11 through D-14 confidentiality/runtime/sessions/in-app | Single authoritative API and private role evidence | Same-origin boundary, revocable cookies/CSRF, private file volume, versioned templates and retry outbox | PostgreSQL/security/browser suite; locks/builds; final dependency audits |
+| D-15 hosting | Avoid provisioning without named-target/spend authorization | Local Compose; prepared HTTPS override requires PUBLIC_ORIGIN/TLS_DIR/authorized host | Local health/role smoke; HTTPS config parsed only. Hosted smoke NOT_RUN |
+| D-16 through D-18 KPI/gamma/missing history | Disclose denominators, avoid inventing evidence | Frozen performance cohorts; customer gamma defaults 0; neutral history 50 with sample/confidence; study perturbations are counterfactual | Hand KPI cases, AS-14, gamma/sensitivity and historical snapshot tests |
+| D-19 generic usable interface | User direction during implementation | System fonts, neutral sidebar, simple controls/tables, descriptive headings; decorative artwork and animations removed | Typecheck/production Docker build; final browser visual check |
 
 A price-only comparator uses exact landed totals on the same eligible cohort. The direct additive comparator uses TOPSIS vector-normalized benefit values and `1-r` for costs, with normalized weights. Sensitivity renormalizes weights and preserves local ratios in group-focused scenarios. Scheduling compares modeled calendar-day storage exposure; monetary savings and participant timing are NOT_MEASURED. Controlled released-PO amendments support terms and dates before execution; changed monetary quantities require a new approved procurement baseline.

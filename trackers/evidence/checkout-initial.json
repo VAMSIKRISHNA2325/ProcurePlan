@@ -1,0 +1,14 @@
+{
+  "started_at_utc": "2026-10-13T22:27:59.999729+00:00",
+  "classification": "ISOLATED_LOCAL_SIMULATED_CHECK",
+  "source_revision": "28a5d112cae2e2c46d35f6ab5a532fe8af3bd419",
+  "database_port": 55433,
+  "origin": "http://localhost:3141",
+  "does_not_modify_live_demo": true,
+  "dependency_install": "Pinned Dockerfile and hash/npm locks; Docker cache may reuse identical dependency layers",
+  "host_bootstrap": "NOT_RUN_IN_THIS_CHECK",
+  "status": "FAILED",
+  "error": "unsupported operand type(s) for +: 'NoneType' and 'str'",
+  "isolated_containers_stopped_volumes_retained": true,
+  "finished_at_utc": "2026-10-13T22:31:45.781770+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASSED",
+  "recorded_at_utc": "2026-10-13T22:41:00.723419+00:00",
+  "source_revision": "8e2d5831843cbaf50afa8baf040d5b0baf07d43f",
+  "origin": "http://localhost:3140",
+  "scope": "Live demo credentials, authoritative same-origin API, isolated cookie jars; no procurement changes",
+  "roles": {
+    "customer": {
+      "email": "customer@demo.procureplan.local",
+      "login": 200,
+      "workspace_matches": true,
+      "projects": 200
+    },
+    "contractor": {
+      "email": "contractor-1@demo.procureplan.local",
+      "login": 200,
+      "workspace_matches": true,
+      "projects": 200
+    },
+    "supplier": {
+      "email": "supplier-1@demo.procureplan.local",
+      "login": 200,
+      "workspace_matches": true,
+      "projects": 200
+    },
+    "admin": {
+      "email": "reviewer@demo.procureplan.local",
+      "login": 200,
+      "workspace_matches": true,
+      "projects": 200
+    }
+  }
+}

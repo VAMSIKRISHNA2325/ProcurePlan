@@ -1,0 +1,634 @@
+PRODUCT REQUIREMENTS DOCUMENT; ProcurePlan Solar; Three-Sided Project Procurement Decision-Support Marketplace for Ground-Mounted Solar EPC Projects; Document version: 1.0 — Draft for Planning; Date: 10 October 2026; Academic programme: B.Tech — Industrial & Production Engineering; Faculty mentor: Dr. Varun Sharma; Institution: Dr. B. R. Ambedkar National Institute of Technology Jalandhar; ; Prepared by; Team Member 1: __________________________   Roll No.: __________________; Team Member 2: __________________________   Roll No.: __________________; Team Member 3: __________________________   Roll No.: __________________; Team Member 4: __________________________   Roll No.: __________________ | ; NIT; JALANDHAR
+PROJECT-FIRST  •  BEST-VALUE SELECTION  •  EXPLAINABLE MCDM  •  SCHEDULE-AWARE PROCUREMENT
+0  Document Control
+Field | Value
+Document title | ProcurePlan Solar — Product Requirements Document
+Version | 1.0
+Status | Draft for mentor review and implementation planning
+Product type | Three-sided marketplace and project-procurement decision-support system
+Primary domain | Ground-mounted solar EPC projects
+Primary users | Customer / Project Owner, Contractor / EPC, Supplier, Administrator / Technical Reviewer
+Academic owner | B.Tech Major Project Team — Industrial & Production Engineering
+Faculty mentor | Dr. Varun Sharma
+Intended audience | Project mentor, software implementation team, academic evaluators and future industry reviewers
+Source baseline | Current ProcurePlan offline prototype and the revised contractor-tender and supplier-selection methodology
+0.1  Revision History
+Version | Date | Change | Status
+0.1 | Initial concept | Customer-to-supplier project procurement workflow | Superseded
+0.5 | Design revision | Three roles: customer, contractor and supplier | Superseded
+0.8 | Domain revision | Specialized for ground-mounted solar EPC | Superseded
+1.0 | 10 Oct 2026 | Adds contractor prequalification, Factor Rating shortlist, tender/bid evaluation, BOQ/BOM versioning, AHP–TOPSIS supplier ranking and schedule-aware procurement | Current draft
+0.2  How to Use This PRD
+This PRD defines what ProcurePlan Solar must do, why each capability exists, how the major decisions are calculated and what constitutes an acceptable academic minimum viable product. Detailed code design, field-level database definitions and infrastructure commands should be produced later in a Technical Design Document (TDD).
+Scope boundary; The product supports planning, evaluation and procurement coordination. It does not replace certified solar engineering design, legal contract review, statutory approvals or professional technical validation.
+Contents
+1. Executive Summary
+2. Product Background and Current State
+3. Vision, Principles and Positioning
+4. Problem Statement
+5. Goals, Success Criteria and Non-Goals
+6. Stakeholders, Roles and Personas
+7. Ground-Mounted Solar Domain Scope
+8. End-to-End Product Workflow
+9. Functional Requirements
+10. Decision and Calculation Logic
+11. Data Model and State Model
+12. Target System Architecture
+13. User Experience Requirements
+14. Security, Access and Audit
+15. Non-Functional Requirements
+16. Reports, Metrics and Academic Evaluation
+17. MVP Scope and Release Plan
+18. Risks, Assumptions and Open Decisions
+19. Acceptance Scenarios
+20. Future Scope and Glossary
+1  Executive Summary
+ProcurePlan Solar is a three-sided digital marketplace and decision-support system designed for ground-mounted solar projects. The platform coordinates four connected actors: the project customer, eligible solar contractors, component and service suppliers, and an administrator or technical reviewer.
+The customer provides only the project intent and strategic constraints — for example plant capacity, site location, target completion date, budget range and relative preference for cost, quality, schedule and risk. The platform prequalifies contractors and uses a Factor Rating Method to produce an initial capability-based shortlist. Shortlisted contractors then respond to a standardized tender by submitting a preliminary BOQ/BOM, technical proposal, project schedule, assumptions, exclusions and commercial bid. The platform normalizes differences in scope, qualifies the technical bids, calculates a commercial score and provides a best-value contractor recommendation for customer award.
+After award, the selected contractor finalizes the detailed BOQ/BOM and procures the required solar packages. Suppliers are technically filtered before ranking. AHP is used to derive criterion weights and validate judgment consistency; TOPSIS ranks technically eligible suppliers. Negotiated quotations are versioned, supplier awards are finalized, supplier-wise purchase orders are generated and delivery dates are calculated from the project schedule using required-on-site dates, lead times and safety buffers.
+Core product proposition; The system does not merely list products. It converts a solar project brief into a transparent contractor award, an approved procurement baseline, an explainable supplier portfolio and a schedule-linked material plan.
+2  Product Background and Current State
+2.1  Existing Proof of Concept
+The existing ProcurePlan demonstration is an offline single-file prototype. It already demonstrates project requirements, editable BOQ/BOM, supplier quotation comparison, weighted decision analysis, negotiation support, supplier-wise purchase orders, delivery scheduling and a final procurement report. It uses simulated supplier data and local browser storage.
+Current capability | Status | Target change in ProcurePlan Solar
+Project templates | Working proof of concept | Replace classroom/lab templates with a ground-mounted solar project brief and reference-scope checklist
+Editable BOQ/BOM | Working proof of concept | Move detailed BOQ/BOM ownership to the contractor; introduce versions and customer approval
+Supplier quotation comparison | Working with simulated quotations | Replace simulated offers with role-based supplier RFQ submissions
+Weighted scoring | Working with direct sliders | Use Factor Rating for contractor shortlist and AHP–TOPSIS for supplier selection
+Negotiation | Basic discount recording | Use quotation versions, clarification rounds and approval trail
+Purchase orders | Supplier-wise grouping available | Add project-specific approvals, PO status and contractual fields
+Delivery schedule | Simplified backward calculation | Link every package to contractor schedule activities, required-on-site dates and milestone changes
+Data storage | Browser localStorage | Replace with authenticated backend and PostgreSQL
+2.2  Target Product Change
+The target product is not a direct extension of the old customer-to-supplier flow. It introduces a contractor tender and award stage between the customer brief and supplier sourcing. The contractor becomes responsible for engineering the procurement baseline and executing supplier selection, while the customer retains strategic priority control, award authority, BOQ/BOM approval and progress visibility.
+3  Vision, Principles and Positioning
+3.1  Product Vision
+To provide a transparent, project-first procurement operating model for ground-mounted solar projects that helps customers select capable contractors, helps contractors select best-value suppliers and aligns all material commitments with the actual execution schedule.
+3.2  Product Principles
+Principle | Meaning in ProcurePlan Solar
+Project-first | The workflow starts from a project brief, not a product catalogue.
+Feasibility before ranking | Mandatory contractor and supplier requirements are pass/fail filters.
+Best value, not lowest price | Cost is considered with quality, capability, schedule, warranty and risk.
+Customer intent preserved | Customer strategic priorities constrain contractor and supplier decisions.
+Expert judgment made explicit | AHP records contractor judgments and checks consistency.
+Explainable decisions | Every ranking shows the factors, weights, score and impact of alternatives.
+Versioned and auditable | BOQ/BOM, bids, quotations, overrides and approvals retain history.
+Schedule-aware procurement | Order dates are derived from project activities and supplier lead times.
+Human-in-the-loop | The system recommends; authorized users approve and remain accountable.
+IPE over software novelty | The academic contribution is procurement, MCDM, optimization and scheduling; software is the implementation medium.
+3.3  Existing-Platform Positioning
+Platform category | Typical strength | Opportunity addressed by ProcurePlan Solar
+Enterprise sourcing suites | Formal RFx, supplier evaluation, contracts and purchase orders | Simplified project-first workflow and visible academic decision calculations
+Construction/project platforms | Execution tracking and project scheduling | Integrated contractor tender, solar BOQ/BOM and supplier MCDM
+B2B marketplaces | Catalogue search, bulk buying and fulfilment | Customer begins with a solar project requirement, not an item list
+ProcurePlan Solar | Solar-specific contractor and supplier decision chain | Factor Rating shortlist → normalized tender award → AHP–TOPSIS supplier selection → schedule-linked procurement
+4  Problem Statement
+Ground-mounted solar projects depend on many engineering, material and service packages that are procured from different parties and required at different points in time. Customers may understand the capacity, budget and completion expectation, but often do not have the technical knowledge required to prepare a detailed project BOQ/BOM or assess contractor and supplier suitability.
+Fragmented contractor selection: historical capability and actual project bids are frequently mixed or compared informally.
+Incomparable bids: contractors may submit different scopes, specifications, assumptions and exclusions, making the lowest price misleading.
+Price-dominated supplier decisions: technical conformity, reliability, lead time, warranty and service may not be evaluated systematically.
+Customer preference loss: the selected contractor may use criteria that do not reflect the customer’s strategic priorities.
+Poor schedule integration: items may be ordered too late, or delivered too early and stored unnecessarily.
+Weak traceability: revised bids, negotiations, overrides and approvals may not retain a clear decision trail.
+Coordination complexity: item-wise selection can produce an excessive number of suppliers and hidden administrative cost.
+The product must therefore integrate qualification, ranking, tender evaluation, BOQ/BOM control, supplier MCDM, procurement award and schedule planning in one traceable workflow.
+5  Goals, Success Criteria and Non-Goals
+5.1  Product Goals
+Allow a non-expert customer to express a ground-mounted solar project requirement without creating the detailed BOQ/BOM.
+Create a defensible contractor shortlist using verified prequalification data and Factor Rating.
+Run a standardized tender so contractor proposals are evaluated on comparable technical and commercial bases.
+Use a preliminary bid BOQ/BOM for comparison, followed by an approved detailed BOQ/BOM after award.
+Filter suppliers for technical feasibility before applying MCDM.
+Derive supplier criteria weights through AHP and reject inconsistent judgment sets.
+Rank suppliers with TOPSIS using actual quotation and performance data.
+Limit supplier fragmentation through portfolio-level constraints or coordination-cost penalties.
+Generate supplier-wise purchase orders and backward-scheduled order dates.
+Keep the customer informed without exposing confidential competing supplier information.
+Produce calculation evidence suitable for an IPE major-project report and live prototype demonstration.
+5.2  MVP Success Criteria
+Success measure | MVP target
+Project initiation | Customer can create and save a solar project brief and strategic priorities.
+Contractor shortlist | At least five sample contractors can be prequalified and ranked; ineligible contractors are excluded.
+Tender comparison | At least three shortlisted contractors can submit different preliminary BOQ/BOMs and bids; omissions are flagged.
+Final contractor award | System calculates technical, commercial and combined scores and preserves customer approval.
+BOQ/BOM control | Selected contractor can create a detailed version; customer can approve or reject changes.
+Supplier evaluation | At least three suppliers per major package can be filtered and ranked through AHP–TOPSIS.
+AHP validation | Consistency Ratio is calculated and blocks approval when CR > 0.10.
+Procurement planning | Separate POs and required-on-site dates are generated for awarded suppliers.
+Traceability | Bid versions, quote versions, decisions, overrides and approvals are audit logged.
+Academic evaluation | System can compare price-only, weighted scoring and AHP–TOPSIS results through a case study.
+5.3  Non-Goals for Version 1
+Automated final solar plant engineering design or statutory design certification.
+Automatic generation of a legally binding EPC contract.
+Payment gateway, financing, tax filing or banking integration.
+Live GPS logistics, warehouse management or inventory control.
+Full ERP replacement or direct integration with every supplier ERP.
+Autonomous AI negotiation or autonomous award decisions.
+Live market-price scraping or guaranteed commercial quotations.
+Nationwide production deployment with unrestricted public onboarding.
+6  Stakeholders, Roles and Personas
+6.1  System Roles
+Role | Primary objective | Key responsibilities
+Customer / Project Owner | Obtain a feasible solar project with acceptable cost, quality, schedule and risk | Create project brief, set strategic priorities, invite/award contractor, approve final BOQ/BOM, approve material commitments and monitor progress
+Contractor / EPC | Engineer and execute the project, procure packages and meet schedule commitments | Submit tender, prepare BOQ/BOM, evaluate suppliers, negotiate, prepare POs, maintain schedule and report progress
+Supplier | Win suitable packages and deliver compliant products/services on agreed dates | Maintain profile/capacity, respond to RFQ, revise quotations, acknowledge POs, update delivery and provide documents
+Administrator / Technical Reviewer | Protect marketplace integrity and decision quality | Verify users, maintain templates/criteria, review disputes, validate data, manage audit logs and support approvals
+6.2  Primary Personas
+Persona | Needs | Pain points | Product response
+Institutional / industrial customer | Clear contractor comparison, cost visibility and project confidence | Cannot verify technical claims or compare different scopes | Standard project brief, normalized bid comparison and explainable award
+Solar EPC contractor | Qualified leads, structured bid submission and efficient procurement | Scattered quotations and manual supplier analysis | Tender workspace, BOQ/BOM control, AHP–TOPSIS supplier decision tools
+Solar component supplier | Relevant RFQs, clear specifications and realistic delivery expectations | Unclear requirements, repeated clarification and late schedule changes | Structured RFQ, versioned clarification, PO and delivery commitments
+Technical reviewer / admin | Reliable data and controlled processes | Unverified claims, bias and missing audit records | Verification, relationship-based permissions, overrides and audit trail
+7  Ground-Mounted Solar Domain Scope
+7.1  Customer Project Brief — Required Fields
+Field group | Representative inputs
+Project identity | Project name, customer organization, project type, location and site coordinates/reference
+Scale and capacity | Target DC/AC capacity, land area, grid voltage and evacuation scope
+Schedule | Target start date, target commissioning date and milestone constraints
+Commercial | Budget range, preferred contracting model, payment constraints and contingency preference
+Technology preferences | Module/inverter preference, quality level, approved brands if any and warranty expectations
+Customer priorities | Cost, quality, completion time, risk and contractor experience
+Services | Engineering, procurement, construction, testing, commissioning, O&M and training requirements
+Documents | Site survey, drawings, grid-connection information and customer terms when available
+7.2  Reference Scope and Procurement Packages
+Package group | Representative packages
+Generation | PV modules, inverters and associated accessories
+Mechanical | Module mounting structures, fasteners and structural accessories
+DC system | DC cables, combiner boxes, connectors, junction boxes and protection
+AC and evacuation | AC cables, transformer, switchgear, HT/LT panels and evacuation equipment
+Monitoring and controls | SCADA, weather station, communication and monitoring systems
+Electrical protection | Earthing, lightning protection and safety equipment
+Civil and site works | Piling/foundations, roads, drains, fencing, control room and site preparation
+Execution services | Installation, testing, commissioning, documentation and training
+O&M / post-project | Spares, maintenance, performance support and warranty response
+Engineering validation rule; The platform may generate a reference-scope checklist for comparison, but the selected contractor and qualified technical reviewer remain responsible for the detailed engineering BOQ/BOM and specifications.
+8  End-to-End Product Workflow
+8.1  Lifecycle Stages
+# | Stage | Outcome
+1 | Customer onboarding | Create account, organization and project brief.
+2 | Strategic priorities | Set cost, quality, schedule, risk and experience importance.
+3 | Contractor prequalification | Apply mandatory capability, location, verification and availability filters.
+4 | Factor Rating shortlist | Rank eligible contractors using historical performance and customer-adjusted weights.
+5 | Tender invitation | Issue the same project brief and response format to shortlisted contractors.
+6 | Contractor bid | Receive preliminary BOQ/BOM, technical proposal, schedule, assumptions and commercial offer.
+7 | Bid normalization | Map different contractor scopes to a common reference and add missing-scope adjustments.
+8 | Contractor award | Technical qualification, commercial score, combined rank and customer approval.
+9 | Detailed BOQ/BOM | Selected contractor finalizes engineering quantities/specifications; customer approves version.
+10 | Supplier RFQ | Create package RFQs and invite technically relevant suppliers.
+11 | Supplier evaluation | Eligibility filter → AHP weights → Consistency Ratio → TOPSIS ranking.
+12 | Allocation and negotiation | Apply portfolio constraints, negotiate selected offers and recalculate.
+13 | Purchase orders | Generate separate POs and approval trail for each supplier.
+14 | Schedule-linked delivery | Calculate required-on-site, latest PO, delivery window and status.
+15 | Receipt and performance | Record delivery, quality acceptance, deviations and supplier KPIs.
+9  Functional Requirements
+Priority definitions: P0 = required for the academic MVP; P1 = important for a convincing final prototype; P2 = future or enhancement. Requirement acceptance notes describe the minimum observable behavior.
+ID | Module | Requirement | Actor | Priority | Minimum acceptance
+FR-001 | Identity | One shared login service must support customer, contractor, supplier and admin roles. | All | P0 | Valid credentials redirect the user to the correct workspace.
+FR-002 | Identity | An account may hold more than one role and must choose a workspace after login. | All | P1 | Role switch is visible only for roles assigned to the account.
+FR-003 | Access | Access must be limited by both role and project relationship. | All | P0 | A supplier cannot view another supplier’s quote; a customer cannot view another customer’s project.
+FR-004 | Verification | Contractor and supplier profiles must support verification status and supporting documents. | Admin | P0 | Unverified users may save a profile but cannot participate in controlled tenders/RFQs.
+FR-010 | Project brief | Customer can create, edit, save and submit a ground-mounted solar project brief. | Customer | P0 | Required fields and validation errors are displayed before submission.
+FR-011 | Preferences | Customer can define strategic weights for cost, quality, schedule, risk and experience. | Customer | P0 | Weights normalize to 100%; saved version is timestamped.
+FR-012 | Reference scope | System creates a non-binding reference-scope checklist from the project brief. | Platform | P1 | Checklist is clearly labelled preliminary and can be reviewed by the customer.
+FR-020 | Contractor eligibility | System applies mandatory contractor prequalification rules. | Platform/Admin | P0 | Every failure reason is recorded and visible to authorized users.
+FR-021 | Factor rating | System calculates normalized factor-rating scores for eligible contractors. | Platform | P0 | Criteria, weights, data source and final score are displayed.
+FR-022 | Shortlist | Customer can shortlist or invite eligible contractors; manual overrides require a reason. | Customer | P0 | Invite list and override reason are audit logged.
+FR-030 | Tender | Platform creates a tender/RFP from the project brief with a common response format. | Customer/Admin | P0 | All invited contractors receive the same baseline requirements and deadline.
+FR-031 | Bid response | Contractor can submit preliminary BOQ/BOM, technical proposal, schedule, exclusions and commercial bid. | Contractor | P0 | Submission is versioned and locked after deadline unless reopened.
+FR-032 | Clarifications | Customer/admin can issue clarifications and contractors can revise responses. | Customer/Contractor | P1 | Clarification thread and bid version are retained.
+FR-033 | Scope normalization | System maps contractor bid lines to a common reference-scope matrix. | Platform/Reviewer | P0 | Included, excluded, alternative and lower-spec items are flagged.
+FR-034 | Technical evaluation | Authorized evaluators score technical criteria and enforce a qualifying threshold. | Reviewer | P0 | Commercial comparison excludes non-qualifying bids.
+FR-035 | Commercial evaluation | System calculates evaluated bid cost and commercial score. | Platform | P0 | Missing mandatory scope and defined adjustments are included.
+FR-036 | Award recommendation | System calculates final technical-commercial score and ranks qualifying bids. | Platform | P0 | Customer can view score components, explanation and deviations.
+FR-037 | Contractor award | Customer can award a contractor or reject all bids; non-top award requires justification. | Customer | P0 | Award decision is timestamped and immutable except through controlled cancellation.
+FR-040 | BOQ/BOM versions | Selected contractor can create detailed BOQ/BOM versions after engineering review. | Contractor | P0 | Each version stores creator, date, change summary and status.
+FR-041 | BOQ/BOM approval | Customer/reviewer can approve, reject or request changes. | Customer/Reviewer | P0 | Supplier RFQs cannot start until an approved procurement baseline exists.
+FR-042 | Flexible lines | Authorized contractor can add, remove or revise quantities/specifications. | Contractor | P0 | Mandatory removals and quantity changes require a change reason.
+FR-043 | Completeness checks | System flags missing dependent items, services or responsibilities. | Platform | P1 | Warning identifies the parent requirement and missing dependency.
+FR-050 | Supplier profile | Supplier can maintain products, categories, service region, capacity, certificates and history. | Supplier | P0 | Expired/invalid documents are visible to admin and relevant contractor.
+FR-051 | RFQ creation | Contractor can create package or line-item RFQs from approved BOQ/BOM. | Contractor | P0 | RFQ contains quantity, specification, required date, warranty and submission deadline.
+FR-052 | Quote submission | Supplier can submit commercial and technical quote fields with documents. | Supplier | P0 | Quote version is stored; other suppliers’ data remain confidential.
+FR-053 | Eligibility filter | System applies package-specific technical, capacity, warranty and schedule conditions. | Platform | P0 | Ineligible quotes are excluded from ranking and show failure reasons.
+FR-054 | AHP session | Contractor can perform pairwise comparisons for package criteria. | Contractor | P0 | System generates weight vector and stores raw comparisons.
+FR-055 | Consistency ratio | System calculates CR and blocks approval when CR exceeds 0.10. | Platform | P0 | User receives a clear inconsistency warning and must revise judgments.
+FR-056 | TOPSIS ranking | System ranks eligible suppliers using AHP/global weights and decision data. | Platform | P0 | Ideal/anti-ideal result, closeness score and rank are stored.
+FR-057 | Customer guardrails | Customer budget, minimum quality, latest date and supplier-count limits constrain contractor decisions. | Platform | P0 | Violation requires customer approval before award.
+FR-058 | Portfolio allocation | System can compare item-wise, category-wise and limited-supplier award plans. | Contractor | P1 | Plan shows total cost, score, suppliers, lead time and exceptions.
+FR-059 | Override control | Contractor may select a non-top supplier only with a reason and impact explanation. | Contractor | P0 | Override is audit logged; threshold breaches require customer approval.
+FR-060 | Negotiation | Contractor can request clarification or revised quotation without overwriting the original. | Contractor/Supplier | P0 | Every quote version and negotiation note remains available.
+FR-061 | Recalculation | Any changed quote must trigger eligibility and ranking recalculation. | Platform | P0 | Updated rank is visible before final award.
+FR-062 | Supplier award | Contractor submits proposed supplier awards for customer/reviewer approval where required. | Contractor | P0 | Award stores quote version, score, override state and approver.
+FR-070 | Purchase orders | Platform creates separate POs per supplier from approved awards. | Contractor/Customer | P0 | PO includes project, line items, price, dates, documents and status.
+FR-071 | PO approval | Buyer-of-record approval is required before a PO is released. | Customer/Authorized Buyer | P0 | Planned PO cannot be sent before approval.
+FR-072 | Schedule mapping | Each BOQ/BOM line/package must map to a project activity. | Contractor | P0 | Unmapped items are flagged before PO release.
+FR-073 | Order dates | System calculates required-on-site and latest PO dates. | Platform | P0 | Formula inputs and safety buffer are visible.
+FR-074 | Schedule updates | Changed project milestones must recalculate affected procurement dates. | Platform/Contractor | P1 | Affected suppliers and overdue orders are flagged.
+FR-075 | Delivery status | Supplier can acknowledge PO and update production, dispatch and delivery status. | Supplier | P1 | Status changes are timestamped and visible to contractor/customer as permitted.
+FR-076 | Receipt and inspection | Contractor records quantity, date, acceptance, defects and documents. | Contractor | P1 | Accepted and rejected quantities are separated.
+FR-077 | Performance update | Platform calculates supplier delivery and quality KPIs after receipt. | Platform | P1 | Performance record becomes available for future decisions.
+FR-080 | Customer dashboard | Customer sees contractor status, approved BOQ/BOM, award summaries, budget and schedule. | Customer | P0 | Dashboard omits confidential competing quotation details.
+FR-081 | Contractor dashboard | Contractor sees assigned projects, bids, BOQ/BOM, RFQs, decision runs, POs and schedule risks. | Contractor | P0 | Priority actions and overdue dates are visible.
+FR-082 | Supplier dashboard | Supplier sees invited RFQs, quote status, awarded POs, delivery commitments and performance. | Supplier | P0 | No competitor information is displayed.
+FR-083 | Admin console | Admin can verify profiles, manage criteria/templates and inspect audit logs. | Admin | P0 | Administrative changes retain before/after values.
+FR-084 | Reports | System exports bid comparison, BOQ/BOM, supplier ranking, award sheet, PO plan and schedule. | Authorized users | P0 | Exports carry project/version/date and simulated-data disclaimer for academic cases.
+FR-085 | Notifications | System sends in-app notifications for invitations, deadlines, approvals, awards and overdue dates. | All | P1 | Unread notification count and destination link are available.
+10  Decision and Calculation Logic
+10.1  Contractor Selection — Two-Stage Model
+Factor Rating is used only to prequalify and shortlist contractors. It must not by itself award the project because it evaluates historical capability rather than the actual solution proposed for the current project.
+A. Contractor Prequalification
+Eₖ = 1 if contractor k satisfies every mandatory condition; otherwise Eₖ = 0; Only contractors with Eₖ = 1 enter Factor Rating.
+B. Factor Rating Shortlist
+Pₖ = Σⱼ wⱼ rₖⱼ; Pₖ = contractor capability score; wⱼ = criterion weight; rₖⱼ = normalized performance score.
+Criterion family | Representative evidence
+Similar experience | Comparable ground-mounted solar projects, MW executed and category fit
+On-time performance | Completed milestones/projects on or before commitment
+Quality performance | Rework, acceptance, defects and verified references
+Safety/compliance | Verified safety and statutory records
+Resources and financial capability | Engineering staff, execution capacity and financial readiness
+Availability | Current workload and earliest feasible start
+For benefit criteria, a simple prototype may use r = x / max(x) × 100. For cost criteria, r = min(x) / x × 100. Criteria must be defined to avoid double counting.
+10.2  Contractor Tender and Final Award
+A. Bid Scope Normalization
+Evaluated Bid Cost = Quoted Price + Missing Mandatory Scope + Defined Commercial Adjustments; Scope normalization is required before comparing contractor costs.
+B. Technical Score
+Tₖ = Σⱼ uⱼ tₖⱼ; Technical evaluation may include BOQ/BOM completeness, solution, execution method, schedule, quality, safety and support.
+Recommended rule: only bids meeting a configurable threshold, such as Tₖ ≥ 70/100, proceed to final commercial ranking.
+C. Commercial Score
+Cₖ = (Lowest Evaluated Compliant Bid / Evaluated Bid of k) × 100; The lowest evaluated compliant bid receives a commercial score of 100.
+D. Final Best-Value Score
+Fₖ = αTₖ + βCₖ, where α + β = 1; Default balanced configuration: α = 0.70 technical and β = 0.30 commercial. The Factor Rating shortlist score is not counted again to avoid duplication.
+Recommended contracting model for the prototype; Use an open-book model: contractors bid a preliminary project estimate plus transparent execution/management fee. Supplier quotations determine the finalized material cost after award.
+10.3  Customer Preference Hierarchy
+The customer controls strategic groups; the contractor assigns technical subcriteria inside those groups. This preserves customer intent while allowing expert judgment.
+Global Weightⱼ = Customer Group Weightg × Contractor Local Weightⱼ|g; Example: customer quality weight 0.40 × technical conformity local weight 0.50 = global weight 0.20.
+Customer group | Illustrative contractor subcriteria
+Cost | Landed price, transport, payment terms and lifecycle cost
+Quality | Technical conformity, efficiency/performance, warranty and past acceptance
+Schedule | Lead time, supply capacity, logistics and response time
+Risk | Reliability, financial stability, service network and dispute history
+10.4  Supplier Prequalification
+eᵢₛ = 1 if supplier s is technically eligible for package i; otherwise eᵢₛ = 0; TOPSIS may rank only alternatives with eᵢₛ = 1.
+Technical specification and certification
+Required quantity and capacity
+Warranty and service coverage
+Required delivery feasibility
+Project-location serviceability
+Quotation validity and mandatory documentation
+10.5  AHP — Criteria Weighting and Consistency
+AHP is used to derive the relative importance of supplier criteria through pairwise comparisons. The contractor compares criteria using Saaty’s 1–9 scale. Use five to seven criteria per package to keep the exercise practical.
+GMᵢ = (Πⱼ aᵢⱼ)^(1/n),      wᵢ = GMᵢ / Σ GMᵢ; Geometric-mean method for deriving the priority vector.
+CI = (λmax − n)/(n − 1),      CR = CI/RI; Approval rule: CR ≤ 0.10. Higher values require revised comparisons.
+AHP output | Product behavior
+Pairwise matrix | Store every contractor judgment and reciprocal value
+Criteria weights | Use in supplier ranking and explanation
+Consistency Ratio | Show status: acceptable or revise
+Version | Link the AHP session to project, package, contractor and criteria set
+10.6  TOPSIS — Supplier Ranking
+TOPSIS ranks technically eligible suppliers according to their weighted distance from an ideal and a negative-ideal alternative.
+rᵢⱼ = xᵢⱼ / √(Σᵢ xᵢⱼ²),      vᵢⱼ = wⱼ rᵢⱼ; Normalize the decision matrix and apply AHP/global weights.
+Cᵢ = Sᵢ⁻ / (Sᵢ⁺ + Sᵢ⁻); Higher closeness score Cᵢ indicates a more suitable supplier.
+The interface must show supplier rank, closeness score, criterion values, weight contribution and the reason a more expensive alternative may rank higher.
+10.7  Supplier Portfolio Allocation
+Supplier ranking and supplier allocation are different. A top-ranked supplier may lack capacity, violate the budget or produce an excessive number of suppliers. The allocation layer may use Excel Solver or a small mixed-integer model.
+Maximize Z = ΣᵢΣₛ Scoreᵢₛ xᵢₛ − γΣₛ yₛ; xᵢₛ = package award; yₛ = supplier used; γ = supplier-fragmentation penalty.
+Exactly one approved supplier per package in the MVP
+Only technically eligible suppliers selectable
+Supplier capacity must satisfy package quantity
+Total evaluated cost must remain within approved budget or trigger approval
+Maximum supplier count constraint
+Customer guardrails cannot be violated without approval
+Effective Procurement Cost = Purchase + Freight + Installation + Coordination + Expected Delay/Rework; The academic prototype may begin with a fixed coordination-cost estimate per additional supplier.
+10.8  Negotiation and Recalculation
+1. Store the original supplier quotation as Version 1.
+2. Record clarification or negotiation request.
+3. Supplier submits Version 2 or later with changed price, lead time, warranty or terms.
+4. Re-run eligibility, AHP-weight application, TOPSIS ranking and allocation.
+5. Display the change in supplier rank and project impact before approval.
+10.9  Schedule-Aware Procurement
+Required-on-Site Date = Linked Activity Early Start − Staging Buffer; Every material package must be linked to an approved project activity.
+Latest PO Date = Required-on-Site Date − Supplier Lead Time − Approval Time − Safety Buffer; Order sequence can differ from installation sequence because lead times differ.
+Procurement Slack = Latest PO Date − Current Date; Positive = safe; zero = order now; negative = overdue/expedite.
+When the project schedule changes, the system recalculates all affected required-on-site and latest PO dates and issues alerts for commitments that have become critical.
+10.10  Performance Metrics
+OTD = On-Time Deliveries / Total Deliveries × 100; Supplier delivery-performance indicator.
+QAR = Accepted Quantity / Received Quantity × 100; Quality acceptance rate.
+Price Accuracy = [1 − |Final − Quoted| / Quoted] × 100; Measures commercial stability.
+Supplier Reliability Index = 0.35 OTD + 0.30 QAR + 0.15 Price Accuracy + 0.10 Service + 0.10 Rating; Illustrative formula; final weights must be validated during the study.
+11  Data Model and State Model
+11.1  Core Data Entities
+Entity | Purpose | Key relationship
+users / user_roles | Identity, credentials, role membership and account status | Linked to customer, contractor, supplier or admin profile
+customer_profiles | Customer organization and contact information | One customer can own many projects
+contractor_profiles | Experience, service region, verification and capacity | Linked to history, bids and awarded projects
+supplier_profiles | Categories, capacity, documents and service areas | Linked to RFQs, quotes, POs and performance
+projects | Customer brief, dates, budget, status and selected contractor | Central parent record
+project_preferences | Customer strategic weight versions and hard constraints | Project-specific
+contractor_prequalification | Eligibility rules and results | Project × contractor
+factor_rating_runs | Criteria, normalized scores, weights and rank | Project shortlist evidence
+tenders / tender_invitations | Common RFP and invited contractors | Project-specific
+contractor_bids | Bid version, status, technical and commercial summary | Tender × contractor
+bid_boq_versions / bid_boq_items | Preliminary contractor BOQ/BOM and deviations | Bid-specific
+technical_evaluations | Criterion scores, threshold result and evaluators | Bid-specific
+commercial_evaluations | Evaluated bid cost and commercial score | Bid-specific
+contractor_awards | Awarded contractor, score, approvals and reason | One active award per project
+boq_versions / boq_items | Detailed approved procurement baseline | Project × version
+rfqs / rfq_items | Supplier requests for quotation by package or line | Approved BOQ/BOM source
+supplier_quotes / quote_versions / quote_items | Technical and commercial offers | RFQ × supplier
+ahp_sessions / pairwise_comparisons / ahp_weights | Criteria judgments, CR and weights | Project/package/contractor
+topsis_runs / supplier_scores | Decision matrix, ideal points, closeness and rank | Project/package/quote version
+supplier_awards | Final package award and override evidence | BOQ/RFQ line × supplier
+purchase_orders / po_lines | Buyer approval and supplier-specific commitments | Project × supplier
+schedule_activities / material_requirements | Project activity network and linked packages | Drives required dates
+deliveries / inspections | Dispatch, receipt, accepted/rejected quantities and documents | PO-line specific
+performance_reviews | Calculated contractor and supplier KPIs | Feeds future decisions
+audit_logs / notifications | Traceability and user alerts | All important events
+11.2  Key Relationship Rules
+A project belongs to one customer and may have multiple contractor invitations, bids and historical assignments, but only one active awarded contractor at a time.
+Preliminary contractor bid BOQ/BOM versions are not the same as the approved project BOQ/BOM.
+Every supplier quote belongs to one supplier, one RFQ and one quote version.
+Every AHP/TOPSIS result must identify the project, package, criteria version, quotation versions and calculation timestamp.
+Every supplier award references the exact quote version and decision run used.
+Every purchase-order line references the approved BOQ/BOM line, supplier award and required-on-site date.
+All overrides and approvals require actor, timestamp, reason and before/after value where relevant.
+11.3  Project Status Model
+Status | Meaning
+DRAFT | Draft
+CONTRACTOR_PREQUALIFICATION | Contractor Prequalification
+CONTRACTOR_SHORTLISTED | Contractor Shortlisted
+TENDER_OPEN | Tender Open
+BID_EVALUATION | Bid Evaluation
+CONTRACTOR_RECOMMENDED | Contractor Recommended
+CONTRACTOR_AWARDED | Contractor Awarded
+DETAILED_BOQ_REVIEW | Detailed Boq Review
+BOQ_APPROVED | Boq Approved
+SUPPLIER_SOURCING | Supplier Sourcing
+SUPPLIER_EVALUATION | Supplier Evaluation
+PROCUREMENT_APPROVAL | Procurement Approval
+PO_RELEASED | Po Released
+IN_EXECUTION | In Execution
+COMPLETED | Completed
+CANCELLED | Cancelled
+12  Target System Architecture
+12.1  Recommended Technology Direction
+Layer | Recommended choice | Reason
+Frontend | React or Next.js with role-specific layouts | Reusable components and one shared website with separate workspaces
+Backend | Python FastAPI modular monolith | Suitable for calculations, clear APIs and manageable academic deployment
+Database | PostgreSQL | Relational integrity for projects, bids, versions, awards and audit history
+Decision engine | Python modules using NumPy/Pandas and optional PuLP/OR-Tools | Transparent AHP, TOPSIS, normalization and allocation calculations
+File storage | Object storage or controlled local storage for MVP | Bids, certificates, PO PDFs and warranty documents
+Authentication | JWT or secure session cookies with password hashing | One identity system with RBAC and project-relationship checks
+Deployment | Docker Compose; single cloud VM or managed platform for demo | Repeatable and simpler than microservices
+Testing | pytest for backend; browser tests for critical flows | Evidence for academic validation and regression control
+12.2  High-Level API Groups
+API group | Representative endpoints
+Authentication | POST /auth/login, POST /auth/logout, POST /auth/reset-password
+Profiles | GET/PUT /customers/{id}, /contractors/{id}, /suppliers/{id}
+Projects | POST /projects, GET/PUT /projects/{id}, POST /projects/{id}/preferences
+Contractor decision | POST /projects/{id}/prequalify, POST /projects/{id}/factor-rating-runs
+Tender and bids | POST /tenders, POST /tenders/{id}/invite, POST /tenders/{id}/bids
+Bid evaluation | POST /bids/{id}/technical-evaluation, /commercial-evaluation, /award
+BOQ/BOM | POST /projects/{id}/boq-versions, POST /boq-versions/{id}/approve
+Supplier sourcing | POST /rfqs, POST /rfqs/{id}/quotes, POST /quotes/{id}/revise
+MCDM | POST /ahp/sessions, POST /ahp/{id}/comparisons, POST /topsis/runs
+Awards and POs | POST /supplier-awards, POST /purchase-orders, POST /purchase-orders/{id}/release
+Schedule | POST /projects/{id}/activities, POST /projects/{id}/recalculate-procurement
+Delivery/performance | POST /deliveries, POST /inspections, GET /performance
+13  User Experience Requirements
+13.1  Shared Entry and Role Routing
+One public website and shared login page.
+After authentication, the backend resolves assigned roles and redirects the user to the correct workspace.
+Users with multiple roles select a workspace and may switch through an explicit role menu.
+The interface must never rely only on hidden buttons for security; every API request is authorized on the backend.
+13.2  Customer Workspace
+Screen | Primary content
+Customer dashboard | Project stage, selected contractor, budget, next approval and procurement/schedule health
+Create project | Ground-mounted solar brief, dates, location and documents
+Priority wizard | Cost, quality, schedule, risk and experience weights with simple explanations
+Contractor shortlist | Factor-rating rank, evidence, eligibility and comparison
+Tender comparison | Scope-normalization matrix, technical/commercial scores and deviations
+Contractor award | Recommendation, alternative impacts and approval
+BOQ/BOM approval | Version comparison and change requests
+Procurement transparency | Awarded suppliers, final values and delivery status without confidential competitor data
+Reports | Project summary, award sheet, schedule and approval history
+13.3  Contractor Workspace
+Screen | Primary content
+Opportunity inbox | Invited tenders, deadlines and eligibility status
+Bid builder | Preliminary BOQ/BOM, technical response, schedule, assumptions, exclusions and commercial offer
+Awarded projects | Detailed engineering review, approved scope and change requests
+BOQ/BOM editor | Versioned quantities, specifications, activity link and customer approval status
+Supplier RFQs | Package builder, supplier invite list and deadline
+AHP workspace | Pairwise comparisons, weight chart and CR feedback
+Supplier ranking | TOPSIS results, criteria contributions, quotes and eligibility
+Portfolio allocation | Alternative supplier mixes, budget and supplier-count impact
+Negotiation and awards | Quote versions, revised scores, overrides and approvals
+PO and schedule | Planned/released POs, required dates, slack and overdue risk
+13.4  Supplier Workspace
+Screen | Primary content
+Supplier dashboard | Open RFQs, due dates, submitted quotes, awards and deliveries
+Profile/catalogue | Categories, products, capacity, service regions, documents and history
+RFQ detail | Scope, quantity, specification, required date and clarification thread
+Quote builder | Price, freight, delivery, warranty, capacity, terms and attachments
+Negotiation/revision | New quote version and change summary
+Purchase orders | PO acknowledgement, committed dates and line status
+Delivery updates | Production, dispatch, expected arrival and documents
+Performance | On-time delivery, quality acceptance and feedback
+13.5  Admin / Reviewer Workspace
+Verify contractor and supplier documents.
+Maintain project templates, qualification rules and default criteria.
+Review scope-normalization adjustments and evaluation conflicts.
+Audit non-top selections, relationship disclosures and approval exceptions.
+View logs, system health and academic test data.
+14  Security, Access and Audit
+14.1  Role and Relationship Access Matrix
+Action | Customer | Contractor | Supplier | Admin/Reviewer
+Create project | Own projects | No | No | On behalf if authorized
+View contractor bids | Own project only | Own bid only | No | Authorized
+Edit detailed BOQ/BOM | Request changes | Awarded contractor | No | Review/lock
+View supplier quotations | Final/approved summary | Assigned project | Own quote only | Authorized
+Run AHP/TOPSIS | View approved result | Assigned contractor | No | Review/recalculate
+Release purchase order | Approve as buyer of record | Prepare/request release | Receive own PO | Override only with authority
+Update delivery | View status | Monitor/inspect | Own PO only | Audit
+View audit logs | Own-project approvals | Own-project actions | Own actions | Full authorized access
+14.2  Security Requirements
+Passwords must be hashed with an established adaptive algorithm; plaintext passwords are prohibited.
+Sessions must expire and be revocable; role changes must take effect without requiring database edits by users.
+Every API must verify both role and relationship to the target project/tender/RFQ.
+Supplier quotations and competing bids are confidential and must not be exposed across participants.
+Uploads must be validated by file type and size; executable content must not be served directly.
+Important actions — award, approval, override, quotation revision, PO release and receipt — must create audit records.
+No decision result may be silently overwritten; calculation runs must remain reproducible.
+Prototype and academic data must be clearly labelled simulated when not verified.
+15  Non-Functional Requirements
+ID | Quality attribute | Requirement
+NFR-01 | Usability | A first-time user should understand the current project stage and next required action without training.
+NFR-02 | Explainability | Every ranking must display criteria, weights, score, eligibility and calculation version.
+NFR-03 | Performance | Normal list and detail screens should respond within approximately 2 seconds for the academic dataset.
+NFR-04 | Calculation speed | AHP/TOPSIS for a package of up to 20 suppliers should complete within 3 seconds in the demo environment.
+NFR-05 | Availability | Academic demo should be recoverable after restart with no committed data loss.
+NFR-06 | Data integrity | Foreign keys and state transitions prevent orphaned bids, quotes, awards and POs.
+NFR-07 | Auditability | All material decisions retain user, timestamp, version, reason and result.
+NFR-08 | Security | Least-privilege RBAC and relationship checks enforced server-side.
+NFR-09 | Accessibility | Keyboard navigation, readable contrast, labels and responsive layouts for common laptop/tablet widths.
+NFR-10 | Maintainability | Decision logic separated from route/UI code and covered by unit tests.
+NFR-11 | Portability | System can run locally through Docker Compose and on a simple cloud host.
+NFR-12 | Backup | Database and uploaded evidence can be backed up and restored for evaluation.
+NFR-13 | Localization | Currency, dates and measurement units are centrally formatted; English first, additional languages future.
+NFR-14 | Privacy | Customer, contractor and supplier information visible only for legitimate project relationships.
+NFR-15 | Reproducibility | Given the same input dataset and versioned weights, the same ranking result is produced.
+16  Reports, Metrics and Academic Evaluation
+16.1  Required Reports and Exports
+Project brief and customer priority report
+Contractor prequalification and Factor Rating shortlist
+Tender scope-comparison and deviation matrix
+Technical, commercial and final contractor ranking
+Approved BOQ/BOM with version history
+Supplier eligibility and quotation comparison
+AHP matrix, weights and Consistency Ratio
+TOPSIS supplier ranking by package
+Supplier portfolio comparison and choice-impact report
+Supplier award sheet and negotiation history
+Purchase-order register and delivery schedule
+Project budget, procurement status and performance report
+16.2  Product and Operational KPIs
+KPI | Purpose
+Contractor qualification rate | Shows how many applicants satisfy mandatory project requirements
+Tender response rate | Measures contractor participation
+Bid scope-completeness rate | Measures how many mandatory scope lines are included
+Technical qualification rate | Shows quality of submitted contractor bids
+Supplier eligibility rate | Measures technical fit of invited suppliers
+AHP consistency pass rate | Indicates whether user judgments are coherent
+Cost variance | Approved budget vs final awarded/effective procurement cost
+Supplier-count and coordination cost | Measures fragmentation
+Procurement slack and overdue PO count | Measures schedule risk
+On-time delivery and quality acceptance | Measures supplier performance
+Override rate | Monitors how often users reject the top recommendation
+Decision lead time | Measures time from brief to award and RFQ to supplier award
+16.3  Academic Evaluation Plan
+The recommended academic case study is a simulated 1 MW or 5 MW ground-mounted solar project with at least five contractors, three shortlisted contractor bids and three to five suppliers per major procurement package.
+Experiment | Comparison
+Contractor selection | Experience-only or lowest-fee approach vs Factor Rating shortlist plus technical-commercial award
+Supplier selection | Price-only vs direct weighted scoring vs AHP–TOPSIS
+Portfolio selection | Per-package rank 1 vs constrained/limited-supplier allocation
+Scheduling | Immediate ordering vs backward schedule using lead time and required-on-site date
+Sensitivity | Cost-focused, quality-focused and fast-completion customer scenarios
+Robustness | Weight ±10%/±20% and effect on final ranks
+Usability | Time and errors for manual spreadsheet decision vs ProcurePlan workflow
+Academic claim boundary; The study may demonstrate improved decision transparency and model outcomes on simulated or collected case data. It must not claim verified project savings or field performance without real evidence.
+17  MVP Scope and Release Plan
+17.1  Recommended MVP Boundary
+One ground-mounted solar project template and one custom project brief flow.
+Five to eight sample contractors with verified/simulated performance data.
+Three shortlisted contractor bids with preliminary BOQ/BOMs and deviations.
+One configurable technical-commercial award model.
+Five to eight major solar procurement packages.
+Three to five suppliers per package.
+AHP criteria weighting with CR and TOPSIS ranking.
+One negotiation/revised-quote round.
+Supplier-wise POs and backward-scheduled dates.
+Separate customer, contractor, supplier and admin logins.
+PostgreSQL database and deterministic backend calculations.
+No payment gateway, live ERP or autonomous AI.
+17.2  Phased Delivery Plan
+Phase | Indicative time | Deliverable
+Phase 0 — Requirements and data | Week 1–2 | Freeze roles, decision rules, sample solar packages, criteria definitions and case dataset.
+Phase 1 — Foundation | Week 3–4 | Backend project, database, shared login, RBAC and role dashboards.
+Phase 2 — Customer and contractor shortlist | Week 5–6 | Project brief, priorities, prequalification and Factor Rating.
+Phase 3 — Tender and contractor award | Week 7–9 | Bid builder, preliminary BOQ/BOM, scope normalization, technical-commercial evaluation and award.
+Phase 4 — Detailed BOQ/BOM | Week 10–11 | Versioning, change requests, approval and procurement packages.
+Phase 5 — Supplier decision | Week 12–14 | RFQ, eligibility, AHP/CR, TOPSIS and award alternatives.
+Phase 6 — Procurement execution | Week 15–16 | Negotiation versions, POs, schedule, delivery status and reports.
+Phase 7 — Validation | Week 17–18 | Tests, sensitivity analysis, case-study comparison and fixes.
+Phase 8 — Submission | Week 19–20 | Final report, presentation, demo script, dataset and evidence package.
+17.3  Migration from Current Demo
+1. Retain the existing visual patterns for project, BOQ/BOM, quotation comparison, alternatives, negotiation, purchase orders and schedule.
+2. Replace hard-coded classroom/lab templates with solar project brief and package master data.
+3. Replace simulated vendor arrays and localStorage with authenticated database records.
+4. Insert contractor prequalification, tender, bid normalization and award modules before BOQ/BOM procurement.
+5. Replace direct slider-weight supplier scoring with AHP-derived/global weights and TOPSIS.
+6. Add role-specific dashboards and relationship-based access control.
+7. Add versioning, audit, documents and approval states.
+8. Validate calculations first in Excel, then reproduce them in Python with test cases.
+18  Risks, Assumptions and Open Decisions
+18.1  Key Risks and Mitigations
+Risk | Mitigation
+Different contractor scopes make bids incomparable | Use common tender structure, scope-normalization matrix and evaluated bid cost.
+Factor Rating double counts technical evaluation | Use Factor Rating only for shortlist; do not add it again to final award score.
+Contractor selects related/preferred supplier | Require disclosure, system rank, override reason and customer approval for threshold breaches.
+New contractor/supplier has no performance history | Use verified capability data and neutral/default history score; show confidence level.
+Subjective quality scores | Define measurable subcriteria and evidence rather than one unsupported quality number.
+AHP becomes too complex | Limit each package to five–seven criteria and reusable criteria templates.
+Customer priorities ignored | Use global weight hierarchy and hard guardrails.
+Schedule changes after PO release | Recalculate dates, notify parties and preserve original commitments/changes.
+Too many suppliers selected | Apply supplier-count constraint and coordination-cost penalty.
+Prototype overclaims commercial reality | Label simulated data and require technical/legal validation for real use.
+Technical build overwhelms IPE scope | Keep modular monolith, reuse calculations from Excel and prioritize decision evidence over advanced infrastructure.
+Confidential data leakage | Enforce backend relationship authorization and supplier/bid confidentiality.
+18.2  Working Assumptions
+The academic prototype uses simulated or manually prepared contractor and supplier data unless verified datasets are obtained.
+The customer is the buyer of record; the contractor prepares procurement recommendations and draft POs, while the authorized customer approves release.
+The prototype uses an open-book procurement-management model after contractor award.
+An administrator or technical reviewer validates profile evidence and major technical decisions.
+Final engineering quantities and specifications are outside automatic system authority.
+Taxes, payment schedules and contract law are simplified in the MVP.
+18.3  Open Product Decisions
+Decision | Recommended default | Confirmation required
+Buyer of record | Customer/project owner | Confirm with mentor and case-study assumptions
+Contracting model | Open-book: contractor fee + supplier-sourced material cost | Confirm before commercial-bid screens are built
+Final contractor weighting | 70% technical / 30% commercial | Validate through sensitivity analysis
+Customer visibility into quotes | Awarded supplier and final price; competing quotes summarized but confidential | Confirm transparency expectations
+Technical reviewer role | Required for BOQ/BOM approval and major overrides | Decide whether mentor/admin performs role in prototype
+Solar project scale | 1 MW or 5 MW case study | Choose based on data availability
+Solver scope | One supplier per package in MVP; split quantities future | Confirm complexity with project timeline
+Tax and freight model | Simplified landed cost fields | Document assumptions
+19  Acceptance Scenarios
+ID | Scenario | Expected result
+AS-01 | Customer creates a 5 MW project, sets priorities and submits the brief. | Project reaches CONTRACTOR_PREQUALIFICATION; weight version is saved.
+AS-02 | Five contractors are evaluated; one fails capacity and one fails service region. | Only three eligible contractors receive factor ranks; failures show reasons.
+AS-03 | Customer invites the top three contractors. | Each receives identical tender baseline and deadline.
+AS-04 | Contractor B excludes SCADA and Contractor C proposes a lower transformer rating. | Scope-normalization matrix flags both deviations and evaluated costs reflect mandatory adjustments.
+AS-05 | Contractor A has best technical score; Contractor C has lowest price. | Combined 70:30 score ranks the best-value bid; customer sees both dimensions.
+AS-06 | Customer awards the second-ranked contractor. | System requires reason and stores approval; no data are overwritten.
+AS-07 | Selected contractor submits detailed BOQ/BOM Version 2. | Customer sees changes from Version 1 and approves or requests revision.
+AS-08 | A supplier fails capacity but is cheapest. | Supplier is ineligible and excluded from TOPSIS.
+AS-09 | Contractor pairwise comparisons produce CR 0.18. | AHP session cannot be approved until comparisons are revised below threshold.
+AS-10 | Supplier quote is revised after negotiation. | New quote version triggers re-ranking; original version remains available.
+AS-11 | Top-ranked suppliers create six vendors but customer limit is four. | Portfolio comparison proposes a compliant limited-supplier alternative or requests approval.
+AS-12 | Transformer lead time is longer than installation sequence suggests. | Latest PO date is earlier than several packages installed before it.
+AS-13 | Project milestone shifts by 10 days. | Affected required dates and procurement slack recalculate; notifications are generated.
+AS-14 | Supplier delivers partial defective quantity late. | Receipt, rejection and performance KPIs update without changing historical PO terms.
+AS-15 | Supplier attempts to open a competitor quote URL. | Backend returns access denied and logs the event.
+20  Future Scope and Glossary
+20.1  Future Scope
+Solar design-assistance and generation-estimation integrations after qualified engineering validation.
+BIM/GIS/site-plan integration and automated quantity take-off.
+ERP, accounting, e-invoicing and payment integration.
+Advanced multi-objective optimization with split awards and uncertainty.
+Predictive delay and supplier-risk models using verified historical data.
+Automated but approval-controlled negotiation support.
+Live logistics tracking and site inventory.
+Contract lifecycle and change-order management.
+Carbon, local-content and ESG criteria.
+Multi-language interfaces and mobile field inspection.
+20.2  Glossary
+Term | Definition
+AHP | Analytic Hierarchy Process; pairwise-comparison method used to derive criterion weights.
+BOQ | Bill of Quantities; quantified work/material requirements.
+BOM | Bill of Materials; purchasable components, specifications and related requirements.
+Commercial score | Normalized score derived from evaluated compliant bid cost.
+Consistency Ratio (CR) | Measure of logical consistency in AHP judgments; target ≤ 0.10.
+Contractor / EPC | Entity responsible for engineering, procurement and/or construction execution.
+Evaluated bid cost | Quoted value adjusted to a common scope and defined commercial basis.
+Factor Rating | Weighted normalized scoring used to rank eligible contractor capability for shortlisting.
+MCDM | Multi-Criteria Decision-Making.
+PO | Purchase Order.
+Prequalification | Mandatory pass/fail screening before ranking.
+Procurement slack | Time remaining until the latest safe PO date.
+Required-on-Site (ROS) | Date by which material must be available at the project site.
+RFQ | Request for Quotation issued to suppliers.
+RFP / Tender | Standard request for contractor technical and commercial proposal.
+TOPSIS | Technique for Order Preference by Similarity to Ideal Solution; supplier-ranking method.
+Technical score | Weighted evaluation of the contractor’s proposed solution and execution plan.
+Versioning | Preservation of every approved/revised BOQ, bid, quote and calculation state.
+20.3  Final Product Definition
+ProcurePlan Solar; A three-sided, project-first procurement decision-support marketplace that takes a customer’s ground-mounted solar requirement through contractor qualification and best-value tender award, contractor-led BOQ/BOM approval, explainable AHP–TOPSIS supplier selection, supplier-wise purchase orders and project-schedule-linked delivery planning.
+End of Product Requirements Document — Version 1.0

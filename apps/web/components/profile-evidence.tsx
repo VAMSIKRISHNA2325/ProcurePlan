@@ -1,5 +1,14 @@
 'use client';
 import { useState } from 'react';
-import { api, Entity } from '../lib/api';
-import { ErrorNotice, Field, Icon } from './ui';
-export function ProfileEvidence({profileId}:{profileId:string}){const[file,setFile]=useState<File|null>(null);const[busy,setBusy]=useState(false);const[error,setError]=useState<unknown>(null);const[document,setDocument]=useState<Entity|null>(null);async function upload(){if(!file)return;setBusy(true);setError(null);try{const form=new FormData();form.set('file',file);form.set('resource_kind','profile');form.set('resource_id',profileId);const result=await api('/documents',{method:'POST',body:form});setDocument(result.document||result);}catch(e){setError(e);}finally{setBusy(false);}}return <div className="profile-evidence"><h3>Capability & certification evidence</h3><p className="muted small">Upload private PDF, PNG or JPEG evidence, then reference its document ID in the relevant certification record.</p><div className="evidence-form"><Field label="Evidence file"><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e=>setFile(e.target.files?.[0]||null)}/></Field><button className="button secondary" disabled={!file||busy} onClick={()=>void upload()}>{busy?'Uploading…':'Upload private evidence'}<Icon name="arrow" size={15}/></button></div><ErrorNotice error={error}/>{document&&<div className="notice success"><strong>Evidence saved</strong><a href={`/api/v1/documents/${document.id}/download`}>{document.filename}</a><small>Document ID {document.id}</small></div>}</div>;}
+import { Entity } from '../lib/api';
+import { EvidenceUpload } from './evidence-upload';
+
+export function ProfileEvidence({profileId}:{profileId:string}) {
+  const [document,setDocument] = useState<Entity|null>(null);
+  return <div className="profile-evidence">
+    <h3>Capability & certification evidence</h3>
+    <p className="muted small">Upload private evidence, then reference its document ID in the relevant certification record.</p>
+    <EvidenceUpload fixedTarget={{resource_kind:'profile',resource_id:profileId,label:'Company profile'}} submitLabel="Upload private evidence" onUploaded={setDocument}/>
+    {document && <p className="muted small">Document ID {document.id}</p>}
+  </div>;
+}

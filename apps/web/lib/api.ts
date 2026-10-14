@@ -17,10 +17,12 @@ export async function api<T = Entity>(path: string, options: RequestInit = {}): 
   const response = await fetch(`/api/v1${path}`, { ...options, headers, credentials: 'same-origin', cache: 'no-store' });
   const data = response.status === 204 ? null : await response.json().catch(() => null);
   if (!response.ok) {
-    let message = data?.detail || 'The request could not be completed.';
+    let message = data?.detail || (response.status === 413
+      ? 'This file is too large. Choose a file within the size limit shown beside the file picker.'
+      : response.status >= 500 ? 'The service is temporarily unavailable. Please try again.' : 'The request could not be completed.');
     if (Array.isArray(message)) message = message.map((e: Entity) => `${(e.loc || []).slice(1).join('.')}: ${e.msg}`).join('; ');
     if (typeof message !== 'string') message = JSON.stringify(message);
-    throw new ApiError(response.status, message, data?.request_id);
+    throw new ApiError(response.status, message, data?.request_id || response.headers.get('X-Request-ID') || undefined);
   }
   return data as T;
 }

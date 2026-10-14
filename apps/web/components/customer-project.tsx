@@ -1,8 +1,9 @@
 'use client';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { api, date, Entity, instant, label, money } from '../lib/api';
+import { date, Entity, instant, label, money } from '../lib/api';
 import { useRecords } from './data';
 import { useProject } from './project-context';
+import { EvidenceUpload } from './evidence-upload';
 import { ActionForm, DataView, Empty, ErrorNotice, Field, Loading, Section, Status, Table, value } from './ui';
 import { OverviewPanel, DeadlineField, deadline, ReasonField } from './project-overview';
 import { TenderPanel, selectedIds } from './project-tender';
@@ -114,9 +115,8 @@ function CustomerContractors() {
 }
 
 function SupportingDocument() {
-  const {project:p} = useProject(); const [file,setFile]=useState<File|null>(null); const [busy,setBusy]=useState(false); const [error,setError]=useState<unknown>(null); const [document,setDocument]=useState<Entity|null>(null);
-  async function upload(event:FormEvent<HTMLFormElement>) {event.preventDefault();if(!file)return;setBusy(true);setError(null);try{const body=new FormData();body.set('project_id',p.id);body.set('resource_kind','project');body.set('resource_id',p.id);body.set('file',file);const result=await api('/documents',{method:'POST',body});setDocument(result.document||result);}catch(e){setError(e);}finally{setBusy(false);}}
-  return <details className="details customer-supporting-document"><summary>Add a supporting document</summary><form onSubmit={upload}><Field label="Project document"><input type="file" accept=".pdf,.png,.jpg,.jpeg" required onChange={e=>setFile(e.target.files?.[0]||null)}/></Field><ErrorNotice error={error}/><button className="button secondary" disabled={!file||busy}>{busy?'Uploading…':'Upload document'}</button>{document&&<p role="status">Saved. <a className="text-link" href={`/api/v1/documents/${document.id}/download`}>Download {document.filename}</a></p>}</form></details>;
+  const {project:p} = useProject();
+  return <details className="details customer-supporting-document"><summary>Add a supporting document</summary><EvidenceUpload projectId={p.id} fixedTarget={{resource_kind:'project', resource_id:p.id, label:p.name}} fileLabel="Project document" submitLabel="Upload document"/></details>;
 }
 
 export function CustomerJourney({initialSection='overview'}:{initialSection?:string}) {

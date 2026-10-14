@@ -84,6 +84,15 @@ table{font-size:12px}th{font-size:11px;color:#4b5563;letter-spacing:.02em;backgr
 @media(max-width:720px){.customer-guidance,.customer-task-body{padding:18px}.customer-progress-label{flex-direction:column;gap:8px}.customer-record-controls{align-items:stretch;flex-direction:column}.customer-step-actions{justify-content:space-between;flex-wrap:wrap}.customer-guidance h2{font-size:21px}}
 
 /* Customer projects: one card per project, with a clear reading order. */
+.evidence-target{flex:1;min-width:0;align-self:center}
+.evidence-target>span{display:block;font-size:12px;color:#4b5563;margin-bottom:6px}
+.evidence-target strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.evidence-upload .evidence-form .field{min-width:0}
+.evidence-upload .evidence-form input[type=file]{width:100%}
+.evidence-upload>.notice{margin:18px 24px}
+.evidence-upload .panel-pad .text-link{display:inline-block;margin-top:12px}
+.customer-supporting-document .evidence-upload .evidence-form{padding:0}
+.customer-supporting-document .evidence-upload>.notice{margin:16px 0}
 .customer-project-register .panel-heading{padding:22px 24px;align-items:center}
 .customer-project-register .panel-heading h2{font-size:20px;line-height:1.4;letter-spacing:normal}
 .customer-project-register .search{width:240px;max-width:100%;min-height:40px;font-size:13px;background:#fff}

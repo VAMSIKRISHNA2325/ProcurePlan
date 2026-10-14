@@ -692,6 +692,76 @@ def document_access(db, actor, row, uploading=False):
         raise HTTPException(404, "Document unavailable")
 
 
+EVIDENCE_TYPES = {
+    ".pdf": ("application/pdf", b"%PDF-"),
+    ".png": ("image/png", b"\x89PNG\r\n\x1a\n"),
+    ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
+    ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
+}
+
+
+@router.get("/documents/policy")
+def document_policy(actor=Depends(current_actor)):
+    return {
+        "max_upload_bytes": settings.max_upload_bytes,
+        "allowed_types": [{"extension": suffix, "mime": value[0]} for suffix, value in EVIDENCE_TYPES.items()],
+    }
+
+
+@router.get("/projects/{project_id}/document-targets")
+def document_targets(project_id: str, actor=Depends(current_actor), db=Depends(get_db)):
+    project = project_access(db, actor, project_id)
+    candidates = [("project", project, f"Project: {project.name}")]
+    for kind, model in [
+        ("bid", Bid),
+        ("boq", Boq),
+        ("rfq", Rfq),
+        ("quote", Quote),
+        ("purchase_order", PurchaseOrder),
+        ("receipt", Receipt),
+    ]:
+        query = select(model).where(model.project_id == project.id).order_by(model.created_at)
+        if kind in {"bid", "quote"}:
+            query = query.where(model.org_id == actor.org_id)
+        for resource in db.scalars(query):
+            if kind == "bid":
+                name = f"Your contractor proposal - version {resource.version}"
+            elif kind == "boq":
+                name = f"Engineering plan - version {resource.version}"
+            elif kind == "rfq":
+                name = f"Supplier request: {resource.package} - version {resource.version}"
+            elif kind == "quote":
+                rfq = db.get(Rfq, resource.rfq_id)
+                name = f"Your offer: {rfq.package} - version {resource.version}"
+            elif kind == "purchase_order":
+                supplier = db.get(Organization, resource.supplier_org_id)
+                name = f"Purchase order: {supplier.name} - {resource.created_at:%d %b %Y %H:%M} UTC"
+            else:
+                name = f"Delivery receipt: {resource.line_id} - {resource.received_date:%d %b %Y}"
+            candidates.append((kind, resource, name))
+    targets = []
+    for kind, resource, name in candidates:
+        attachment = Document(
+            project_id=project.id, org_id=actor.org_id, resource_kind=kind, resource_id=resource.id
+        )
+        try:
+            document_access(db, actor, attachment, uploading=True)
+        except HTTPException as error:
+            if error.status_code not in {403, 404}:
+                raise
+            continue
+        targets.append({"resource_kind": kind, "resource_id": resource.id, "label": name})
+    message = None
+    if not targets:
+        if actor.role == "contractor":
+            message = "Create your contractor proposal first, then attach its supporting files here. Company certificates can be added from your profile."
+        elif actor.role == "supplier":
+            message = "Create your supplier offer first, then attach its supporting files here. Company certificates can be added from your profile."
+        else:
+            message = "No records are available for attachments in this project."
+    return {"targets": targets, "message": message}
+
+
 @router.post("/documents")
 async def upload_document(
     file: UploadFile = File(...),
@@ -719,18 +789,15 @@ async def upload_document(
             raise HTTPException(422, "Invalid evidence resource ID")
     filename = Path(file.filename or "").name
     suffix = Path(filename).suffix.lower()
-    allowed = {
-        ".pdf": ("application/pdf", b"%PDF-"),
-        ".png": ("image/png", b"\x89PNG\r\n\x1a\n"),
-        ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
-        ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
-    }
-    if suffix not in allowed or not filename or len(filename) > 240:
+    if suffix not in EVIDENCE_TYPES or not filename or len(filename) > 240:
         raise HTTPException(422, "Upload a PDF, PNG or JPEG evidence file")
     contents = await file.read(settings.max_upload_bytes + 1)
-    mime, signature = allowed[suffix]
-    if len(contents) > settings.max_upload_bytes or not contents.startswith(signature) or file.content_type != mime:
-        raise HTTPException(422, "Evidence signature, type or size is invalid")
+    mime, signature = EVIDENCE_TYPES[suffix]
+    if len(contents) > settings.max_upload_bytes:
+        limit = settings.max_upload_bytes / (1024 * 1024)
+        raise HTTPException(413, f"This file is too large. Maximum file size: {limit:g} MB.")
+    if not contents.startswith(signature) or file.content_type != mime:
+        raise HTTPException(422, "The file contents do not match a valid PDF, PNG or JPEG. Choose the original file.")
     # Active PDF actions are not accepted by the academic evidence adapter.
     if suffix == ".pdf" and any(
         marker in contents for marker in (b"/JavaScript", b"/JS", b"/OpenAction", b"/Launch", b"/EmbeddedFile")

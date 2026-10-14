@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     environment: str = "development"
     session_hours: int = 12
     upload_dir: Path = Path(".runtime/uploads")
-    max_upload_bytes: int = 10 * 1024 * 1024
+    max_upload_bytes: int = 25 * 1024 * 1024
     maintenance: bool = False
 
     @property

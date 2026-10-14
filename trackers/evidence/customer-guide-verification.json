@@ -1,0 +1,115 @@
+{
+  "status": "PASSED",
+  "recorded_at_utc": "2026-10-14T08:57:55.052777+00:00",
+  "source_revision": "644c63ae5f3c38cc9ee17338ebf7b4bd50a25742",
+  "scope": "Guided customer UI; unchanged authoritative API, migrations and unit/integration tests",
+  "checks": {
+    "customer-guide-journey.xml": {
+      "tests": 1,
+      "seconds": 68.302,
+      "timestamp": "2026-10-14T14:15:32.729729+05:30",
+      "passed": 1
+    },
+    "customer-guide-visual.xml": {
+      "tests": 2,
+      "seconds": 31.405,
+      "timestamp": "2026-10-14T14:19:49.629770+05:30",
+      "passed": 2
+    },
+    "customer-guide-main.xml": {
+      "tests": 1,
+      "seconds": 3.547,
+      "timestamp": "2026-10-14T14:23:13.825484+05:30",
+      "passed": 1
+    }
+  },
+  "images": {
+    "procureplan-api:latest": "sha256:ea800b7c8b7204e332f3ffbda852035d0a1c3de6b4a3792663bd8dd045a887ab",
+    "procureplan-web:latest": "sha256:3939622005c93912696c41661473c11ee452dff5e7002f3e71ba78370087dae4"
+  },
+  "full_journey_origin": "http://localhost:3142",
+  "full_journey_dataset": {
+    "project_records_visible_to_customer": 2,
+    "contractor_bids_in_case": 3,
+    "package_rfqs_in_case": 1,
+    "supplier_quotes_in_case": 2,
+    "received_quantity": 60,
+    "accepted_quantity": 50,
+    "rejected_quantity": 10
+  },
+  "ui_actions_recorded": 36,
+  "api_setup_disclosed": 9,
+  "browser_performance": {
+    "two_supplier_topsis_ui_seconds": 0.27940419999868027,
+    "project_list": {
+      "samples_seconds": [
+        0.6259700000009616,
+        0.651185999999143,
+        0.6252545999996073,
+        0.6554078000008303,
+        0.7437732000034885,
+        0.7833276000019396,
+        0.7403148000012152,
+        0.7190601000002061,
+        0.6941944999998668,
+        0.7250053000025218
+      ],
+      "n": 10,
+      "p95_seconds": 0.7833276000019396,
+      "target_seconds": 2.0,
+      "within_target": true
+    },
+    "project_detail": {
+      "samples_seconds": [
+        0.7508787999977358,
+        0.7972057000006316,
+        0.787506000000576,
+        0.7288579999985814,
+        0.7113879000025918,
+        0.7130509999988135,
+        0.7074921000021277,
+        0.7010998000005202,
+        0.7392813000005845,
+        0.7226432999996177
+      ],
+      "n": 10,
+      "p95_seconds": 0.7972057000006316,
+      "target_seconds": 2.0,
+      "within_target": true
+    }
+  },
+  "final_visual_contrast_samples": 2467,
+  "final_visual_contrast_failures": 0,
+  "main_draft": {
+    "status": "PASSED",
+    "classification": "SIMULATED_LIVE_BROWSER_READ_ONLY_PROCUREMENT",
+    "started_at": "2026-10-14T08:53:13.876050+00:00",
+    "checks": [
+      "Future deep link returns to draft guide; future tools, UUID fields and raw settings are absent",
+      "Brief \u2192 priorities \u2192 submission, unchanged review has no domain writes, confirmation supports Escape/return focus",
+      "Past records are opt-in and limited to reached stages; returning preserves the draft review position"
+    ],
+    "project_id": "fff60ab1-d1f7-4406-9267-0af2675a7023",
+    "domain_writes": 0,
+    "contrast_samples": 53,
+    "contrast_failures": 0,
+    "viewports": [
+      1440,
+      840
+    ],
+    "runtime_js_errors": [],
+    "unexpected_console_errors": [],
+    "screenshots": [
+      "trackers/evidence/browser-customer-guide-draft.png",
+      "trackers/evidence/browser-customer-guide-draft-tablet.png"
+    ],
+    "finished_at": "2026-10-14T08:53:17.131415+00:00"
+  },
+  "backend_evidence_preserved": {
+    "source_revision": "28a5d112cae2e2c46d35f6ab5a532fe8af3bd419",
+    "junit": "trackers/evidence/backend-final.xml",
+    "passed": 133,
+    "rerun_for_frontend_only_change": false
+  },
+  "unmeasured": "First-time participant understanding remains unmeasured; automated flow checks do not close NFR-01"
+}

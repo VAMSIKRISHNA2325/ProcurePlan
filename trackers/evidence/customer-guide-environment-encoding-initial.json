@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-10-14T08:39:37.165601+00:00",
+  "status": "FAILED",
+  "origin": "http://localhost:3142",
+  "database": "procureplan_browser_disposable",
+  "compose_project": "procureplan-guide-20261014083937",
+  "scope": "Fresh separate volumes and five-contractor/six-supplier simulated seed; existing main database is not reset",
+  "source": "Current local API/web images",
+  "failure": "unsupported operand type(s) for +: 'NoneType' and 'str'",
+  "isolated_services_stopped_volumes_retained": true,
+  "finished_at": "2026-10-14T08:41:17.668138+00:00"
+}

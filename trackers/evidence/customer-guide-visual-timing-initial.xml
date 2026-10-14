@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="30.915" timestamp="2026-10-14T14:16:41.695551+05:30" hostname="VAMSI"><testcase classname="tests.e2e.test_workspaces" name="test_live_guided_customer_draft" file="tests\e2e\test_workspaces.py" line="271" time="2.985"><failure message="AssertionError: assert set() == {'overview', 'reports'}&#10;  &#10;  Extra items in the right set:&#10;  'overview'&#10;  'reports'&#10;  Use -v to get more diff">def test_live_guided_customer_draft():
+        """Real draft navigation cannot expose future tools or mutate the saved brief."""
+        if os.environ.get("PROCUREPLAN_CUSTOMER_GUIDE_CHECKS") != "1":
+            pytest.skip("Opt-in only: set PROCUREPLAN_CUSTOMER_GUIDE_CHECKS=1 with the live simulated demo")
+        private = json.loads(CREDENTIALS.read_text(encoding="utf-8"))
+        assert private["label"] == "SIMULATED LOCAL DEMO ONLY"
+        assert BASE.startswith(("http://localhost:", "http://127.0.0.1:"))
+        record = {"status": "RUNNING", "classification": "SIMULATED_LIVE_BROWSER_READ_ONLY_PROCUREMENT", "started_at": datetime.now(timezone.utc).isoformat(), "checks": []}
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            journey = BrowserJourney(browser, private)
+            try:
+                page = journey.login_ui("customer")
+                projects = journey.api("customer", "GET", "/projects")
+                draft = next(p for p in projects if p["status"] == "DRAFT" and p["simulated"])
+                journey.pid = draft["id"]
+                before = journey.api("customer", "GET", f"/projects/{draft['id']}")["project"]
+                writes = []
+                page.on("request", lambda req: writes.append(req.url) if req.method in {"POST", "PATCH", "PUT", "DELETE"} and "/api/v1/" in req.url and "/auth/" not in req.url else None)
+                page = journey.visit("customer", f"/projects/{draft['id']}#decisions")
+                journey.settle(page)
+                expect(page.locator(".project-tabs")).to_have_count(0)
+                expect(page.locator(".milestone-ribbon")).to_have_count(0)
+                expect(page.get_by_text("Step 1 of 6 · Project brief", exact=True)).to_be_visible()
+                expect(page.get_by_role("button", name="Continue to priorities", exact=True)).to_be_visible()
+                for name in ("Award contractor", "Customer approval", "Approve supplier portfolio", "Review &amp; release order"):
+                    expect(page.get_by_role("button", name=name, exact=True)).to_have_count(0)
+                expect(page.get_by_label("Resource ID", exact=True)).to_have_count(0)
+                expect(page.get_by_text("Gamma", exact=True)).to_have_count(0)
+                expect(page.locator(".customer-records[open]")).to_have_count(0)
+                record["checks"].append("Future deep link returns to draft guide; future tools, UUID fields and raw settings are absent")
+                journey.screenshot("customer", "customer-guide-draft")
+                page.get_by_role("button", name="Continue to priorities", exact=True).click()
+                expect(page.get_by_role("heading", name="Confirm what matters most", exact=True)).to_be_focused()
+                expect(page.get_by_label("Maximum number of suppliers", exact=True)).to_be_visible()
+                page.get_by_role("button", name="Continue to submission", exact=True).click()
+                expect(page.get_by_role("heading", name="Ready to submit?", exact=True)).to_be_visible()
+                journey.settle(page)
+                assert not writes, "Reviewing unchanged priorities must not write a new preference version"
+                dialog = journey.dialog(page, "Submit project brief")
+                expect(dialog.get_by_role("button", name="Submit for prequalification", exact=True)).to_be_visible()
+                page.keyboard.press("Escape")
+                expect(page.get_by_role("dialog")).to_have_count(0)
+                expect(page.get_by_role("button", name="Submit project brief", exact=True)).to_be_focused()
+                record["checks"].append("Brief → priorities → submission, unchanged review has no domain writes, confirmation supports Escape/return focus")
+                page.get_by_text("Review project details and previous decisions", exact=True).click()
+                available = page.get_by_label("Project record", exact=True).locator("option").evaluate_all("options =&gt; options.map(o =&gt; o.value)")
+                assert set(available) == {"overview", "reports"}
+                page.get_by_role("button", name="Return to current step", exact=True).click()
+                expect(page.get_by_role("heading", name="Ready to submit?", exact=True)).to_be_visible()
+                record["checks"].append("Past records are opt-in and limited to reached stages; returning preserves the draft review position")
+                page.set_viewport_size({"width": 840, "height": 1000})
+                assert page.evaluate("document.documentElement.scrollWidth &lt;= window.innerWidth + 1")
+                journey.screenshot("customer", "customer-guide-draft-tablet")
+                after = journey.api("customer", "GET", f"/projects/{draft['id']}")["project"]
+                assert after["revision"] == before["revision"] and after["status"] == "DRAFT"
+                assert not journey.metrics["runtime_js_errors"] and not journey.metrics["unexpected_console_errors"]
+                contrast = journey.metrics["contrast"]["samples"]
+                assert not [s for s in contrast if not s["passes"]]
+                record.update(status="PASSED", project_id=draft["id"], domain_writes=len(writes), contrast_samples=len(contrast), contrast_failures=0, viewports=[1440, 840], runtime_js_errors=[], unexpected_console_errors=[], screenshots=journey.metrics["screenshots"])
+            except Exception as error:
+                record.update(status="FAILED", failure=journey.redact(error))
+&gt;               raise AssertionError(journey.redact(error)) from None
+E               AssertionError: assert set() == {'overview', 'reports'}
+E                 
+E                 Extra items in the right set:
+E                 'overview'
+E                 'reports'
+E                 Use -v to get more diff
+
+tests\e2e\test_workspaces.py:334: AssertionError</failure></testcase><testcase classname="tests.e2e.test_workspaces" name="test_live_readonly_visual_contrast" file="tests\e2e\test_workspaces.py" line="340" time="27.608" /></testsuite></testsuites>

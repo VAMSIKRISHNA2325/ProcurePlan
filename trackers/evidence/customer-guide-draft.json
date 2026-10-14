@@ -1,0 +1,25 @@
+{
+  "status": "PASSED",
+  "classification": "SIMULATED_LIVE_BROWSER_READ_ONLY_PROCUREMENT",
+  "started_at": "2026-10-14T08:53:13.876050+00:00",
+  "checks": [
+    "Future deep link returns to draft guide; future tools, UUID fields and raw settings are absent",
+    "Brief \u2192 priorities \u2192 submission, unchanged review has no domain writes, confirmation supports Escape/return focus",
+    "Past records are opt-in and limited to reached stages; returning preserves the draft review position"
+  ],
+  "project_id": "fff60ab1-d1f7-4406-9267-0af2675a7023",
+  "domain_writes": 0,
+  "contrast_samples": 53,
+  "contrast_failures": 0,
+  "viewports": [
+    1440,
+    840
+  ],
+  "runtime_js_errors": [],
+  "unexpected_console_errors": [],
+  "screenshots": [
+    "trackers/evidence/browser-customer-guide-draft.png",
+    "trackers/evidence/browser-customer-guide-draft-tablet.png"
+  ],
+  "finished_at": "2026-10-14T08:53:17.131415+00:00"
+}

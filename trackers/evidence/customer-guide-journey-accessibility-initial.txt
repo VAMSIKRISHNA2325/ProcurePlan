@@ -1,0 +1,42 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_live_postgresql_role_browser_journey __________________
+
+    def test_live_postgresql_role_browser_journey():
+        if os.environ.get("PROCUREPLAN_BROWSER_TESTS") != "1":
+            pytest.skip("Opt-in only: set PROCUREPLAN_BROWSER_TESTS=1 with the local PostgreSQL API, production web and private simulated seed running")
+        assert CREDENTIALS.is_file(), "Run the non-production simulated seed before browser verification"
+        private = json.loads(CREDENTIALS.read_text(encoding="utf-8"))
+        assert private["label"] == "SIMULATED LOCAL DEMO ONLY"
+        assert BASE.startswith(("http://localhost:", "http://127.0.0.1:")), "This simulated browser journey is local-only"
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            journey = BrowserJourney(browser, private)
+            try:
+                _run_journey(journey)
+                assert not journey.metrics["runtime_js_errors"], journey.metrics["runtime_js_errors"]
+                assert not journey.metrics["unexpected_console_errors"], journey.metrics["unexpected_console_errors"]
+                journey.metrics["status"] = "PASSED"
+            except Exception as error:
+                journey.metrics["status"] = "FAILED"
+                journey.metrics["failure"] = journey.redact(error)
+                for slug in ("customer", "contractor-1", "supplier-1", "reviewer"):
+                    if slug not in journey.pages:
+                        continue
+                    try:
+                        journey.screenshot(slug, "failure-" + slug)
+                    except Exception:
+                        pass
+>               raise AssertionError(journey.redact(error)) from None
+E               AssertionError: Locator.select_option: Timeout 15000ms exceeded.
+E               Call log:
+E                 - waiting for get_by_role("dialog", name="Award contractor", exact=True).get_by_label("Choose contractor", exact=True)
+
+tests\e2e\test_workspaces.py:266: AssertionError
+---------------------------- Captured stdout call -----------------------------
+BROWSER: public landing and four independent role logins
+BROWSER: customer creates, reviews and submits a 5 MW brief through the UI
+BROWSER: contractor UI bid builder, common-scope comparison and reviewer evaluation
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_workspaces.py::test_live_postgresql_role_browser_journey
+1 failed in 39.48s

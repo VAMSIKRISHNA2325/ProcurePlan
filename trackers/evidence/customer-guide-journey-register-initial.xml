@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="65.938" timestamp="2026-10-14T14:10:07.065366+05:30" hostname="VAMSI"><testcase classname="tests.e2e.test_workspaces" name="test_live_postgresql_role_browser_journey" file="tests\e2e\test_workspaces.py" line="240" time="65.553"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; locator(&quot;.project-register&quot;).get_by_role(&quot;link&quot;, name=re.compile(r&quot;SIMULATED\ BROWSER\ Solar\ 20261014\-141011&quot;)).first with timeout 5000ms&#10;  - waiting for locator(&quot;.project-register&quot;).get_by_role(&quot;link&quot;, name=re.compile(r&quot;SIMULATED\ BROWSER\ Solar\ 20261014\-141011&quot;)).first&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to content&quot;:&#10;  - /url: &quot;#main-content&quot;&#10;- alert&#10;- complementary:&#10;  - link &quot;ProcurePlan S O L A R&quot;:&#10;    - /url: /&#10;  - text: Current workspace&#10;  - combobox &quot;Choose assigned workspace&quot;:&#10;    - option &quot;Customer · Suryodaya Energy&quot; [selected]&#10;    - option &quot;Contractor · Suryodaya Energy&quot;&#10;  - text: Suryodaya Energy&#10;  - navigation &quot;Primary navigation&quot;:&#10;    - link &quot;Overview&quot;:&#10;      - /url: /workspace&#10;    - link &quot;Projects&quot;:&#10;      - /url: /workspace#projects&#10;    - link &quot;Action inbox&quot;:&#10;      - /url: /inbox&#10;    - link &quot;Organization profile&quot;:&#10;      - /url: /profile&#10;  - text: Academic workspace Human decisions. Traceable evidence. SU&#10;  - strong: Suryodaya Energy&#10;  - text: Customer&#10;  - button &quot;Sign out&quot;: ↗&#10;- banner:&#10;  - text: Workspace / Overview Asia / Kolkata&#10;  - link &quot;Open action inbox&quot;:&#10;    - /url: /inbox&#10;- main:&#10;  - heading &quot;Your projects&quot; [level=1]&#10;  - paragraph: Open a project to see its current step and what to do next.&#10;  - link &quot;New solar project&quot;:&#10;    - /url: /projects/new&#10;  - heading &quot;Project register&quot; [level=2]&#10;  - searchbox &quot;Search projects&quot;&#10;  - table:&#10;    - rowgroup:&#10;      - row &quot;Project Current step&quot;:&#10;        - columnheader &quot;Project&quot;&#10;        - columnheader &quot;Current step&quot;&#10;        - columnheader&#10;    - rowgroup:&#10;      - row &quot;Punjab Solar · 5 MW Jalandhar, Punjab Simulated Prepare your brief Continue Punjab Solar · 5 MW&quot;:&#10;        - cell &quot;Punjab Solar · 5 MW Jalandhar, Punjab Simulated&quot;:&#10;          - link &quot;Punjab Solar · 5 MW Jalandhar, Punjab Simulated&quot;:&#10;            - /url: /projects/56050d28-81cf-4726-89a3-b74bfbaa392d&#10;            - strong: Punjab Solar · 5 MW&#10;            - text: Jalandhar, Punjab Simulated&#10;        - cell &quot;Prepare your brief&quot;&#10;        - cell &quot;Continue Punjab Solar · 5 MW&quot;:&#10;          - link &quot;Continue Punjab Solar · 5 MW&quot;:&#10;            - /url: /projects/56050d28-81cf-4726-89a3-b74bfbaa392d&#10;            - text: Continue&#10;      - row &quot;SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated Delivery and quality Continue SIMULATED BROWSER Solar 20261014-141011&quot;:&#10;        - cell &quot;SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated&quot;:&#10;          - link &quot;SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated&quot;:&#10;            - /url: /projects/48fc1855-160b-4b1d-8c21-15b3268c28c7&#10;            - strong: SIMULATED BROWSER Solar 20261014-141011&#10;            - text: SIMULATED Jalandhar site Simulated&#10;        - cell &quot;Delivery and quality&quot;&#10;        - cell &quot;Continue SIMULATED BROWSER Solar 20261014-141011&quot;:&#10;          - link &quot;Continue SIMULATED BROWSER Solar 20261014-141011&quot;:&#10;            - /url: /projects/48fc1855-160b-4b1d-8c21-15b3268c28c7&#10;            - text: Continue&#10;  - paragraph:&#10;    - link &quot;View project updates (26 unread)&quot;:&#10;      - /url: /inbox&#10;- contentinfo: ProcurePlan Solar Project-first procurement · Versioned decisions · INR">def test_live_postgresql_role_browser_journey():
+        if os.environ.get("PROCUREPLAN_BROWSER_TESTS") != "1":
+            pytest.skip("Opt-in only: set PROCUREPLAN_BROWSER_TESTS=1 with the local PostgreSQL API, production web and private simulated seed running")
+        assert CREDENTIALS.is_file(), "Run the non-production simulated seed before browser verification"
+        private = json.loads(CREDENTIALS.read_text(encoding="utf-8"))
+        assert private["label"] == "SIMULATED LOCAL DEMO ONLY"
+        assert BASE.startswith(("http://localhost:", "http://127.0.0.1:")), "This simulated browser journey is local-only"
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            journey = BrowserJourney(browser, private)
+            try:
+                _run_journey(journey)
+                assert not journey.metrics["runtime_js_errors"], journey.metrics["runtime_js_errors"]
+                assert not journey.metrics["unexpected_console_errors"], journey.metrics["unexpected_console_errors"]
+                journey.metrics["status"] = "PASSED"
+            except Exception as error:
+                journey.metrics["status"] = "FAILED"
+                journey.metrics["failure"] = journey.redact(error)
+                for slug in ("customer", "contractor-1", "supplier-1", "reviewer"):
+                    if slug not in journey.pages:
+                        continue
+                    try:
+                        journey.screenshot(slug, "failure-" + slug)
+                    except Exception:
+                        pass
+&gt;               raise AssertionError(journey.redact(error)) from None
+E               AssertionError: Locator expected to be visible
+E               Actual value: None
+E               Error: element(s) not found 
+E               Call log:
+E                 - Expect "to_be_visible" locator(".project-register").get_by_role("link", name=re.compile(r"SIMULATED\ BROWSER\ Solar\ 20261014\-141011")).first with timeout 5000ms
+E                 - waiting for locator(".project-register").get_by_role("link", name=re.compile(r"SIMULATED\ BROWSER\ Solar\ 20261014\-141011")).first
+E               
+E               Aria snapshot:
+E               - link "Skip to content":
+E                 - /url: "#main-content"
+E               - alert
+E               - complementary:
+E                 - link "ProcurePlan S O L A R":
+E                   - /url: /
+E                 - text: Current workspace
+E                 - combobox "Choose assigned workspace":
+E                   - option "Customer · Suryodaya Energy" [selected]
+E                   - option "Contractor · Suryodaya Energy"
+E                 - text: Suryodaya Energy
+E                 - navigation "Primary navigation":
+E                   - link "Overview":
+E                     - /url: /workspace
+E                   - link "Projects":
+E                     - /url: /workspace#projects
+E                   - link "Action inbox":
+E                     - /url: /inbox
+E                   - link "Organization profile":
+E                     - /url: /profile
+E                 - text: Academic workspace Human decisions. Traceable evidence. SU
+E                 - strong: Suryodaya Energy
+E                 - text: Customer
+E                 - button "Sign out": ↗
+E               - banner:
+E                 - text: Workspace / Overview Asia / Kolkata
+E                 - link "Open action inbox":
+E                   - /url: /inbox
+E               - main:
+E                 - heading "Your projects" [level=1]
+E                 - paragraph: Open a project to see its current step and what to do next.
+E                 - link "New solar project":
+E                   - /url: /projects/new
+E                 - heading "Project register" [level=2]
+E                 - searchbox "Search projects"
+E                 - table:
+E                   - rowgroup:
+E                     - row "Project Current step":
+E                       - columnheader "Project"
+E                       - columnheader "Current step"
+E                       - columnheader
+E                   - rowgroup:
+E                     - row "Punjab Solar · 5 MW Jalandhar, Punjab Simulated Prepare your brief Continue Punjab Solar · 5 MW":
+E                       - cell "Punjab Solar · 5 MW Jalandhar, Punjab Simulated":
+E                         - link "Punjab Solar · 5 MW Jalandhar, Punjab Simulated":
+E                           - /url: /projects/56050d28-81cf-4726-89a3-b74bfbaa392d
+E                           - strong: Punjab Solar · 5 MW
+E                           - text: Jalandhar, Punjab Simulated
+E                       - cell "Prepare your brief"
+E                       - cell "Continue Punjab Solar · 5 MW":
+E                         - link "Continue Punjab Solar · 5 MW":
+E                           - /url: /projects/56050d28-81cf-4726-89a3-b74bfbaa392d
+E                           - text: Continue
+E                     - row "SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated Delivery and quality Continue SIMULATED BROWSER Solar 20261014-141011":
+E                       - cell "SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated":
+E                         - link "SIMULATED BROWSER Solar 20261014-141011 SIMULATED Jalandhar site Simulated":
+E                           - /url: /projects/48fc1855-160b-4b1d-8c21-15b3268c28c7
+E                           - strong: SIMULATED BROWSER Solar 20261014-141011
+E                           - text: SIMULATED Jalandhar site Simulated
+E                       - cell "Delivery and quality"
+E                       - cell "Continue SIMULATED BROWSER Solar 20261014-141011":
+E                         - link "Continue SIMULATED BROWSER Solar 20261014-141011":
+E                           - /url: /projects/48fc1855-160b-4b1d-8c21-15b3268c28c7
+E                           - text: Continue
+E                 - paragraph:
+E                   - link "View project updates (26 unread)":
+E                     - /url: /inbox
+E               - contentinfo: ProcurePlan Solar Project-first procurement · Versioned decisions · INR
+
+tests\e2e\test_workspaces.py:266: AssertionError</failure></testcase></testsuite></testsuites>

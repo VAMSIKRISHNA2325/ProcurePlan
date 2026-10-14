@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-10-14T08:45:03.079288+00:00",
+  "status": "PASSED",
+  "origin": "http://localhost:3142",
+  "database": "procureplan_browser_disposable",
+  "compose_project": "procureplan-guide-20261014084503",
+  "scope": "Fresh separate volumes and five-contractor/six-supplier simulated seed; existing main database is not reset",
+  "source": "Current local API/web images",
+  "functional_journey": "PASSED",
+  "isolated_services_stopped_volumes_retained": true,
+  "draft_and_visual": "PASSED",
+  "visual_recheck_note": "After waiting for conditionally mounted record options; no application changes after the passing functional journey",
+  "corrected_initial_failure": "Isolated visual/draft checks failed; see customer-guide-visual.xml/txt",
+  "functional_attempt_finished_at": "2026-10-14T08:47:16.973480+00:00",
+  "final_visual_verified_at": "2026-10-14T08:50:21.034770+00:00",
+  "tested_frontend_source_revision": "644c63ae5f3c38cc9ee17338ebf7b4bd50a25742"
+}

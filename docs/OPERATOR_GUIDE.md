@@ -81,6 +81,10 @@ PROCUREPLAN_BROWSER_TESTS=1 PROCUREPLAN_BROWSER_URL=http://localhost:3140 .venv/
 
 The wrapper also provides `python scripts/dev.py acceptance --origin http://localhost:3140`: it checks live readiness, enables the browser journey, and runs the AS API test plus E2E. Chromium and the private seed are still prerequisites. Check the browser metrics status and pytest result; a skipped browser test is not evidence. Results include `trackers/evidence/browser-metrics.json` and `browser-*.png`; inspect the measured conditions and `not_measured` entries before making performance or accessibility claims.
 
+For a repeatable browser regression after completed-case imports or other demo activity, use `.venv/Scripts/python.exe scripts/verify_browser.py` (Linux: `.venv/bin/python`). It uses already built local API/web images and creates a fresh Compose project on ports 3142/55434 with separate PostgreSQL/evidence volumes, a disposable browser database and private generated credentials. It runs the four-role journey and guided draft/visual checks, then stops its own containers while retaining their volumes for inspection. It never resets the main app. The full mutable fixture expects the original five-contractor/six-supplier seed; additional verified organizations and existing capacity reservations in an actively used demo legitimately change its results.
+
+A read-only check of the actual main customer screen can be run with `PROCUREPLAN_CUSTOMER_GUIDE_CHECKS=1` and `PROCUREPLAN_BROWSER_URL=http://localhost:3140`, selecting `tests/e2e/test_workspaces.py::test_live_guided_customer_draft`. `PROCUREPLAN_BROWSER_CREDENTIALS` can point browser checks to an isolated private credential file; the default remains `.runtime/demo-credentials.json`. Do not print or commit these files. An isolated test endpoint is temporary; the user-facing app remains at port 3140.
+
 ## Host development alternative
 
 Use this topology for source iteration only after stopping the Compose API, worker and proxy so that ports and file stores do not overlap. Start only PostgreSQL:

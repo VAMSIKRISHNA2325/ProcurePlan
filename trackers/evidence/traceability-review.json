@@ -33,5 +33,8 @@
     "Source_Acceptance",
     "Planned_Phase"
   ],
-  "boundary": "DONE means recorded software verification, not real engineering effectiveness, participant usability, external CI or hosted deployment."
+  "boundary": "DONE means recorded software verification, not real engineering effectiveness, participant usability, external CI or hosted deployment.",
+  "guided_customer_source_revision": "644c63ae5f3c38cc9ee17338ebf7b4bd50a25742",
+  "guided_ui_evidence": "trackers/evidence/customer-guide-verification.json",
+  "guided_update_source_wording_comparison": "79 records remain exact against the planning baseline"
 }

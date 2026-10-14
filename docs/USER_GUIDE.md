@@ -6,8 +6,16 @@ Sign in at `/login` with your assigned account. Choose an assigned organization 
 
 ## Customer: brief, priorities and contractor award
 
+Customers use a guided project page. It shows the current step and one relevant task, with a short explanation of what happens next. Future technical sections stay out of the main view. The project register offers **Continue** for each project; open it to resume from the saved server state.
+
+For a draft, use **Continue to priorities**, then **Continue to submission**, then **Submit project brief**. Reviewing unchanged priorities does not create a new saved version. After submission the page guides qualification, invitations and the contractor recommendation. Select the contractor by name; no bid ID needs to be copied.
+
+After award, the page shows the latest engineering plan, a pending purchase plan, or the next order awaiting release. An approval appears only when the preceding reviewer step is ready. If another participant is working, the page explains who is responsible; **Refresh status** checks for updates. Multiple draft orders are reviewed one at a time. When all current orders are closed, the final completion confirmation appears; server reconciliation remains mandatory.
+
+Use **Review project details and previous decisions** to inspect a reached stage, change advanced settings where authorized, or open reports. **Return to current step** resumes the guide and preserves the draft review position. Supporting project documents use a simple upload without asking for a resource UUID. Contractor, supplier and reviewer workspaces retain their technical sections.
+
 1. Create a solar project with name, region, separate DC/AC MW, INR budget, start and target dates. Set priorities and supplier guardrails. Review the brief, then submit it for contractor prequalification.
-2. In **Contractor selection**, evaluate contractors. Capacity, service region and mandatory evidence are eligibility gates. Read failure reasons before comparing the eligible Factor Rating scores. Factor Rating shortlists contractors; it does not award the contract.
+2. At **Find eligible contractors**, evaluate contractors. Capacity, service region and mandatory evidence are eligibility gates. Read failure reasons before comparing the eligible Factor Rating scores. Factor Rating shortlists contractors; it does not award the contract.
 3. Invite the selected eligible contractors to one tender baseline and deadline. Each receives the same scope, terms and deadline. Preserve amendments as versions and give all invitees the common change.
 4. After the deadline, review scope deviations and the technical evaluation. An evidenced omission may create an evaluated-cost adjustment. A lower mandatory technical specification remains noncompliant even if it is cheap. Compare the technical score, normalized commercial score and configured combined result; the academic default is 70:30 with a technical threshold of 70.
 5. Approve the contractor award. Selecting an eligible contractor below rank one requires a recorded reason. The bid, evaluation, reason and award history remain available.

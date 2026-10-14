@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Read-only check of actual current customer project and contractor role at localhost:3140",
+  "project_revision_preserved": 7,
+  "project_status_preserved": "TENDER_OPEN",
+  "target_count": 0,
+  "resource_id_inputs": 0,
+  "file_limit_bytes": 26214400,
+  "domain_writes": 0,
+  "runtime_js_errors": [],
+  "screenshots": [
+    "trackers/evidence/browser-upload-main-contractor.png"
+  ],
+  "application_source_revision": "5bb012e996859c0ec77ec4bd928f0fa4096be081",
+  "recorded_at_utc": "2026-10-14T17:02:28.122734+00:00"
+}

@@ -87,6 +87,8 @@ CSV exports include project identity/revision, date, source versions and the sim
 
 ## When an action is blocked
 
+Private attachments accept PDF, PNG or JPEG files up to 25 MB by default. The file picker shows the server's current limit and rejects oversized selections before upload. Project pages automatically identify permitted records by name. Before award, contractors attach supporting files to their own submitted proposal; company certificates belong to their profile. Project-level attachments become available to the awarded contractor. Customer and assigned reviewer access continues to follow their project roles.
+
 | Message or status | Next action |
 | --- | --- |
 | Session unavailable / 401 | Sign in again. A reset or revoked session requires a new login. |
@@ -96,5 +98,6 @@ CSV exports include project identity/revision, date, source versions and the sim
 | CR above threshold | Revise local pairwise judgments, calculate again and inspect the unrounded CR. |
 | Budget, supplier limit, capacity or quantity violation | Correct the proposed quantities/selection or obtain a new approved configuration through the available workflow. |
 | Invalid inputs / 422 | Correct the named fields, dates, units, evidence or dependencies. |
+| File too large / 413 | Choose a file within the maximum size shown beside the file picker. |
 
 The application retains the rejection reason where provided. Do not work around a blocked approval by changing roles or editing an old record. For account recovery or service problems, use the [operator guide](OPERATOR_GUIDE.md).

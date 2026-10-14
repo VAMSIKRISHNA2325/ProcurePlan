@@ -40,6 +40,7 @@ python scripts/dev.py down
 | `WEB_PORT` | Compose proxy port; default 3140. |
 | `ENVIRONMENT` | Local default `development`; simulated seed and disposable restore reject `production`. |
 | `UPLOAD_DIR` | Host default `.runtime/uploads`; Compose overrides this to `/private/evidence`. |
+| `MAX_UPLOAD_BYTES` | API file limit; default 26214400 bytes (25 MiB, displayed as 25 MB). Browser forms read `/api/v1/documents/policy`. If changed, update the proxy request cap to allow multipart overhead; shipped Nginx configurations use 27m. |
 | `API_INTERNAL_URL` | Next.js rewrite target; set before the frontend build. Host default `http://127.0.0.1:8000`; web image uses `http://api:8000`. |
 | `MAINTENANCE` | API write guard for planned maintenance; coordinate this with all writers and the worker. |
 

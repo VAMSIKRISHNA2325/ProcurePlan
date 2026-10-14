@@ -1,0 +1,56 @@
+{
+  "started_at": "2026-10-14T16:57:37.902043+00:00",
+  "status": "PASS",
+  "origin": "http://localhost:3142",
+  "database": "procureplan_browser_disposable",
+  "compose_project": "procureplan-upload-20261014165737",
+  "scope": "Fresh separate volumes and five-contractor/six-supplier simulated seed; existing main database is not reset",
+  "source": "Current local API/web images",
+  "uploads": [
+    {
+      "file_mb": 17,
+      "http_status": 200,
+      "bytes": 17825792,
+      "sha256_matches": true
+    },
+    {
+      "file_mb": 25,
+      "http_status": 200,
+      "bytes": 26214400,
+      "sha256_matches": true
+    }
+  ],
+  "client_rejection": {
+    "file_mb": 26,
+    "domain_upload_requests": 0,
+    "clear_limit_message": true
+  },
+  "permission_checks": [
+    "preaward contractor guided without forbidden project picker",
+    "existing own proposal target uploads successfully",
+    "competitor target/download denied"
+  ],
+  "runtime_js_errors": [],
+  "unexpected_console_errors": [],
+  "contrast": {
+    "samples": 157,
+    "failures": 0
+  },
+  "screenshots": [
+    "trackers/evidence/browser-upload-large-success.png",
+    "trackers/evidence/browser-upload-too-large.png",
+    "trackers/evidence/browser-upload-preaward-guide.png",
+    "trackers/evidence/browser-upload-mobile-profile.png"
+  ],
+  "finished_at": "2026-10-14T16:59:12.947655+00:00",
+  "application_source_revision": "5bb012e996859c0ec77ec4bd928f0fa4096be081",
+  "api_image_id": "sha256:4c910988e3e2f8f5b69c4cbd5b8f27df1ea702568dcfb9bbe3a6d2445139475f",
+  "web_image_id": "sha256:d46fdf0d9b10ced64c1d5cbbc6b778b1f51e8dc0a3296b668ed503ed9ab46f49",
+  "image_fixture": "A valid browser-generated 1px JPEG padded with inert bytes to test transport limits; not the user photograph. Uploaded/downloaded bytes match exactly.",
+  "initial_check_corrections": [
+    "Unsupported help probe of old runner attempted Docker without sandbox permission; no case ran and old environment artifact was restored.",
+    "Initial exact file-label lookup exposed hint text in accessible name; label and description were corrected.",
+    "Chromium evicted the large request inspector response cache; verification reads the saved UI link and independently downloads the actual bytes instead."
+  ],
+  "limitations": "Focused upload and permission checks only; prior full backend/journey/restore evidence retains its original source and scope. Human first-use and hosting remain unverified."
+}

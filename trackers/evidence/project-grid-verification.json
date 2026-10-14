@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-10-14T16:02:40.751018+00:00",
+  "scope": "Read-only customer project card grid on existing live PostgreSQL data; separate contractor browser context",
+  "base_url": "http://localhost:3140",
+  "browser_version": "153.0.8010.12",
+  "project_count": 10,
+  "checks": [
+    "one card per visible project",
+    "simulation labels retained",
+    "heading and computed type hierarchy",
+    "name search and no-results recovery",
+    "keyboard Continue opens same project and guided customer view",
+    "contractor register retained",
+    "project records unchanged"
+  ],
+  "harness_correction": "Initial 840px assertion expected one column; live layout correctly fits two without overflow. Assertion updated to observed responsive layout. Private demo contractor context key corrected from contractor to contractor-1; application unchanged.",
+  "typography_px": {
+    "page": 28,
+    "section": 20,
+    "project": 18,
+    "step": 14,
+    "location": 13,
+    "label": 12
+  },
+  "layouts": [
+    {
+      "width": 1440,
+      "columns": 3,
+      "horizontal_overflow": false,
+      "card_overflow": false
+    },
+    {
+      "width": 1024,
+      "columns": 2,
+      "horizontal_overflow": false,
+      "card_overflow": false
+    },
+    {
+      "width": 840,
+      "columns": 2,
+      "horizontal_overflow": false,
+      "card_overflow": false
+    },
+    {
+      "width": 390,
+      "columns": 1,
+      "horizontal_overflow": false,
+      "card_overflow": false
+    }
+  ],
+  "domain_write_requests": [],
+  "runtime_js_errors": [],
+  "unexpected_console_errors": [],
+  "contrast": {
+    "sample_count": 191,
+    "failure_count": 0,
+    "method": "WCAG sRGB relative luminance; computed foreground over the nearest solid/composited ancestor background; visible enabled semantic text; normal 4.5:1, large 3:1"
+  },
+  "screenshots": [
+    "trackers/evidence/browser-project-grid-1440.png",
+    "trackers/evidence/browser-project-grid-1024.png",
+    "trackers/evidence/browser-project-grid-840.png",
+    "trackers/evidence/browser-project-grid-390.png"
+  ],
+  "limits": "No full mutable procurement journey or backend test rerun needed for this display-only change; participant first-use remains unmeasured.",
+  "application_source_revision": "616db069ce00e4c93e47171b56b6c5a23f68d2d3",
+  "local_web_image_id": "sha256:8d41ab86b30fc174fc4f48aa214c19e0eac4a0b88b38638704003a2c6222d5ed",
+  "build_checks": {
+    "typescript": "PASS: npm run typecheck --prefix apps/web",
+    "production_build": "PASS: Docker web next build --webpack",
+    "local_runtime": "PASS: Compose web/API/PostgreSQL/proxy healthy"
+  }
+}

@@ -21,3 +21,9 @@ Remaining: actual NFR-01 first-use participants, authorized cloud/NFR-11 smoke, 
 User feedback identified too many simultaneous options. Customers now see a simplified register and one project task: brief → priorities → submission, then the relevant qualification, approval, order or delivery step. Past records are collapsed, future stages stay hidden, unchanged priority review avoids a new version, and record review preserves the current draft position. Named contractor selection replaces bid-UUID copying; only the latest reviewed engineering version and ready purchase approvals are offered. Technical workspaces and authoritative API/calculation/permission behavior are preserved.
 
 Validated production build/typecheck/Ruff, an isolated four-role browser journey (1 passed), draft/visual checks (2 passed) and actual main read-only draft (1 passed), all without skips. Local app refreshed; no saved main data reset. Added a cross-platform isolated browser verification runner; kept initial failures and corrected harness/label/anchor issues. First-use human validation remains open.
+
+## Customer project grid - 14 October 2026, 616db069ce00e4c93e47171b56b6c5a23f68d2d3
+
+Replaced the customer project table with one responsive card per project. Project names lead the typography hierarchy; locations, simulated labels and current steps are subordinate. Each card retains a Continue action into the guided process. Plain neutral styling, search and empty states remain usable across desktop, tablet and phone.
+
+TypeScript/production Docker build and live read-only browser checks pass. Ten cards match ten server projects, responsive columns are 3/2/1, search and keyboard navigation work, 191 contrast samples have zero failures, and existing project records are unchanged. API/domain source and historical backend evidence are unchanged; no new full procurement journey or backend suite result is claimed.

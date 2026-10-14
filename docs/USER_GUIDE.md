@@ -6,6 +6,8 @@ Sign in at `/login` with your assigned account. Choose an assigned organization 
 
 ## Customer: brief, priorities and contractor award
 
+The customer project register uses a responsive grid, with one card per project. The project name is the main heading; location and simulation labels provide context. Read **Current step**, then choose **Continue** to open that project's guide. Use **Search projects** to narrow the grid by name, location or status.
+
 Customers use a guided project page. It shows the current step and one relevant task, with a short explanation of what happens next. Future technical sections stay out of the main view. The project register offers **Continue** for each project; open it to resume from the saved server state.
 
 For a draft, use **Continue to priorities**, then **Continue to submission**, then **Submit project brief**. Reviewing unchanged priorities does not create a new saved version. After submission the page guides qualification, invitations and the contractor recommendation. Select the contractor by name; no bid ID needs to be copied.

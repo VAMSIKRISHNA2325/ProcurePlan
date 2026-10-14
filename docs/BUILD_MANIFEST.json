@@ -2,15 +2,15 @@
   "manifest_version": 2,
   "project": "ProcurePlan Solar",
   "application_version": "0.1.0",
-  "assembled_at_utc": "2026-10-14T08:57:55.128006+00:00",
+  "assembled_at_utc": "2026-10-14T16:04:12.185422+00:00",
   "status": "LOCAL_SOFTWARE_VERIFIED_REQUIRED_EXTERNAL_AND_HUMAN_CHECKS_OPEN",
   "git": {
     "base_commit": "23ef93ad6808f32968677e2c21aaede8cfa356a4",
     "initial_implementation": "977b93d6734cae2ff98f0cf86fb12bd5499e9ce1",
-    "source_revision": "644c63ae5f3c38cc9ee17338ebf7b4bd50a25742",
+    "source_revision": "616db069ce00e4c93e47171b56b6c5a23f68d2d3",
     "backend_test_revision": "28a5d112cae2e2c46d35f6ab5a532fe8af3bd419",
-    "note": "Latest frontend/source and QA helper committed; API/domain/unit/integration code unchanged from retained backend verification. Old clean-start/restore artifacts retain their original tested scope; latest UI has separate actual browser evidence.",
-    "previous_application_source_revision": "8e2d5831843cbaf50afa8baf040d5b0baf07d43f"
+    "note": "Latest source changes only customer project grid presentation. API/domain/backend code unchanged from retained verification. Earlier journey/recovery artifacts retain their original tested scope; latest grid has separate read-only browser evidence.",
+    "previous_application_source_revision": "644c63ae5f3c38cc9ee17338ebf7b4bd50a25742"
   },
   "runtime_configuration": {
     "python": "3.13.14",
@@ -75,13 +75,13 @@
   },
   "final_application_images": {
     "api_local_image_id": "sha256:ea800b7c8b7204e332f3ffbda852035d0a1c3de6b4a3792663bd8dd045a887ab",
-    "web_local_image_id": "sha256:3939622005c93912696c41661473c11ee452dff5e7002f3e71ba78370087dae4",
+    "web_local_image_id": "sha256:8d41ab86b30fc174fc4f48aa214c19e0eac4a0b88b38638704003a2c6222d5ed",
     "registry_digests": {
       "procureplan-api:latest": [
         "procureplan-api@sha256:ea800b7c8b7204e332f3ffbda852035d0a1c3de6b4a3792663bd8dd045a887ab"
       ],
       "procureplan-web:latest": [
-        "procureplan-web@sha256:3939622005c93912696c41661473c11ee452dff5e7002f3e71ba78370087dae4"
+        "procureplan-web@sha256:8d41ab86b30fc174fc4f48aa214c19e0eac4a0b88b38638704003a2c6222d5ed"
       ]
     },
     "status": "LOCAL_IMAGE_IDS_CAPTURED",
@@ -208,7 +208,7 @@
       "apps/api/app/modules/workflow.py": "fa2b1a5202113e78acb0c9a68de7ed00aa441c72b43825fb1dbe092b4af9e962",
       "apps/api/app/worker.py": "bc5fceb9488fa2e4df1602cc27593bd5135008be99b5985451275038a2f0ea14",
       "apps/web/app/admin/page.tsx": "2c2f09d984f9e09778265fb0d1b8860aa67567ec0cf1c1ce6e25339424ab8455",
-      "apps/web/app/globals.css": "afd492ca40effb34025da7d9bd105a3026b85400a94f3b21747008da78211686",
+      "apps/web/app/globals.css": "250da8374388b35ef950134fa1ad5c728ee88c5286d82f35cc5cc5498d00d569",
       "apps/web/app/icon.svg": "b2ab9cbe1eafe7e25088d6ee5bdd9f9733b0afb05058d0ede3f1328876da0e94",
       "apps/web/app/inbox/page.tsx": "fe0514d289e1be57d535efabe045cb5c0ddca7be9031b9d52014177052250a47",
       "apps/web/app/layout.tsx": "25832fb4071d8123c30aa0739f922f7f1a36d9285a2a74647edc8ebc62886982",
@@ -217,7 +217,7 @@
       "apps/web/app/profile/page.tsx": "4f16dd3564e32840cd38b5660f940d4e0842694fe9c159b50fbca43881a13bf6",
       "apps/web/app/projects/[id]/page.tsx": "fc3c851d312f51c315fad8e443157e97cebde7a59f934d5a4c4e695a20e10671",
       "apps/web/app/projects/new/page.tsx": "bfc2994cebfc618a8438ea5fff7b34c1dec2a9389046cb64338ee128b75baee3",
-      "apps/web/app/workspace/page.tsx": "2d0c71734e236908407b84d6c47f2059465c6ab2ddaad6c10ea34b5906010e36",
+      "apps/web/app/workspace/page.tsx": "f50823ab9fb24fa697f9824a126ce8b72dea1f797fe27472f48d62f35c39c25b",
       "apps/web/components/admin-templates.tsx": "1cef8e76e61688912d1ecbf7b22444417540a8ffc69d71462c651b5005d8e342",
       "apps/web/components/amendments.tsx": "a9953e8eed8f9868a1097b53d0e02212e327d58cf42f32ea2cf23a257833e5da",
       "apps/web/components/auth.tsx": "c7ea791da635f551778e8367f32cb4b1a22e211e60f8a5fcda7efbdd88de3389",
@@ -249,7 +249,7 @@
       "docs/CALCULATION_FIXTURES.md": "3fbd515f7fa05062288d513a73e5dc2dc8012917dd035ac95500b2c188fcda27",
       "docs/CALCULATION_SPEC.md": "38362b5339666bb3a2316781ae626c22b288f24fc7d698a7ddb9e3123c3cbaa4",
       "docs/DATA_DICTIONARY.md": "6f32ebf560ac3fae8fa8c4a8ab37d46245b29e7e634a572c78fda1a2e98ad316",
-      "docs/DECISIONS.md": "d375ef12baa3c96aae94ef5989a95db1b5d7b2a7c855c30216e38c50b181cc52",
+      "docs/DECISIONS.md": "ca1afe3bc4f268536b45fc69aecbbb4e56a206d0b643cd8f644046ebb6790128",
       "docs/DEMO_SCRIPT.md": "abbfcd005a6c5768647f63747a23e6b6dd6718bdd5c69680575ce640846f6832",
       "docs/DEPENDENCY_BASELINE.md": "422adce975ef324d081228a8e71be6235a380e60eb288e775aa0a00149e66be7",
       "docs/IMPLEMENTATION_PLAN.docx": "0fe568ae8f83ac0c968fba3e1faa9970d872bf54de2bfbcc8bd0910ec840f93f",
@@ -260,7 +260,7 @@
       "docs/REPOSITORY_INVENTORY.md": "2c93faf917b9970c6aca0525fd610eb2b6e94de0499906b62e53fece8cf13c77",
       "docs/REQUIREMENTS_TRACEABILITY.csv": "9a80fa1e53ec4cb0792a70e1f83a57ecb8077a62946afbb024cf5c7c6a9cdc8e",
       "docs/TECHNICAL_DESIGN.md": "dfa816d324d359a740b66b166130efba730d5614bc791a23b12576c11f166daf",
-      "docs/USER_GUIDE.md": "371ae6cdb93fa2ebc24c09b007997e56c3493068f8a3e3392a31a0a0b86c0aee",
+      "docs/USER_GUIDE.md": "8aab395a9ea712e402ed0a12484ace149b5278f59a0232117a52b9e97b3f1e6b",
       "docs/openapi.json": "a4abe31cfb3c2ac83ca2175692a7a1a9c5162d7426e3e05a35f49f81e56c137f",
       "docs/source/PRD_TEXT.txt": "7575bac7d912c36466a791467280d92558528b3e19a167c45aaf9e2c81a6afa6",
       "docs/source/ProcurePlan_Solar_PRD_v1.0.docx": "61b278baa95d185ae59d12fad508753bb49d595e73f953dd84096460d1781ab6",
@@ -301,10 +301,10 @@
       "tests/unit/test_dev.py": "7b0aea62b6f294ee5de3c9b22157c7f10b1588400bceff3e8c8bcec418b9c502",
       "tests/unit/test_study.py": "21ef7f66668cd2a44c1ff36c237632abddbd67829e27c94a63cbf8f4f30a229c",
       "trackers/BLOCKERS.md": "9783336392a8f4c646c08539941845ed58d854b822f45859daf3f7352b86cbdb",
-      "trackers/CHANGELOG.md": "dd49b3f593570f7a23eb71e23e6370d4c07dfe65b183a99e4405dd2b0784c55e",
+      "trackers/CHANGELOG.md": "393bf5804759d579784ce955f09e63dca613db4cb4e388a81fd18b3bb4cbb2f7",
       "trackers/MASTER_TRACKER.csv": "1ff6ac39084d7183b0d8b724418a4d2d0abf423d0ace9f9872ec3b1ae46e03ec",
-      "trackers/SESSION_HANDOFF.md": "43ef85de6e25077a0e406c51569a95e16f0a2b541cb60296544fa407730de19f",
-      "trackers/TEST_EVIDENCE.md": "ef6a925872dbbed095de48090b4f96204a7364c5d66ab09754ef033c743a5e8d",
+      "trackers/SESSION_HANDOFF.md": "314fe614736e948788089db83196b807f0fa376b4f43c3606e4d36b00756cbd1",
+      "trackers/TEST_EVIDENCE.md": "ac16fac83c159cba2ceae798464fb3cf85d15cf0a5c97479ee6cce8f8202e6ce",
       "trackers/evidence/acceptance-final.xml": "126c4ae2b896a9957c7db3cf78e3759781c239c6062aa9c3d813aeec6f77bae9",
       "trackers/evidence/acceptance-initial.txt": "6d28bf8eeff9fc166d406096282ad4160c0aff41fa86409b6901587233334ee9",
       "trackers/evidence/acceptance-initial.xml": "4726548664f0219425e8e8f61015f69f169c02d8fd03bfd2033163857043d3c0",
@@ -346,6 +346,10 @@
       "trackers/evidence/browser-portfolio-approved.png": "a3111d8cc24d638c3a2f4faa2cd52f55daef29ff35da290d6136cefa0eaa5a35",
       "trackers/evidence/browser-pre-guide-metrics.json": "a5049a42e8d4e5f8a2e36a943ae683ec607e24b3d34bb866318cd8d7651ea31c",
       "trackers/evidence/browser-project-customer-draft.png": "23ef237889a6b88b228aa9028fd49830673b721d2e4c3a7be9e1499e8500eb8b",
+      "trackers/evidence/browser-project-grid-1024.png": "8834936718321d1dd628005c4aa78377dbfc024079855291fdb8ae0309f06ae6",
+      "trackers/evidence/browser-project-grid-1440.png": "ecf24588bc6008c7eeefcbecbaf283b457bedeeedcc5118466e4054e7e6f3a5b",
+      "trackers/evidence/browser-project-grid-390.png": "5a3c2e7ce7d5ed819dda74659c6c417eec54486c9bc36236b9f9f7e1ab9d2051",
+      "trackers/evidence/browser-project-grid-840.png": "862ddd9435b90a3441930dc4a9d128c25868f3226dacc491265a39af808a8c99",
       "trackers/evidence/browser-project-tablet.png": "9b8f2f48f8048e4e9f739f3ec9e5e423cf8cb8bdbede2135884d315304213970",
       "trackers/evidence/browser-receipts-inspection.png": "c5d9eadf316a010716b9c77091c3ebca114ed11032bd90fe9a894413047e19e6",
       "trackers/evidence/browser-schedule.png": "72c118c62f7871b0d6c16a63999f62d0418c527791244c0f5570f695c00c0a98",
@@ -397,6 +401,7 @@
       "trackers/evidence/live-demo-login.json": "be95f18d05aa64bcbed07974decac4e809c5bf9bdac8fd42f0f473d3098f2d2f",
       "trackers/evidence/log-review.json": "3af7c30b31a04547d18744adc9fe83225e58eeafc3a07ebd21dcba47acc910a2",
       "trackers/evidence/npm-audit.json": "d439e527d57ad854f40da7e7828b9bb6f89794ebbfd501e6daffaadbf42d5e1a",
+      "trackers/evidence/project-grid-verification.json": "a88e03307acc675fddf2e8c71f8f29848d32df813b29f8960cbd5466f021290d",
       "trackers/evidence/python-audit-initial.json": "90d80508922a4b532d62836b9e5c526db5f35c1ace287320d00b7008fdaff587",
       "trackers/evidence/python-audit.json": "c16e3a516b14b87a2722b0984aefbbfcc3ab2ec5ca77c741aef958b406b76b2e",
       "trackers/evidence/recovery-final.json": "5403f54973d89f9b5b66a70962502a823d3e4f524410d1e55c1daa1c219c3045",
@@ -431,6 +436,7 @@
     "restore": "trackers/evidence/recovery-final.json",
     "restart": "trackers/evidence/restart-final.json",
     "traceability": "trackers/evidence/traceability-review.json",
-    "guided_customer": "trackers/evidence/customer-guide-verification.json"
+    "guided_customer": "trackers/evidence/customer-guide-verification.json",
+    "customer_project_grid": "trackers/evidence/project-grid-verification.json"
   }
 }

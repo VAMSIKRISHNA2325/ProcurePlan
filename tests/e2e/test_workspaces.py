@@ -28,7 +28,7 @@ from playwright.sync_api import BrowserContext, Page, expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 BASE = os.environ.get("PROCUREPLAN_BROWSER_URL", "http://localhost:3140").rstrip("/")
 EVIDENCE = ROOT / "trackers" / "evidence"
-CREDENTIALS = ROOT / ".runtime" / "demo-credentials.json"
+CREDENTIALS = Path(os.environ.get("PROCUREPLAN_BROWSER_CREDENTIALS", str(ROOT / ".runtime" / "demo-credentials.json")))
 pytestmark = pytest.mark.e2e
 
 
@@ -200,6 +200,10 @@ class BrowserJourney:
     def project_page(self, slug, tab="overview"):
         page = self.visit(slug, f"/projects/{self.pid}#{tab}")
         self.settle(page)
+        if slug == "customer":
+            expect(page.locator(".customer-journey")).to_be_visible()
+            expect(page.locator(".project-tabs")).to_have_count(0)
+            return page
         expect(page.get_by_role("tab", name={"overview": "Overview", "contractors": "Contractor selection", "engineering": "Engineering BOQ", "sourcing": "RFQs & quotes", "decisions": "AHP & TOPSIS", "portfolio": "Supplier portfolio", "orders": "Purchase orders", "schedule": "Schedule", "receipts": "Receipts & quality", "reports": "Reports"}[tab], exact=True)).to_have_attribute("aria-selected", "true")
         return page
 
@@ -262,6 +266,77 @@ def test_live_postgresql_role_browser_journey():
             raise AssertionError(journey.redact(error)) from None
         finally:
             journey.finish()
+            browser.close()
+
+
+def test_live_guided_customer_draft():
+    """Real draft navigation cannot expose future tools or mutate the saved brief."""
+    if os.environ.get("PROCUREPLAN_CUSTOMER_GUIDE_CHECKS") != "1":
+        pytest.skip("Opt-in only: set PROCUREPLAN_CUSTOMER_GUIDE_CHECKS=1 with the live simulated demo")
+    private = json.loads(CREDENTIALS.read_text(encoding="utf-8"))
+    assert private["label"] == "SIMULATED LOCAL DEMO ONLY"
+    assert BASE.startswith(("http://localhost:", "http://127.0.0.1:"))
+    record = {"status": "RUNNING", "classification": "SIMULATED_LIVE_BROWSER_READ_ONLY_PROCUREMENT", "started_at": datetime.now(timezone.utc).isoformat(), "checks": []}
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        journey = BrowserJourney(browser, private)
+        try:
+            page = journey.login_ui("customer")
+            projects = journey.api("customer", "GET", "/projects")
+            draft = next(p for p in projects if p["status"] == "DRAFT" and p["simulated"])
+            journey.pid = draft["id"]
+            before = journey.api("customer", "GET", f"/projects/{draft['id']}")["project"]
+            writes = []
+            page.on("request", lambda req: writes.append(req.url) if req.method in {"POST", "PATCH", "PUT", "DELETE"} and "/api/v1/" in req.url and "/auth/" not in req.url else None)
+            page = journey.visit("customer", f"/projects/{draft['id']}#decisions")
+            journey.settle(page)
+            expect(page.locator(".project-tabs")).to_have_count(0)
+            expect(page.locator(".milestone-ribbon")).to_have_count(0)
+            expect(page.get_by_text("Step 1 of 6 · Project brief", exact=True)).to_be_visible()
+            expect(page.get_by_role("button", name="Continue to priorities", exact=True)).to_be_visible()
+            for name in ("Award contractor", "Customer approval", "Approve supplier portfolio", "Review & release order"):
+                expect(page.get_by_role("button", name=name, exact=True)).to_have_count(0)
+            expect(page.get_by_label("Resource ID", exact=True)).to_have_count(0)
+            expect(page.get_by_text("Gamma", exact=True)).to_have_count(0)
+            expect(page.locator(".customer-records[open]")).to_have_count(0)
+            record["checks"].append("Future deep link returns to draft guide; future tools, UUID fields and raw settings are absent")
+            journey.screenshot("customer", "customer-guide-draft")
+            page.get_by_role("button", name="Continue to priorities", exact=True).click()
+            expect(page.get_by_role("heading", name="Confirm what matters most", exact=True)).to_be_focused()
+            expect(page.get_by_label("Maximum number of suppliers", exact=True)).to_be_visible()
+            page.get_by_role("button", name="Continue to submission", exact=True).click()
+            expect(page.get_by_role("heading", name="Ready to submit?", exact=True)).to_be_visible()
+            journey.settle(page)
+            assert not writes, "Reviewing unchanged priorities must not write a new preference version"
+            dialog = journey.dialog(page, "Submit project brief")
+            expect(dialog.get_by_role("button", name="Submit for prequalification", exact=True)).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(page.get_by_role("dialog")).to_have_count(0)
+            expect(page.get_by_role("button", name="Submit project brief", exact=True)).to_be_focused()
+            record["checks"].append("Brief → priorities → submission, unchanged review has no domain writes, confirmation supports Escape/return focus")
+            page.get_by_text("Review project details and previous decisions", exact=True).click()
+            expect(page.get_by_label("Project record", exact=True)).to_be_visible()
+            expect(page.get_by_label("Project record", exact=True).locator("option")).to_have_count(2)
+            available = page.get_by_label("Project record", exact=True).locator("option").evaluate_all("options => options.map(o => o.value)")
+            assert set(available) == {"overview", "reports"}
+            page.get_by_role("button", name="Return to current step", exact=True).click()
+            expect(page.get_by_role("heading", name="Ready to submit?", exact=True)).to_be_visible()
+            record["checks"].append("Past records are opt-in and limited to reached stages; returning preserves the draft review position")
+            page.set_viewport_size({"width": 840, "height": 1000})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+            journey.screenshot("customer", "customer-guide-draft-tablet")
+            after = journey.api("customer", "GET", f"/projects/{draft['id']}")["project"]
+            assert after["revision"] == before["revision"] and after["status"] == "DRAFT"
+            assert not journey.metrics["runtime_js_errors"] and not journey.metrics["unexpected_console_errors"]
+            contrast = journey.metrics["contrast"]["samples"]
+            assert not [s for s in contrast if not s["passes"]]
+            record.update(status="PASSED", project_id=draft["id"], domain_writes=len(writes), contrast_samples=len(contrast), contrast_failures=0, viewports=[1440, 840], runtime_js_errors=[], unexpected_console_errors=[], screenshots=journey.metrics["screenshots"])
+        except Exception as error:
+            record.update(status="FAILED", failure=journey.redact(error))
+            raise AssertionError(journey.redact(error)) from None
+        finally:
+            record["finished_at"] = datetime.now(timezone.utc).isoformat()
+            (EVIDENCE / "customer-guide-draft.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
             browser.close()
 
 
@@ -381,7 +456,7 @@ def _run_journey(j: BrowserJourney):
     secondary = next(m for m in me["memberships"] if m["role"] == "contractor")
     picker.select_option(secondary["id"])
     j.settle(customer)
-    expect(customer.get_by_role("heading", level=1)).to_have_text("From approved scope to site.")
+    expect(customer.get_by_role("heading", level=1)).to_have_text("Contractor workspace")
     picker.select_option(people["customer"]["membership_id"])
     j.settle(customer)
     j.metrics["ui_actions"].append({"action": "multi-role chooser exposes exactly two assigned memberships; contractor/customer switch verified"})
@@ -432,6 +507,8 @@ def _run_journey(j: BrowserJourney):
     j.reason(dialog)
     j.ui_submit(reviewer, dialog, "Save reviewer assignment", "/admin/reviewer")
     customer = j.project_page("customer")
+    customer.get_by_role("button", name="Continue to priorities", exact=True).click()
+    customer.get_by_role("button", name="Continue to submission", exact=True).click()
     dialog = j.dialog(customer, "Submit project brief")
     submitted = j.ui_submit(customer, dialog, "Submit for prequalification", f"/projects/{j.pid}/submit")
     assert submitted["status"] == "CONTRACTOR_PREQUALIFICATION"
@@ -440,6 +517,7 @@ def _run_journey(j: BrowserJourney):
     shortlist = j.ui_submit(customer, dialog, "Apply eligibility & Factor Rating", f"/projects/{j.pid}/shortlist/run")
     result = shortlist["data"]["result"]
     assert len(result["rankings"]) == 3 and len(result["excluded"]) == 2
+    customer.get_by_text("Why some contractors were excluded", exact=True).click()
     expect(customer.get_by_role("heading", name="Excluded before ranking", exact=True)).to_be_visible()
     j.screenshot("customer", "contractor-shortlist")
     dialog = j.dialog(customer, "Invite contractors")
@@ -479,8 +557,7 @@ def _run_journey(j: BrowserJourney):
     assert evaluation["data"]["result"]["excluded"][0]["id"] == bids[3]["id"]
     customer = j.project_page("customer", "contractors")
     dialog = j.dialog(customer, "Award contractor")
-    dialog.get_by_label("Current evaluation run", exact=False).select_option(evaluation["id"])
-    dialog.get_by_label("Selected bid ID", exact=False).fill(bids[1]["id"])
+    dialog.get_by_label("Choose contractor", exact=True).select_option(bids[1]["id"])
     j.reason(dialog)
     j.ui_submit(customer, dialog, "Approve contractor award", f"/projects/{j.pid}/contractor-award")
     j.screenshot("customer", "contractor-award")

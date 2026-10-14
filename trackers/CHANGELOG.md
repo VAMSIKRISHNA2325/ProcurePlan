@@ -27,3 +27,9 @@ Validated production build/typecheck/Ruff, an isolated four-role browser journey
 Replaced the customer project table with one responsive card per project. Project names lead the typography hierarchy; locations, simulated labels and current steps are subordinate. Each card retains a Continue action into the guided process. Plain neutral styling, search and empty states remain usable across desktop, tablet and phone.
 
 TypeScript/production Docker build and live read-only browser checks pass. Ten cards match ten server projects, responsive columns are 3/2/1, search and keyboard navigation work, 191 contrast samples have zero failures, and existing project records are unchanged. API/domain source and historical backend evidence are unchanged; no new full procurement journey or backend suite result is claimed.
+
+## Clean local demo data - 14 October 2026
+
+At the user's explicit request, replaced accumulated main demo data with one new Punjab Solar - 5 MW draft and three verified simulated contractor profiles: Helio EPC, Suncrest Engineering and Prakash Solar. Removed fourteen previous projects, prior procurement records/imported accounts and six active private documents. Retained the six basic customer/reviewer/contractor-1..3/supplier-1 logins and passwords; cleared all previous sessions. A consistent private checkpoint is retained outside the site. No application source/schema changes or real commercial actions.
+
+Actual PostgreSQL counts and six independent browser contexts pass. The customer sees one card and the fresh brief guide; uninvited contractor/supplier contexts have no projects. No unexpected JS/console errors; 48 sampled text contrast checks pass. Historical acceptance evidence retains its original tested datasets; the current minimal demo is not the original full-suite fixture.

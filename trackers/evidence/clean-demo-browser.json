@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-10-14T16:33:08.410732+00:00",
+  "browser_version": "153.0.8010.12",
+  "separate_login_contexts": 6,
+  "checks": [
+    "single project card",
+    "new project draft guide opens at first review step",
+    "three verified simulated contractor profiles",
+    "six preserved demo accounts sign in",
+    "uninvited contractor/supplier contexts see no assigned projects"
+  ],
+  "screenshots": [
+    "trackers/evidence/browser-clean-demo-projects.png",
+    "trackers/evidence/browser-clean-demo-brief.png"
+  ],
+  "runtime_js_errors": [],
+  "unexpected_console_errors": [],
+  "text_contrast_samples": 48,
+  "text_contrast_failures": 0,
+  "scope": "Read-only verification following explicit main demo reset; no submission, invitations or procurement commitments"
+}

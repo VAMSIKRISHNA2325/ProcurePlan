@@ -82,3 +82,22 @@ table{font-size:12px}th{font-size:11px;color:#4b5563;letter-spacing:.02em;backgr
 .customer-record-controls{display:flex;align-items:center;gap:20px;margin:20px 0}.customer-record-controls .field{flex:1;max-width:450px;margin-bottom:0}.customer-supporting-document form{padding:16px 0}
 .customer-journey .panel-heading h2{font:600 19px var(--sans);letter-spacing:normal}.customer-journey .details>summary{font-size:13px}
 @media(max-width:720px){.customer-guidance,.customer-task-body{padding:18px}.customer-progress-label{flex-direction:column;gap:8px}.customer-record-controls{align-items:stretch;flex-direction:column}.customer-step-actions{justify-content:space-between;flex-wrap:wrap}.customer-guidance h2{font-size:21px}}
+
+/* Customer projects: one card per project, with a clear reading order. */
+.customer-project-register .panel-heading{padding:22px 24px;align-items:center}
+.customer-project-register .panel-heading h2{font-size:20px;line-height:1.4;letter-spacing:normal}
+.customer-project-register .search{width:240px;max-width:100%;min-height:40px;font-size:13px;background:#fff}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;list-style:none;margin:0;padding:24px;background:#f8fafc}
+.project-card{min-width:0;border:1px solid #d1d5db;border-radius:5px;background:#fff}
+.project-card article{display:flex;flex-direction:column;height:100%;padding:22px}
+.project-card-heading{flex:1;margin-bottom:24px}
+.project-card .simulated{margin:0 0 12px;font-size:10px;color:#5b4a1e;background:#fef3c7}
+.project-card h3{font-size:18px;line-height:1.4;font-weight:600;overflow-wrap:anywhere;color:#111827}
+.project-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.project-card-location{margin-top:8px;font-size:13px;line-height:1.5;color:#4b5563;overflow-wrap:anywhere}
+.project-card-step{padding-top:16px;border-top:1px solid #e5e7eb}
+.project-card-step>span{display:block;font-size:12px;line-height:1.5;color:#4b5563}
+.project-card-step p{margin-top:5px;font-size:14px;line-height:1.5;font-weight:600;color:#1f2937;overflow-wrap:anywhere}
+.project-card-actions{display:flex;justify-content:flex-end;margin-top:20px}
+.project-card-actions .button{min-height:40px;font-size:13px}
+@media(max-width:720px){.customer-project-register .panel-heading{padding:18px;gap:14px}.customer-project-register .search{width:100%}.project-grid{padding:18px;gap:16px}.project-card article{padding:20px}}

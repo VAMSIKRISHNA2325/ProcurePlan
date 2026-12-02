@@ -199,6 +199,15 @@ def staff(db, actor, project):
         fail("Assigned contractor or technical reviewer required", 403)
 
 
+def is_staff(db, actor, project):
+    """Boolean form of staff() for read projections that add names only for staff viewers."""
+    try:
+        staff(db, actor, project)
+    except HTTPException:
+        return False
+    return True
+
+
 def view_quotes(db, actor, project):
     if actor.role == "supplier":
         return

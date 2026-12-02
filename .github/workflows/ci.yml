@@ -76,6 +76,7 @@ jobs:
         run: |
           .venv/bin/python -m ruff check apps/api scripts tests
           npm run typecheck --prefix apps/web
+          npm test --prefix apps/web
           npm run build --prefix apps/web
       - name: Apply all PostgreSQL migrations
         run: .venv/bin/python -m alembic -c apps/api/alembic.ini upgrade head

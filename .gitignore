@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 *.tsbuildinfo
 .env
+.claude/settings.local.json
 test-results/
 playwright-report/
 coverage/

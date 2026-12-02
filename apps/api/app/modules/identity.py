@@ -1,12 +1,12 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 import hashlib
 import secrets
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select, update
 from argon2.exceptions import VerificationError
 from app.core.commands import command, emit, serialize
 from app.core.config import settings
@@ -18,6 +18,7 @@ from app.core.security import (
     current_session,
     password_hasher,
     project_access,
+    related_projects,
     require_role,
     reviewer,
     token_hash,
@@ -108,6 +109,19 @@ class Grant(BaseModel):
     role: str
     active: bool
     reason: str = Field(min_length=5, max_length=2000)
+
+
+class ReadAll(BaseModel):
+    # A misspelled filter must not silently widen the command to every notification.
+    model_config = ConfigDict(extra="forbid")
+    project_id: str | None = None
+
+
+def uuid_text(value, message):
+    try:
+        return str(UUID(value))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(422, message)
 
 
 def rate_limit(db, identity):
@@ -361,6 +375,23 @@ def reviewer_queue(actor=Depends(current_actor), db=Depends(get_db)):
     ]
 
 
+@router.get("/admin/reviewer-organizations")
+def reviewer_organizations(actor=Depends(current_actor), db=Depends(get_db)):
+    require_role(actor, "admin")
+    # Exactly the organizations POST /admin/reviewer accepts: an active admin membership. Names only.
+    rows = db.execute(
+        select(Organization.id, Organization.name).where(
+            Organization.id.in_(
+                select(Membership.org_id).where(Membership.role == "admin", Membership.active.is_(True))
+            )
+        )
+    )
+    return sorted(
+        ({"org_id": org_id, "org_name": name} for org_id, name in rows),
+        key=lambda row: (row["org_name"].casefold(), row["org_name"], row["org_id"]),
+    )
+
+
 @router.get("/admin/health")
 def operational_health(actor=Depends(current_actor), db=Depends(get_db)):
     require_role(actor, "admin")
@@ -376,14 +407,24 @@ def operational_health(actor=Depends(current_actor), db=Depends(get_db)):
 @router.get("/admin/audit")
 def admin_audit(actor=Depends(current_actor), db=Depends(get_db)):
     require_role(actor, "admin")
-    assigned = select(Project.id).where(Project.reviewer_org_id == actor.org_id)
-    rows = db.scalars(
-        select(Audit)
+    # correlate(None): the outer query also joins Project, which must not capture this subquery's FROM.
+    assigned = select(Project.id).where(Project.reviewer_org_id == actor.org_id).correlate(None)
+    rows = db.execute(
+        select(Audit, User.name, Organization.name, Project.name)
+        .join(User, User.id == Audit.actor_id)
+        .join(Organization, Organization.id == Audit.org_id)
+        .outerjoin(Project, Project.id == Audit.project_id)
         .where((Audit.project_id.in_(assigned)) | (Audit.project_id.is_(None)))
         .order_by(Audit.created_at.desc())
         .limit(300)
     )
-    return {"events": [serialize(a) for a in rows]}
+    # Names are display labels for the same rows; project names only come from projects assigned to this reviewer.
+    return {
+        "events": [
+            {**serialize(a), "actor_name": actor_name, "org_name": org_name, "project_name": project_name}
+            for a, actor_name, org_name, project_name in rows
+        ]
+    }
 
 
 @router.get("/admin/templates")
@@ -597,13 +638,50 @@ def notifications(
         .where(Notification.user_id == actor.user_id, Notification.read_at.is_(None))
     )
     total = db.scalar(select(func.count()).select_from(Notification).where(*conditions))
+    # Additive labels: the originating event, and a project name only while the user can still read that project.
+    events = (
+        dict(db.execute(select(Outbox.id, Outbox.event).where(Outbox.id.in_({n.outbox_id for n in rows}))).all())
+        if rows
+        else {}
+    )
+    project_ids = {n.project_id for n in rows if n.project_id}
+    readable = (
+        dict(
+            db.execute(
+                related_projects(db, actor)
+                .where(Project.id.in_(project_ids))
+                .with_only_columns(Project.id, Project.name)
+            ).all()
+        )
+        if project_ids
+        else {}
+    )
     return {
-        "notifications": [serialize(n) for n in rows],
+        "notifications": [
+            {**serialize(n), "event": events.get(n.outbox_id), "project_name": readable.get(n.project_id)} for n in rows
+        ],
         "unread": unread,
         "total": total,
         "offset": offset,
         "has_more": offset + len(rows) < total,
     }
+
+
+@router.post("/notifications/read-all")
+def mark_all_read(body: ReadAll | None = None, actor=Depends(current_actor), db=Depends(get_db)):
+    # Same scope as GET /notifications (the signed-in user's rows); like the single read it needs no idempotency key
+    # and writes no audit row, and repeating it is harmless because already-read rows are never selected.
+    conditions = [Notification.user_id == actor.user_id, Notification.read_at.is_(None)]
+    if body is not None and body.project_id is not None:
+        conditions.append(Notification.project_id == uuid_text(body.project_id, "Invalid project ID"))
+    updated = db.execute(update(Notification).where(*conditions).values(read_at=datetime.now(timezone.utc))).rowcount
+    db.commit()
+    unread = db.scalar(
+        select(func.count())
+        .select_from(Notification)
+        .where(Notification.user_id == actor.user_id, Notification.read_at.is_(None))
+    )
+    return {"updated": updated, "unread": unread}
 
 
 @router.post("/notifications/{notification_id}/read")
@@ -708,6 +786,127 @@ def document_policy(actor=Depends(current_actor)):
     }
 
 
+def target_label(kind, resource, rfq=None, supplier=None):
+    """Plain-language name of a record a file is attached to; `rfq` is a quote's request, `supplier` an order's."""
+    if kind == "project":
+        return f"Project: {resource.name}"
+    if kind == "bid":
+        return f"Your contractor proposal - version {resource.version}"
+    if kind == "boq":
+        return f"Engineering plan - version {resource.version}"
+    if kind == "rfq":
+        return f"Supplier request: {resource.package} - version {resource.version}"
+    if kind == "quote":
+        return f"Your offer: {rfq.package} - version {resource.version}"
+    if kind == "purchase_order":
+        return f"Purchase order: {supplier.name} - {resource.created_at:%d %b %Y %H:%M} UTC"
+    return f"Delivery receipt: {resource.line_id} - {resource.received_date:%d %b %Y}"
+
+
+ATTACHMENT_MODELS = {
+    "project": Project,
+    "bid": Bid,
+    "boq": Boq,
+    "rfq": Rfq,
+    "quote": Quote,
+    "purchase_order": PurchaseOrder,
+    "receipt": Receipt,
+}
+GENERIC_LABELS = {
+    "profile": "Company profile",
+    "project": "Project",
+    "bid": "Your contractor proposal",
+    "boq": "Engineering plan",
+    "rfq": "Supplier request",
+    "quote": "Your offer",
+    "purchase_order": "Purchase order",
+    "receipt": "Delivery receipt",
+}
+
+
+@router.get("/documents")
+def list_documents(
+    project_id: str | None = None,
+    resource_kind: str | None = None,
+    resource_id: str | None = None,
+    actor=Depends(current_actor),
+    db=Depends(get_db),
+):
+    """Files the active organization uploaded, newest first. Never another organization's, never storage details."""
+    conditions = [Document.org_id == actor.org_id]
+    if project_id is not None:
+        conditions.append(Document.project_id == uuid_text(project_id, "Invalid project ID"))
+    if resource_id is not None:
+        conditions.append(Document.resource_id == uuid_text(resource_id, "Invalid evidence resource ID"))
+    if resource_kind is not None:
+        if resource_kind not in GENERIC_LABELS:
+            raise HTTPException(422, "Unsupported evidence resource")
+        conditions.append(Document.resource_kind == resource_kind)
+    # Project files stay listed only while this workspace can still read the project, as download requires.
+    readable = related_projects(db, actor).with_only_columns(Project.id)
+    rows = list(
+        db.scalars(
+            select(Document)
+            .where(*conditions, or_(Document.project_id.is_(None), Document.project_id.in_(readable)))
+            .order_by(Document.created_at.desc(), Document.id.desc())
+            .limit(200)
+        )
+    )
+    wanted = {kind: set() for kind in ATTACHMENT_MODELS}
+    for row in rows:
+        if row.resource_kind == "project":
+            wanted["project"].add(row.resource_id or row.project_id)
+        elif row.resource_kind in wanted and row.resource_id:
+            wanted[row.resource_kind].add(row.resource_id)
+    records = {
+        kind: {r.id: r for r in db.scalars(select(model).where(model.id.in_(ids)))} if ids else {}
+        for (kind, model), ids in zip(ATTACHMENT_MODELS.items(), wanted.values())
+    }
+    quote_rfqs = {q.rfq_id for q in records["quote"].values()}
+    requests = {r.id: r for r in db.scalars(select(Rfq).where(Rfq.id.in_(quote_rfqs)))} if quote_rfqs else {}
+    supplier_ids = {po.supplier_org_id for po in records["purchase_order"].values()}
+    suppliers = (
+        {o.id: o for o in db.scalars(select(Organization).where(Organization.id.in_(supplier_ids)))}
+        if supplier_ids
+        else {}
+    )
+
+    def label(row):
+        if row.resource_kind == "profile":
+            return GENERIC_LABELS["profile"]
+        key = (row.resource_id or row.project_id) if row.resource_kind == "project" else row.resource_id
+        resource = records.get(row.resource_kind, {}).get(key)
+        # A record outside the document's own project is never named; the generic label is used instead.
+        if resource is None or (row.resource_kind == "project" and resource.id != row.project_id):
+            return GENERIC_LABELS.get(row.resource_kind, "Attached file")
+        if row.resource_kind != "project" and resource.project_id != row.project_id:
+            return GENERIC_LABELS[row.resource_kind]
+        rfq = requests.get(getattr(resource, "rfq_id", None))
+        supplier = suppliers.get(getattr(resource, "supplier_org_id", None))
+        if (row.resource_kind == "quote" and rfq is None) or (
+            row.resource_kind == "purchase_order" and supplier is None
+        ):
+            return GENERIC_LABELS[row.resource_kind]
+        return target_label(row.resource_kind, resource, rfq, supplier)
+
+    return {
+        "documents": [
+            {
+                "id": row.id,
+                "filename": row.filename,
+                "size": row.size,
+                "content_type": row.mime,
+                "resource_kind": row.resource_kind,
+                "resource_id": row.resource_id,
+                "resource_label": label(row),
+                "project_id": row.project_id,
+                "created_at": serialize(row.created_at),
+            }
+            for row in rows
+        ]
+    }
+
+
 @router.get("/projects/{project_id}/document-targets")
 def document_targets(project_id: str, actor=Depends(current_actor), db=Depends(get_db)):
     project = project_access(db, actor, project_id)
@@ -724,21 +923,9 @@ def document_targets(project_id: str, actor=Depends(current_actor), db=Depends(g
         if kind in {"bid", "quote"}:
             query = query.where(model.org_id == actor.org_id)
         for resource in db.scalars(query):
-            if kind == "bid":
-                name = f"Your contractor proposal - version {resource.version}"
-            elif kind == "boq":
-                name = f"Engineering plan - version {resource.version}"
-            elif kind == "rfq":
-                name = f"Supplier request: {resource.package} - version {resource.version}"
-            elif kind == "quote":
-                rfq = db.get(Rfq, resource.rfq_id)
-                name = f"Your offer: {rfq.package} - version {resource.version}"
-            elif kind == "purchase_order":
-                supplier = db.get(Organization, resource.supplier_org_id)
-                name = f"Purchase order: {supplier.name} - {resource.created_at:%d %b %Y %H:%M} UTC"
-            else:
-                name = f"Delivery receipt: {resource.line_id} - {resource.received_date:%d %b %Y}"
-            candidates.append((kind, resource, name))
+            rfq = db.get(Rfq, resource.rfq_id) if kind == "quote" else None
+            supplier = db.get(Organization, resource.supplier_org_id) if kind == "purchase_order" else None
+            candidates.append((kind, resource, target_label(kind, resource, rfq, supplier)))
     targets = []
     for kind, resource, name in candidates:
         attachment = Document(

@@ -1,27 +1,49 @@
 # ProcurePlan Solar
 
-Working local application: Next.js/TypeScript, authoritative FastAPI, PostgreSQL, SQLAlchemy/Alembic, pure decision engines and Docker Compose. All demonstration records are labelled simulated. The original PRD and planning kit remain in `docs/source` and `README_START_HERE.md`.
+Run the local demo on your laptop. The app uses Docker Compose for PostgreSQL, the API, the web app, and its proxy. You do **not** need to install PostgreSQL separately. Demo data is simulated.
 
-From this directory with Python, uv, Node and Docker Desktop available:
+## 1. Install the tools
+
+Install these before opening the project:
+
+| Tool | Version to choose | Download |
+| --- | --- | --- |
+| Python | **3.13.14** (enable **Add Python to PATH** on Windows) | [Python installer](https://www.python.org/downloads/release/python-31314/) |
+| Node.js and npm | **24.x** | [Node.js download](https://nodejs.org/en/download) |
+| uv | Project validated with **0.11.26** | [uv installation](https://docs.astral.sh/uv/getting-started/installation/) |
+| Docker Desktop, including Compose | Current supported version; start it in **Linux containers** mode | [Docker Desktop installation](https://docs.docker.com/get-docker/desktop/) |
+| Git | Any current version, **only if cloning** instead of downloading a ZIP | [Git installation](https://git-scm.com/downloads/) |
+
+On Windows, follow Docker Desktop's WSL 2 setup prompts and restart if requested. Open a **new PowerShell window** after installing the tools. Check that they work:
+
+```powershell
+python --version
+node --version
+npm --version
+uv --version
+docker compose version
+```
+
+## 2. Set up and start
+
+Download or clone this repository. Open PowerShell in the folder containing this README, and **start Docker Desktop**. Then run:
 
 ```powershell
 python scripts/dev.py bootstrap
 python scripts/dev.py doctor
 python scripts/dev.py up
 python scripts/dev.py seed-demo
-python scripts/dev.py seed-completed
 python scripts/dev.py smoke
 ```
 
-Open http://localhost:3140. Generated local participant credentials are in `.runtime/demo-credentials.json`; keep that ignored file private. Choose an assigned workspace after signing in. The completed academic case has separate credentials in `.runtime/completed-demo-credentials.json`. All changes use the API and PostgreSQL, including private evidence, approvals and immutable calculation snapshots.
+The first run downloads dependencies and Docker images, so it can take several minutes. `bootstrap` installs the Python and web packages and creates a private `.env` file. `seed-demo` creates local simulated accounts and projects. Run it once on a fresh setup; it preserves existing demo data on later runs.
 
-```powershell
-python scripts/dev.py test
-python scripts/dev.py acceptance
-python scripts/dev.py build
-python scripts/dev.py backup
-```
+Open **http://localhost:3140/login**. The demo email addresses and generated password are in `.runtime/demo-credentials.json` on your laptop. Keep that file and `.env` private; neither belongs in Git.
 
-Acceptance includes the real browser journey and requires the running, seeded local app plus Playwright Chromium (`.venv\Scripts\python -m playwright install chromium`). Integration tests use an explicitly disposable database and never reset the demo database. Backup captures the Compose database and matching private evidence while API/worker writes are stopped. See the [operator guide](docs/OPERATOR_GUIDE.md) for isolated restore, administrator bootstrap, reset tokens and production preparation.
+## Next time
 
-The [role guide](docs/USER_GUIDE.md), [demo script](docs/DEMO_SCRIPT.md), [technical design](docs/TECHNICAL_DESIGN.md), [calculation specification](docs/CALCULATION_SPEC.md), [API](docs/openapi.json) and [test evidence](trackers/TEST_EVIDENCE.md) document the application. [Limitations](docs/LIMITATIONS.md) distinguish academic defaults, unmeasured participant/field outcomes and external hosting work. Release status is recorded in `trackers/SESSION_HANDOFF.md`; a working local app is not a claim of hosted deployment.
+Start Docker Desktop, then run `python scripts/dev.py up`. To stop the app, run `python scripts/dev.py down`. Stopping it keeps your database and uploaded files. If a command fails, check that Docker Desktop is running and run `python scripts/dev.py doctor` again.
+
+On macOS or Linux, use the same project commands with `python3` if `python` is unavailable. Install Docker Desktop or Docker Engine with Compose for your platform first.
+
+For testing, backups, or advanced configuration, see the [operator guide](docs/OPERATOR_GUIDE.md). The [user guide](docs/USER_GUIDE.md) explains the roles and workflow.

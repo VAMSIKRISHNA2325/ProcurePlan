@@ -7,7 +7,10 @@ from fastapi import Depends, HTTPException, Request
 from sqlalchemy import or_, select
 from argon2 import PasswordHasher
 from app.core.db import get_db
-from app.models import Award, Invitation, Membership, Project, PurchaseOrder, Session, User
+from app.models import (
+    Award, Invitation, Membership, Project, PurchaseOrder, Session, User,
+    V2Invitation, V2Order, V2SupplierRequest,
+)
 
 password_hasher = PasswordHasher()
 
@@ -60,6 +63,10 @@ def current_actor(request: Request, pair=Depends(current_session), db=Depends(ge
     membership = next((m for m in memberships if m.id == session.membership_id), None)
     if not membership:
         raise HTTPException(403, "Choose an assigned workspace")
+    if membership.role == "observer" and not (
+        request.method == "GET" and request.url.path.startswith("/api/v1/v2/platform/")
+    ):
+        raise HTTPException(403, "Platform monitoring access only")
     return Actor(user, membership, memberships, session.id, request.url.path)
 
 
@@ -109,7 +116,7 @@ def project_access(db, actor, project_id, write=False):
     except (ValueError, TypeError):
         raise HTTPException(404, "Project unavailable")
     project = db.get(Project, project_id)
-    if not project:
+    if not project or project.workflow_version == 2:
         raise HTTPException(404, "Project unavailable")
     allowed = (
         (actor.role == "customer" and actor.org_id == project.owner_org_id)
@@ -155,15 +162,57 @@ def project_access(db, actor, project_id, write=False):
     return project
 
 
+def v2_project_access(db, actor, project_id, write=False):
+    """V2 relationships are separate from legacy tender/PO authorization."""
+    try:
+        UUID(project_id)
+    except (ValueError, TypeError):
+        raise HTTPException(404, "Project unavailable")
+    project = db.get(Project, project_id)
+    if not project or project.workflow_version != 2:
+        raise HTTPException(404, "Project unavailable")
+    allowed = (
+        (actor.role == "customer" and project.owner_org_id == actor.org_id)
+        or (
+            actor.role == "contractor"
+            and db.scalar(
+                select(V2Invitation.id).where(
+                    V2Invitation.project_id == project.id, V2Invitation.org_id == actor.org_id
+                )
+            )
+        )
+        or (
+            actor.role == "supplier"
+            and (
+                db.scalar(select(V2SupplierRequest.id).where(
+                    V2SupplierRequest.project_id == project.id,
+                    V2SupplierRequest.supplier_org_id == actor.org_id,
+                )) or db.scalar(select(V2Order.id).where(
+                    V2Order.project_id == project.id,
+                    V2Order.supplier_org_id == actor.org_id,
+                    V2Order.released_at.is_not(None),
+                ))
+            )
+        )
+    )
+    if not allowed:
+        raise HTTPException(404, "Project unavailable")
+    if write and project.status in {"CANCELLED", "COMPLETED"}:
+        raise HTTPException(409, "Closed project cannot be changed")
+    return project
+
+
 def related_projects(db, actor):
     if actor.role == "customer":
-        return select(Project).where(Project.owner_org_id == actor.org_id)
+        return select(Project).where(Project.owner_org_id == actor.org_id, Project.workflow_version == 1)
     if actor.role == "admin":
-        return select(Project).where(Project.reviewer_org_id == actor.org_id)
+        return select(Project).where(Project.reviewer_org_id == actor.org_id, Project.workflow_version == 1)
     invited = select(Invitation.project_id).where(Invitation.org_id == actor.org_id, Invitation.kind == actor.role)
     if actor.role == "contractor":
-        return select(Project).where(or_(Project.contractor_org_id == actor.org_id, Project.id.in_(invited)))
+        return select(Project).where(Project.workflow_version == 1,
+                                     or_(Project.contractor_org_id == actor.org_id, Project.id.in_(invited)))
     ordered = select(PurchaseOrder.project_id).where(
         PurchaseOrder.supplier_org_id == actor.org_id, PurchaseOrder.released_at.is_not(None)
     )
-    return select(Project).where(or_(Project.id.in_(invited), Project.id.in_(ordered)))
+    return select(Project).where(Project.workflow_version == 1,
+                                 or_(Project.id.in_(invited), Project.id.in_(ordered)))

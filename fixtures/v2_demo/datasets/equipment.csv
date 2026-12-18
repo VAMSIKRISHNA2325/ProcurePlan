@@ -1,0 +1,43 @@
+item_id,group_name,item_name,unit,specification,indicative_base_landed_inr,simulated
+EQ001,PV modules,PV module 550 Wp,each,550 Wp mono; simulated datasheet,9200,True
+EQ002,Inverters,String inverter 100 kW,each,100 kW AC; sizing pending,280000,True
+EQ003,Inverters,String inverter 250 kW,each,250 kW AC; sizing pending,560000,True
+EQ004,Mounting,Fixed tilt mounting set,set,20 modules per set; design pending,23500,True
+EQ005,Mounting,Single-axis tracker row,set,60 modules per row; tracker drive included,145000,True
+EQ006,Mounting,Elevated mounting set,set,20 modules per set; clearance/load design pending,65000,True
+EQ007,Civil,Foundation / pile allowance,each,Illustrative support count; geotechnical design pending,2200,True
+EQ008,DC balance of system,DC solar cable,m,6 mm²; cable sizing pending,70,True
+EQ009,DC balance of system,PV connector pair,pair,Matched connector pair; simulated,180,True
+EQ010,DC balance of system,DC string protection assembly,each,DC isolation/protection; coordination pending,12000,True
+EQ011,AC balance of system,AC cable,m,Illustrative LV AC cable; sizing pending,700,True
+EQ012,AC balance of system,AC distribution panel,each,LV AC panel; rating pending,180000,True
+EQ013,Transformers,Step-up transformer 0.5 MVA,each,0.5 MVA; voltage ratio site-specific,850000,True
+EQ014,Transformers,Step-up transformer 1 MVA,each,1 MVA; voltage ratio site-specific,1350000,True
+EQ015,Transformers,Step-up transformer 2.5 MVA,each,2.5 MVA; voltage ratio site-specific,2900000,True
+EQ016,Transformers,Step-up transformer 5 MVA,each,5 MVA; voltage ratio site-specific,5100000,True
+EQ017,Grid interface,MV switchgear panel,each,11/33 kV class; design pending,420000,True
+EQ018,Grid interface,MV cable allowance,m,11/33 kV class; route/sizing pending,1250,True
+EQ019,Safety,Earth electrode / pit,each,Earthing design pending,6500,True
+EQ020,Safety,Earthing conductor,m,Conductor size and grid design pending,160,True
+EQ021,Safety,Lightning protection assembly,each,Risk assessment pending,42000,True
+EQ022,Monitoring,SCADA / monitoring gateway,each,Monitoring and data logging; simulated,260000,True
+EQ023,Monitoring,Weather station,each,"Irradiance, temperature, wind sensors; demo",180000,True
+EQ024,Grid interface,Revenue metering assembly,each,Utility-approved metering required,190000,True
+EQ025,Civil,Site fencing allowance,m,Boundary estimate; replace with survey,650,True
+EQ026,Civil,Access road / drainage allowance,m2,Illustrative civil allowance; design pending,420,True
+EQ027,Civil,Cable trench allowance,m,Route and section pending,550,True
+EQ028,Maintenance,Module cleaning equipment,set,Manual/semi-automatic cleaning kit,25000,True
+EQ029,Safety,Fire and electrical safety kit,set,Site safety allowance; code review needed,18000,True
+EQ030,Tracker controls,Tracker control station,each,Row control/gateway compatibility pending,180000,True
+EQ031,Agrivoltaic,Protected agricultural access kit,set,Guarding/access allowance; site-specific,45000,True
+EQ032,Civil,Equipment enclosure / control room,set,Prefabricated enclosure allowance,450000,True
+EQ033,Grid interface,Auxiliary power and UPS set,set,Auxiliary load design pending,120000,True
+EQ034,Grid interface,Protection relay and test kit,set,Protection coordination pending,125000,True
+EQ035,Services,Testing and commissioning service,lot,One lot; detailed scope pending,250000,True
+EQ036,Services,Survey and engineering service,lot,One lot; deliverables pending,180000,True
+EQ037,Maintenance,Spares allowance,lot,One lot; itemized spares pending,150000,True
+EQ038,Civil,Site CCTV / security system,set,Illustrative site security kit,75000,True
+EQ039,Monitoring,Communication cable allowance,m,Communication topology pending,85,True
+EQ040,Civil,Cleaning water / storage allowance,set,Optional; water availability pending,90000,True
+EQ041,Safety,Warning signage and barriers,set,Electrical safety signage; design pending,9500,True
+EQ042,Services,Installation equipment rental,lot,Optional; avoid duplicate works costs,350000,True

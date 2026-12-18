@@ -11,10 +11,19 @@ from app.models import Audit, Membership, Session as LoginSession
 from sqlalchemy import select
 from app.modules.identity import router as identity_router
 from app.modules.workflow import router as workflow_router
+from app.modules.marketplace_v2 import router as marketplace_v2_router
+from app.modules.platform_v2 import router as platform_v2_router
+from app.modules.execution_v2 import router as execution_v2_router, orders_router as v2_orders_router
+from app.modules.exports_v2 import router as exports_v2_router
 
 app = FastAPI(title="ProcurePlan Solar", version="0.1.0", docs_url="/api/v1/docs", openapi_url="/api/v1/openapi.json")
 app.include_router(identity_router)
 app.include_router(workflow_router)
+app.include_router(marketplace_v2_router)
+app.include_router(platform_v2_router)
+app.include_router(execution_v2_router)
+app.include_router(v2_orders_router)
+app.include_router(exports_v2_router)
 
 
 @app.middleware("http")

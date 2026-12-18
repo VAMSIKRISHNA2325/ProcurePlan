@@ -1,0 +1,2 @@
+# The portable demo manifest verifies the exact supplied CSV bytes on every OS.
+fixtures/v2_demo/** -text whitespace=cr-at-eol

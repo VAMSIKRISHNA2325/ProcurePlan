@@ -166,8 +166,9 @@ class BrowserJourney:
         self.metrics["negative_access_checks"].append({"role": slug, "method": "GET", "path": path, "status": response.status})
 
     def login_ui(self, slug):
-        page = self.visit(slug, "/login")
         user = self.private["participants"][slug]
+        role = "reviewer" if user["role"] == "admin" else user["role"]
+        page = self.visit(slug, f"/login?role={role}&next=%2Fworkspace")
         expect(page.get_by_label("Work email", exact=True)).to_be_visible()
         try:
             page.get_by_label("Work email", exact=False).fill(user["email"])
@@ -179,13 +180,17 @@ class BrowserJourney:
         page.wait_for_load_state("networkidle")
         picker = page.get_by_role("combobox", name="Choose assigned workspace")
         expect(picker).to_be_visible()
-        picker.select_option(user["membership_id"])
+        if picker.input_value() != user["membership_id"]:
+            picker.select_option(user["membership_id"])
         self.settle(page)
+        if not page.url.split("?", 1)[0].endswith("/workspace"):
+            page.goto(BASE + "/workspace")
+            self.settle(page)
         me = self.api(slug, "GET", "/auth/me")
         assert me["active_membership"]["role"] == user["role"]
         assert me["active_membership"]["org_id"] == user["org_id"]
         self.authenticated.add(slug)
-        self.metrics["ui_actions"].append({"action": "shared login + assigned workspace", "role": user["role"]})
+        self.metrics["ui_actions"].append({"action": "role-selected login + assigned workspace", "role": user["role"]})
         return page
 
     def login_api_setup(self, slug):

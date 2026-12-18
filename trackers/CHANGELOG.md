@@ -1,5 +1,35 @@
 # Implementation change history
 
+## Comprehensive remote-clone portability audit
+
+Verified the already-pushed portable V2 runtime from an actual GitHub clone with new configuration/volumes. Added fork-aware Windows update instructions, a category/default browser check, reusable direct-remote setup verification and configurable isolated browser evidence/port settings. The audit traces authoritative category data and Docker/source coverage, distinguishes the working fork from its older GitHub parent and records actual browser/full post-award API evidence in EV-30. No procurement or schema changes were required.
+
+## Portable V2 startup on another laptop
+
+Added the required canonical demo CSV/manifest fixture and made it the default importer source, removing the runtime dependency on the ignored private package. Added `python scripts/dev.py start` for standard-library Python plus Docker startup, migrations, idempotent V2/Punjab import and local credential export. Existing `.env`, database accounts and projects are preserved. Made the PostgreSQL host port configurable, documented the working feature branch and corrected the legacy-only setup instructions. Updated independent fixture oracles and the isolated PDF/browser runner to use tracked data. D-28 records the necessary-data publication scope; no original reference workbooks, backups or actual environment secrets are included.
+
+## Owner-authorized demo credential publication
+
+Added the nine existing simulated demo credential JSON files at the owner's explicit request. Updated targeted Git ignore exceptions and current setup/handover wording. Root `.env`, generated environment files, supplied package/reference copies and other runtime artifacts remain excluded. No application or account changes; automatic approval review rejected the initial broader artifact scope and staging was narrowed to demo credentials before retrying.
+
+## Exact editing, private PDFs and professional interface - 14 December 2026
+
+Paired sliders and manual fields now share committed priorities and exact paise, preserve temporary invalid drafts, enforce configured provision caps and retain the existing proportional exact-100 mechanism. Added contractor-only saved proposal BOM and current supplier-confirmation/allocation PDFs with immutable archived bytes, source snapshots, audit events and explicit stale/incomplete gates. Confirmation downloads do not accept projects. Included quotation charges are not counted twice. An expired acceptance window is reported accurately without extending acceptance.
+
+Four public role cards lead to one existing sign-in flow with active server-membership validation, safe local return links and preserved reset/logout behavior. A shared navy/teal theme refines cards, forms, procurement tables, step indicators, coverage, inbox, sidebar and Gantt presentation. Actual database records determine counts, status, progress and dates. Kept legacy workspaces and authorization; no schema migration or main database reset. Details, changed files and actual results are in `docs/PDF_EXPORTS_UI.md` and EV-28.
+
+## Targeted V2 workflow and planning - 13 December 2026
+
+Kept the existing V2 branch and application. Customer project creation now uses five guided steps, four linked integer priority sliders that total 100%, budget provision sliders, a Punjab district/site selector and a PostgreSQL-backed resumable draft. Customer-only `GET /v2/planning-limits` exposes the same budget-relative works/fee/contingency caps that FastAPI enforces; the three whole-percent environment limits are documented in `infra/env.example` and passed through Compose. Tightened limits on a saved draft require a visible correction. The API validates the financial and location inputs, checks draft revisions and regenerates the catalog BOM only when a manual edit will not be overwritten. Planning provisions remain distinct from each contractor's actual bid components.
+
+Invited contractors can review the complete pending brief/BOM and ranked supplier offers, prepare a private proposal and source grouped supplier confirmations before formally accepting. A contractor's proposed specification is disclosed to the customer while the catalog specification stays binding for matching; bid totals itemize actual works, transportation, additional charges, fee and contingency. Supplier, acceptance and bid deadlines are tracked separately; full current quote coverage, a feasible allocation and contractor eligibility are required at acceptance and bid. Customer comparison reports exclusion reasons. The Rahul CAT01 shortlist failure was traced to a 58-day target against a fastest indicative duration of about 84 days; eligibility remains enforced. An idempotent demo-only updater placed the existing 83 simulated customer, contractor and supplier profiles in Punjab while retaining identities, verification and catalog records.
+
+Award now generates a provisional, versioned solar activity schedule with dependency CPM, backward target dates, material readiness, JIT order/delivery dates and estimated holding costs. The customer target stays fixed when infeasible. Actual activity progress is append-only in PostgreSQL; delivery, receipt, inspection and milestone evidence can drive a later versioned forecast. Changed material dates in a revised forecast notify the affected released-order supplier; released PO commercial terms remain immutable. The supplier and execution pages show these persisted records through the existing same-origin API. Added migration `c27d4f7a912b` and independent schedule/allocation tests. Fresh disposable PostgreSQL coverage, the **154-test** backend suite, **201** frontend tests, complete API journey, five-bid award race, targeted three-role browser rerun and final local Compose build/smoke passed. See `docs/TARGETED_V2_WORKFLOW.md`, `docs/V2_SCHEDULING.md` and EV-27 for the exact verified scope and pending checks.
+
+## Final four-role V2 application - 13 December 2026
+
+Replaced the pre-award V2 navigation with Customer, Contractor, Supplier and monitoring Admin journeys. Added guided customer project/BOM/RFQ, separated Marketplace and Overview, fuller supplier quotations and follow-up alternative sourcing, accepted-contractor withdrawal before bid, and post-award engineering approval, CPM/Gantt, grouped customer-released POs, supplier delivery, contractor receipt/inspection, milestones and completion. Added two additive migrations and persisted Admin traffic/feedback. Preserved legacy version 1 routes and original source acceptance records. See `docs/FINAL_APPLICATION_V2.md` and EV-26 for current verified scope and open checks.
+
 ## Planning baseline dated 14 October 2026
 
 Created the roadmap, execution instructions, reference fixtures and blank implementation trackers from the supplied PRD. Commit `23ef93a`; this baseline did not contain an application.

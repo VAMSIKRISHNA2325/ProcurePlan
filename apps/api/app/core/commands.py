@@ -29,7 +29,7 @@ def canonical_hash(value):
     ).hexdigest()
 
 
-def emit(db, actor, project, event, payload, recipients=None):
+def emit(db, actor, project, event, payload, recipients=None, destination=None):
     safe = serialize(payload)
     db.add(
         Audit(
@@ -47,7 +47,7 @@ def emit(db, actor, project, event, payload, recipients=None):
             data={
                 "recipients": recipients or [],
                 "actor_id": actor.user_id,
-                "destination": f"/projects/{project.id}" if project else "/workspace",
+                "destination": destination or (f"/projects/{project.id}" if project else "/workspace"),
             },
         )
     )
@@ -78,9 +78,10 @@ def command(db, actor, project, action, payload, key, expected_revision, handler
         or not user.active
         or not member
         or not member.active
-        or (actor.session_id and (not login or login.revoked))
+        or (actor.session_id and (not login or login.revoked or login.membership_id != member.id))
     ):
         raise HTTPException(403, "Authority was revoked; sign in again")
+    actor.membership = member
     actor.memberships = list(
         db.scalars(
             select(Membership)
@@ -94,11 +95,17 @@ def command(db, actor, project, action, payload, key, expected_revision, handler
         )
         # Authorization is rechecked after the resource lock, independently of
         # the client's revision. A predicted revision cannot restore an award.
-        from app.core.security import awarded_contractor, buyer, project_access, require_role, reviewer
+        from app.core.security import (
+            awarded_contractor, buyer, project_access, require_role, reviewer, v2_project_access,
+        )
 
         if action == "reviewer.assigned":
             require_role(actor, "admin")
+        elif action.startswith("v2."):
+            v2_project_access(db, actor, project.id)
         else:
+            if project.workflow_version == 2:
+                raise HTTPException(409, "Use the V2 marketplace workflow for this project")
             project_access(db, actor, project.id)
         if action in {
             "project.edit",

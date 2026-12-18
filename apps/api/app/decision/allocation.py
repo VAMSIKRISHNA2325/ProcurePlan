@@ -174,6 +174,30 @@ def optimize_portfolio(
     suppliers = sorted({row["supplier_id"] for row in rows})
     if len(rows) > 1000 or len(packages) > 100:
         raise DecisionError("ALLOCATION_TOO_LARGE", "Academic allocation supports at most 100 packages and 1000 offers")
+    # A single current eligible quote per package leaves exactly one possible
+    # allocation. Check it with the independent exact feasibility rules; a MIP
+    # solver cannot improve a unique assignment, and short per-stage time limits
+    # must not turn this proof into a false time-out.
+    unique = {}
+    for package in packages:
+        choices = [row for row in rows if row["package_id"] == package and row["eligible"]]
+        if len(choices) != 1:
+            break
+        unique[package] = choices[0]["id"]
+    if len(unique) == len(packages):
+        checked = check_portfolio(unique, offers, available, limit, coordination,
+                                  capacities, reservations, penalty)
+        checked["status"] = "OPTIMAL" if checked["feasible"] else "INFEASIBLE"
+        return {**checked,
+                "solver": {"engine": "exact_unique_assignment", "ortools_version": ORTOOLS_VERSION,
+                           "time_limit_seconds": seconds, "proof": "one eligible quote per package"},
+                "constraints": json_safe({"budget": available, "supplier_limit": limit,
+                                          "capacities": capacity, "reservations": reserved,
+                                          "coordination_per_additional_supplier": coordination,
+                                          "gamma": penalty, "packages": packages,
+                                          "eligible_offer_ids": list(unique.values())}),
+                "alternatives": {"per_package_rank_one": checked,
+                                 "lowest_feasible_cost": checked if checked["feasible"] else None}}
     # Separate bounded stages make secondary objectives explicit without mixing money and scores.
     stage_ms = max(1, int(seconds * 1000 / (len(packages) + 4)))
 

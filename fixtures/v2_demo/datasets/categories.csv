@@ -1,0 +1,6 @@
+category_id,category_name,mount_type,min_ac_mw,max_ac_mw,default_dc_ac_ratio,planning_acres_per_mw_ac,inverter_kw,transformer_mva,typical_min_days,typical_max_days,description,simulated
+CAT01,Commercial ground mount,FIXED,0.25,1,1.2,4.5,100,0.5,90,180,Small commercial / captive plant,True
+CAT02,Industrial captive ground mount,FIXED,1,5,1.2,4.5,250,2.5,120,270,Industrial captive / open-access project,True
+CAT03,Utility-scale fixed tilt,FIXED,5,25,1.25,5.0,250,5,180,450,Utility fixed-tilt plant,True
+CAT04,Utility-scale tracker,TRACKER,5,25,1.3,6.0,250,5,210,480,Single-axis tracker plant,True
+CAT05,Elevated agrivoltaic ground mount,ELEVATED,0.5,5,1.15,7.0,100,1,150,360,"Elevated structure, agricultural coexistence",True

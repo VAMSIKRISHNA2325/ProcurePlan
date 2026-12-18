@@ -1,0 +1,335 @@
+{
+  "schema_version": "procureplan-demo-v2.1",
+  "simulated": true,
+  "source_notes": "PDF pages 1\u20138; latest user changes supersede conflicting workflow. Synthetic assumptions; CSV canonical, XLSX review copies. Sample and expected tables are test fixtures, not default transactional seed data.",
+  "tables": {
+    "categories": {
+      "file": "datasets/categories.csv",
+      "rows": 5,
+      "columns": [
+        "category_id",
+        "category_name",
+        "mount_type",
+        "min_ac_mw",
+        "max_ac_mw",
+        "default_dc_ac_ratio",
+        "planning_acres_per_mw_ac",
+        "inverter_kw",
+        "transformer_mva",
+        "typical_min_days",
+        "typical_max_days",
+        "description",
+        "simulated"
+      ],
+      "sha256": "4e3b4cbce5b2783868afd62bbb8bafca03ed29475a44c328b663f5ded02cbc8a"
+    },
+    "equipment": {
+      "file": "datasets/equipment.csv",
+      "rows": 42,
+      "columns": [
+        "item_id",
+        "group_name",
+        "item_name",
+        "unit",
+        "specification",
+        "indicative_base_landed_inr",
+        "simulated"
+      ],
+      "sha256": "48311bd55dcc45dd4ac1bc1a4a276c0152ff39eb4455ab926ce0a175ea3e2e04"
+    },
+    "bom_rules": {
+      "file": "datasets/bom_rules.csv",
+      "rows": 172,
+      "columns": [
+        "category_id",
+        "item_id",
+        "quantity_basis",
+        "multiplier",
+        "rounding",
+        "default_include",
+        "optional",
+        "simulated",
+        "assumption"
+      ],
+      "sha256": "0c2fb261f85b5a4bf1eeb7736063352f9f2c78c0ff92e8d45ec97ca7e78e0947"
+    },
+    "customers": {
+      "file": "datasets/customers.csv",
+      "rows": 10,
+      "columns": [
+        "customer_id",
+        "org_id",
+        "display_name",
+        "home_region",
+        "simulated"
+      ],
+      "sha256": "70d9bfecdb8dc42ed8e16a85e2cebc80cfcd2126e33c1e3022bca9bd5c29f44a"
+    },
+    "contractors": {
+      "file": "datasets/contractors.csv",
+      "rows": 25,
+      "columns": [
+        "contractor_id",
+        "org_id",
+        "company_name",
+        "contact_name",
+        "verification_status",
+        "capacity_mw",
+        "committed_mw",
+        "quality_score_100",
+        "on_time_pct",
+        "risk_score_1_to_5",
+        "base_cost_index",
+        "simulated"
+      ],
+      "sha256": "4b9239692f2c884ea7e142655bf833778978620bcf0e1a6ab65a389cbc48ac5c"
+    },
+    "contractor_categories": {
+      "file": "datasets/contractor_categories.csv",
+      "rows": 75,
+      "columns": [
+        "contractor_id",
+        "category_id",
+        "min_project_ac_mw",
+        "max_project_ac_mw",
+        "category_expertise_100",
+        "similar_project_count",
+        "category_cost_index",
+        "duration_factor",
+        "simulated"
+      ],
+      "sha256": "c13d5a2159918356d37280e77cdb9ca310ba08e57d5bae1a2b62515a30f222ea"
+    },
+    "contractor_regions": {
+      "file": "datasets/contractor_regions.csv",
+      "rows": 175,
+      "columns": [
+        "contractor_id",
+        "region",
+        "serviceable",
+        "coverage_type",
+        "simulated"
+      ],
+      "sha256": "3da40c0a525f9498cae4736eeea7c0b45937067c1c8d504ef0fd413ccbe1ef43"
+    },
+    "contractor_history": {
+      "file": "datasets/contractor_history.csv",
+      "rows": 75,
+      "columns": [
+        "history_id",
+        "contractor_id",
+        "category_id",
+        "completed_similar_projects",
+        "feedback_score_100",
+        "on_time_pct",
+        "simulated"
+      ],
+      "sha256": "72b400f88ddfeff5498ca7a2196fb0974d4a482891e59710e40d1146057f23fb"
+    },
+    "suppliers": {
+      "file": "datasets/suppliers.csv",
+      "rows": 48,
+      "columns": [
+        "supplier_id",
+        "org_id",
+        "company_name",
+        "contact_name",
+        "verification_status",
+        "quality_score_100",
+        "on_time_pct",
+        "risk_score_1_to_5",
+        "simulated"
+      ],
+      "sha256": "b7c61094ceba52f2c79c119f68defab7c53e30a80828da616e5fbb57663d2636"
+    },
+    "supplier_catalog": {
+      "file": "datasets/supplier_catalog.csv",
+      "rows": 504,
+      "columns": [
+        "offer_id",
+        "supplier_id",
+        "item_id",
+        "unit",
+        "demo_brand",
+        "demo_model",
+        "specification",
+        "indicative_landed_unit_inr",
+        "available_quantity",
+        "lead_days",
+        "quality_score_100",
+        "on_time_pct",
+        "risk_score_1_to_5",
+        "coverage",
+        "technically_compliant",
+        "simulated"
+      ],
+      "sha256": "c02cbeb2a47bf9e6f5e875c73ae5524ef2f55fc6484d2a281920297fc2c2d364"
+    },
+    "demo_credentials": {
+      "file": "datasets/demo_credentials.csv",
+      "rows": 84,
+      "columns": [
+        "user_id",
+        "org_id",
+        "role",
+        "display_name",
+        "organization",
+        "email",
+        "demo_password",
+        "simulated"
+      ],
+      "sha256": "9f4db1dcd0e57a6cb31c333a33715b4682c359d0e4950547207c084c7a7db3e5"
+    },
+    "sample_projects": {
+      "file": "datasets/sample_projects.csv",
+      "rows": 10,
+      "columns": [
+        "project_id",
+        "customer_id",
+        "category_id",
+        "project_name",
+        "region",
+        "ac_mw",
+        "dc_ac_ratio",
+        "site_acres",
+        "budget_min_inr",
+        "budget_max_inr",
+        "target_duration_days",
+        "tender_response_days",
+        "supplier_response_days",
+        "cost_weight_pct",
+        "quality_weight_pct",
+        "schedule_weight_pct",
+        "risk_weight_pct",
+        "include_water_option",
+        "include_rental_option",
+        "simulated"
+      ],
+      "sha256": "d7fd0e149239b6c3c1f9ec6b551f6024ec1d5359a0c099240e8c249b6c38a5b5"
+    },
+    "sample_bom_expected": {
+      "file": "datasets/sample_bom_expected.csv",
+      "rows": 329,
+      "columns": [
+        "project_id",
+        "category_id",
+        "item_id",
+        "unit",
+        "expected_quantity",
+        "indicative_unit_inr",
+        "indicative_line_total_inr",
+        "simulated"
+      ],
+      "sha256": "9febdfe4fa8b859fe7e32d6b207be4b8668852e7ace51559186ac1a5220d02aa"
+    },
+    "expected_contractor_ranking": {
+      "file": "datasets/expected_contractor_ranking.csv",
+      "rows": 150,
+      "columns": [
+        "project_id",
+        "rank",
+        "contractor_id",
+        "factor_rating_0_to_1",
+        "top_five",
+        "simulated"
+      ],
+      "sha256": "940786d3d1193a0ba91bdc38c6e2de84ba83184442ae9451df035c86b372b1f9"
+    },
+    "expected_supplier_ranking": {
+      "file": "datasets/expected_supplier_ranking.csv",
+      "rows": 3948,
+      "columns": [
+        "project_id",
+        "item_id",
+        "rank",
+        "supplier_id",
+        "topsis_score_0_to_1",
+        "top_five",
+        "simulated"
+      ],
+      "sha256": "29ddbc14d730b80a820af350c97c270c17f4604c27645bdaa322bf3bbf174eef"
+    },
+    "expected_grouped_rfqs": {
+      "file": "datasets/expected_grouped_rfqs.csv",
+      "rows": 465,
+      "columns": [
+        "project_id",
+        "example_contractor_id",
+        "supplier_id",
+        "line_count",
+        "item_ids_semicolon",
+        "simulated"
+      ],
+      "sha256": "57f7ea5303ab7936cbff1362edd037df462f0eb66cc2b427e4d42575c77216fa"
+    },
+    "coverage_by_project_item": {
+      "file": "datasets/coverage_by_project_item.csv",
+      "rows": 329,
+      "columns": [
+        "project_id",
+        "item_id",
+        "eligible_catalog_suppliers",
+        "target_invites",
+        "simulated"
+      ],
+      "sha256": "9620401f2e28c89d2e8a9f4654a63e39944be432a37c5ee1d080731ce86a7aad"
+    },
+    "project_fixture_summary": {
+      "file": "datasets/project_fixture_summary.csv",
+      "rows": 10,
+      "columns": [
+        "project_id",
+        "category_id",
+        "bom_line_count",
+        "eligible_contractors",
+        "grouped_supplier_requests_for_top_contractor",
+        "line_supplier_pairs",
+        "simulated"
+      ],
+      "sha256": "12ee6165c238c67cfecbf721708c7211e133eb34ba8c969fb2e2cc698dd50557"
+    },
+    "seed_summary": {
+      "file": "datasets/seed_summary.csv",
+      "rows": 14,
+      "columns": [
+        "metric",
+        "value",
+        "notes"
+      ],
+      "sha256": "5ba1d034cf4b11cbb5888f0e29317cf38cd773a1ec3f919f6a1429b91753b773"
+    }
+  },
+  "workbooks": {
+    "01_Demo_Credentials": [
+      "seed_summary",
+      "demo_credentials",
+      "customers"
+    ],
+    "02_Contractor_Directory": [
+      "contractors",
+      "contractor_categories",
+      "contractor_regions",
+      "contractor_history"
+    ],
+    "03_Project_Categories_and_Equipment": [
+      "categories",
+      "equipment",
+      "bom_rules"
+    ],
+    "04_Supplier_Directory_and_Catalog": [
+      "suppliers",
+      "supplier_catalog"
+    ],
+    "05_Sample_Projects_and_BOM": [
+      "sample_projects",
+      "sample_bom_expected",
+      "project_fixture_summary"
+    ],
+    "06_Expected_Evaluation_and_Coverage": [
+      "expected_contractor_ranking",
+      "expected_supplier_ranking",
+      "expected_grouped_rfqs",
+      "coverage_by_project_item"
+    ]
+  }
+}

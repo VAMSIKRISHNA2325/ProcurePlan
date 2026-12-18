@@ -1,0 +1,505 @@
+offer_id,supplier_id,item_id,unit,demo_brand,demo_model,specification,indicative_landed_unit_inr,available_quantity,lead_days,quality_score_100,on_time_pct,risk_score_1_to_5,coverage,technically_compliant,simulated
+OFF-EQ001-SU001,SU001,EQ001,each,DemoLine-2,EQ001-M01,550 Wp mono; simulated datasheet,8924.0,88978,15,80,87,1.4,all_demo_regions,True,True
+OFF-EQ001-SU002,SU002,EQ001,each,DemoLine-3,EQ001-M02,550 Wp mono; simulated datasheet,9936.0,104319,22,85,94,1.8,all_demo_regions,True,True
+OFF-EQ001-SU003,SU003,EQ001,each,DemoLine-4,EQ001-M03,550 Wp mono; simulated datasheet,7912.0,119660,29,90,81,2.2,all_demo_regions,True,True
+OFF-EQ001-SU004,SU004,EQ001,each,DemoLine-5,EQ001-M04,550 Wp mono; simulated datasheet,8924.0,135001,8,95,88,2.6,all_demo_regions,True,True
+OFF-EQ001-SU005,SU005,EQ001,each,DemoLine-6,EQ001-M05,550 Wp mono; simulated datasheet,9936.0,73637,15,75,95,3.0,all_demo_regions,True,True
+OFF-EQ001-SU006,SU006,EQ001,each,DemoLine-7,EQ001-M06,550 Wp mono; simulated datasheet,7912.0,88978,22,80,82,3.4,all_demo_regions,True,True
+OFF-EQ001-SU007,SU007,EQ001,each,DemoLine-1,EQ001-M07,550 Wp mono; simulated datasheet,8924.0,104319,29,85,89,3.8,all_demo_regions,True,True
+OFF-EQ001-SU008,SU008,EQ001,each,DemoLine-2,EQ001-M08,550 Wp mono; simulated datasheet,9936.0,119660,8,90,96,4.2,all_demo_regions,True,True
+OFF-EQ001-SU009,SU009,EQ001,each,DemoLine-3,EQ001-M09,550 Wp mono; simulated datasheet,7912.0,135001,15,95,83,4.6,all_demo_regions,True,True
+OFF-EQ001-SU010,SU010,EQ001,each,DemoLine-4,EQ001-M10,550 Wp mono; simulated datasheet,8924.0,73637,22,75,90,1.0,all_demo_regions,True,True
+OFF-EQ001-SU011,SU011,EQ001,each,DemoLine-5,EQ001-M11,550 Wp mono; simulated datasheet,9936.0,88978,29,80,97,1.4,all_demo_regions,True,True
+OFF-EQ001-SU012,SU012,EQ001,each,DemoLine-6,EQ001-M12,550 Wp mono; simulated datasheet,7912.0,104319,8,85,84,1.8,all_demo_regions,True,True
+OFF-EQ002-SU001,SU001,EQ002,each,DemoLine-2,EQ002-M01,100 kW AC; sizing pending,291200.0,73,18,83,88,1.8,all_demo_regions,True,True
+OFF-EQ002-SU002,SU002,EQ002,each,DemoLine-3,EQ002-M02,100 kW AC; sizing pending,322000.0,85,25,88,95,2.2,all_demo_regions,True,True
+OFF-EQ002-SU003,SU003,EQ002,each,DemoLine-4,EQ002-M03,100 kW AC; sizing pending,260400.0,98,32,93,82,2.6,all_demo_regions,True,True
+OFF-EQ002-SU004,SU004,EQ002,each,DemoLine-5,EQ002-M04,100 kW AC; sizing pending,291200.0,111,11,98,89,3.0,all_demo_regions,True,True
+OFF-EQ002-SU005,SU005,EQ002,each,DemoLine-6,EQ002-M05,100 kW AC; sizing pending,322000.0,60,18,78,96,3.4,all_demo_regions,True,True
+OFF-EQ002-SU006,SU006,EQ002,each,DemoLine-7,EQ002-M06,100 kW AC; sizing pending,260400.0,73,25,83,83,3.8,all_demo_regions,True,True
+OFF-EQ002-SU007,SU007,EQ002,each,DemoLine-1,EQ002-M07,100 kW AC; sizing pending,291200.0,85,32,88,90,4.2,all_demo_regions,True,True
+OFF-EQ002-SU008,SU008,EQ002,each,DemoLine-2,EQ002-M08,100 kW AC; sizing pending,322000.0,98,11,93,97,4.6,all_demo_regions,True,True
+OFF-EQ002-SU009,SU009,EQ002,each,DemoLine-3,EQ002-M09,100 kW AC; sizing pending,260400.0,111,18,98,84,1.0,all_demo_regions,True,True
+OFF-EQ002-SU010,SU010,EQ002,each,DemoLine-4,EQ002-M10,100 kW AC; sizing pending,291200.0,60,25,78,91,1.4,all_demo_regions,True,True
+OFF-EQ002-SU011,SU011,EQ002,each,DemoLine-5,EQ002-M11,100 kW AC; sizing pending,322000.0,73,32,83,98,1.8,all_demo_regions,True,True
+OFF-EQ002-SU012,SU012,EQ002,each,DemoLine-6,EQ002-M12,100 kW AC; sizing pending,260400.0,85,11,88,85,2.2,all_demo_regions,True,True
+OFF-EQ003-SU001,SU001,EQ003,each,DemoLine-2,EQ003-M01,250 kW AC; sizing pending,621600.0,145,21,86,89,2.2,all_demo_regions,True,True
+OFF-EQ003-SU002,SU002,EQ003,each,DemoLine-3,EQ003-M02,250 kW AC; sizing pending,498400.0,170,28,91,96,2.6,all_demo_regions,True,True
+OFF-EQ003-SU003,SU003,EQ003,each,DemoLine-4,EQ003-M03,250 kW AC; sizing pending,560000.0,195,35,96,83,3.0,all_demo_regions,True,True
+OFF-EQ003-SU004,SU004,EQ003,each,DemoLine-5,EQ003-M04,250 kW AC; sizing pending,621600.0,221,14,76,90,3.4,all_demo_regions,True,True
+OFF-EQ003-SU005,SU005,EQ003,each,DemoLine-6,EQ003-M05,250 kW AC; sizing pending,498400.0,120,21,81,97,3.8,all_demo_regions,True,True
+OFF-EQ003-SU006,SU006,EQ003,each,DemoLine-7,EQ003-M06,250 kW AC; sizing pending,560000.0,145,28,86,84,4.2,all_demo_regions,True,True
+OFF-EQ003-SU007,SU007,EQ003,each,DemoLine-1,EQ003-M07,250 kW AC; sizing pending,621600.0,170,35,91,91,4.6,all_demo_regions,True,True
+OFF-EQ003-SU008,SU008,EQ003,each,DemoLine-2,EQ003-M08,250 kW AC; sizing pending,498400.0,195,14,96,98,1.0,all_demo_regions,True,True
+OFF-EQ003-SU009,SU009,EQ003,each,DemoLine-3,EQ003-M09,250 kW AC; sizing pending,560000.0,221,21,76,85,1.4,all_demo_regions,True,True
+OFF-EQ003-SU010,SU010,EQ003,each,DemoLine-4,EQ003-M10,250 kW AC; sizing pending,621600.0,120,28,81,92,1.8,all_demo_regions,True,True
+OFF-EQ003-SU011,SU011,EQ003,each,DemoLine-5,EQ003-M11,250 kW AC; sizing pending,498400.0,145,35,86,99,2.2,all_demo_regions,True,True
+OFF-EQ003-SU012,SU012,EQ003,each,DemoLine-6,EQ003-M12,250 kW AC; sizing pending,560000.0,170,14,91,86,2.6,all_demo_regions,True,True
+OFF-EQ004-SU006,SU006,EQ004,set,DemoLine-7,EQ004-M06,20 modules per set; design pending,25145.0,4451,31,89,85,4.6,all_demo_regions,True,True
+OFF-EQ004-SU007,SU007,EQ004,set,DemoLine-1,EQ004-M07,20 modules per set; design pending,27730.0,5218,10,94,92,1.0,all_demo_regions,True,True
+OFF-EQ004-SU008,SU008,EQ004,set,DemoLine-2,EQ004-M08,20 modules per set; design pending,22560.0,5985,17,99,99,1.4,all_demo_regions,True,True
+OFF-EQ004-SU009,SU009,EQ004,set,DemoLine-3,EQ004-M09,20 modules per set; design pending,25145.0,6752,24,79,86,1.8,all_demo_regions,True,True
+OFF-EQ004-SU010,SU010,EQ004,set,DemoLine-4,EQ004-M10,20 modules per set; design pending,27730.0,3683,31,84,93,2.2,all_demo_regions,True,True
+OFF-EQ004-SU011,SU011,EQ004,set,DemoLine-5,EQ004-M11,20 modules per set; design pending,22560.0,4451,10,89,80,2.6,all_demo_regions,True,True
+OFF-EQ004-SU012,SU012,EQ004,set,DemoLine-6,EQ004-M12,20 modules per set; design pending,25145.0,5218,17,94,87,3.0,all_demo_regions,True,True
+OFF-EQ004-SU013,SU013,EQ004,set,DemoLine-7,EQ004-M13,20 modules per set; design pending,27730.0,5985,24,99,94,3.4,all_demo_regions,True,True
+OFF-EQ004-SU014,SU014,EQ004,set,DemoLine-1,EQ004-M14,20 modules per set; design pending,22560.0,6752,31,79,81,3.8,all_demo_regions,True,True
+OFF-EQ004-SU015,SU015,EQ004,set,DemoLine-2,EQ004-M15,20 modules per set; design pending,25145.0,3683,10,84,88,4.2,all_demo_regions,True,True
+OFF-EQ004-SU016,SU016,EQ004,set,DemoLine-3,EQ004-M16,20 modules per set; design pending,27730.0,4451,17,89,95,4.6,all_demo_regions,True,True
+OFF-EQ004-SU017,SU017,EQ004,set,DemoLine-4,EQ004-M17,20 modules per set; design pending,22560.0,5218,24,94,82,1.0,all_demo_regions,True,True
+OFF-EQ005-SU006,SU006,EQ005,set,DemoLine-7,EQ005-M06,60 modules per row; tracker drive included,165300.0,1484,34,92,86,1.0,all_demo_regions,True,True
+OFF-EQ005-SU007,SU007,EQ005,set,DemoLine-1,EQ005-M07,60 modules per row; tracker drive included,133400.0,1740,13,97,93,1.4,all_demo_regions,True,True
+OFF-EQ005-SU008,SU008,EQ005,set,DemoLine-2,EQ005-M08,60 modules per row; tracker drive included,149350.0,1995,20,77,80,1.8,all_demo_regions,True,True
+OFF-EQ005-SU009,SU009,EQ005,set,DemoLine-3,EQ005-M09,60 modules per row; tracker drive included,165300.0,2251,27,82,87,2.2,all_demo_regions,True,True
+OFF-EQ005-SU010,SU010,EQ005,set,DemoLine-4,EQ005-M10,60 modules per row; tracker drive included,133400.0,1228,34,87,94,2.6,all_demo_regions,True,True
+OFF-EQ005-SU011,SU011,EQ005,set,DemoLine-5,EQ005-M11,60 modules per row; tracker drive included,149350.0,1484,13,92,81,3.0,all_demo_regions,True,True
+OFF-EQ005-SU012,SU012,EQ005,set,DemoLine-6,EQ005-M12,60 modules per row; tracker drive included,165300.0,1740,20,97,88,3.4,all_demo_regions,True,True
+OFF-EQ005-SU013,SU013,EQ005,set,DemoLine-7,EQ005-M13,60 modules per row; tracker drive included,133400.0,1995,27,77,95,3.8,all_demo_regions,True,True
+OFF-EQ005-SU014,SU014,EQ005,set,DemoLine-1,EQ005-M14,60 modules per row; tracker drive included,149350.0,2251,34,82,82,4.2,all_demo_regions,True,True
+OFF-EQ005-SU015,SU015,EQ005,set,DemoLine-2,EQ005-M15,60 modules per row; tracker drive included,165300.0,1228,13,87,89,4.6,all_demo_regions,True,True
+OFF-EQ005-SU016,SU016,EQ005,set,DemoLine-3,EQ005-M16,60 modules per row; tracker drive included,133400.0,1484,20,92,96,1.0,all_demo_regions,True,True
+OFF-EQ005-SU017,SU017,EQ005,set,DemoLine-4,EQ005-M17,60 modules per row; tracker drive included,149350.0,1740,27,97,83,1.4,all_demo_regions,True,True
+OFF-EQ006-SU006,SU006,EQ006,set,DemoLine-7,EQ006-M06,20 modules per set; clearance/load design pending,57200.0,891,9,95,87,1.4,all_demo_regions,True,True
+OFF-EQ006-SU007,SU007,EQ006,set,DemoLine-1,EQ006-M07,20 modules per set; clearance/load design pending,64350.0,1044,16,75,94,1.8,all_demo_regions,True,True
+OFF-EQ006-SU008,SU008,EQ006,set,DemoLine-2,EQ006-M08,20 modules per set; clearance/load design pending,71500.0,1198,23,80,81,2.2,all_demo_regions,True,True
+OFF-EQ006-SU009,SU009,EQ006,set,DemoLine-3,EQ006-M09,20 modules per set; clearance/load design pending,57200.0,1351,30,85,88,2.6,all_demo_regions,True,True
+OFF-EQ006-SU010,SU010,EQ006,set,DemoLine-4,EQ006-M10,20 modules per set; clearance/load design pending,64350.0,737,9,90,95,3.0,all_demo_regions,True,True
+OFF-EQ006-SU011,SU011,EQ006,set,DemoLine-5,EQ006-M11,20 modules per set; clearance/load design pending,71500.0,891,16,95,82,3.4,all_demo_regions,True,True
+OFF-EQ006-SU012,SU012,EQ006,set,DemoLine-6,EQ006-M12,20 modules per set; clearance/load design pending,57200.0,1044,23,75,89,3.8,all_demo_regions,True,True
+OFF-EQ006-SU013,SU013,EQ006,set,DemoLine-7,EQ006-M13,20 modules per set; clearance/load design pending,64350.0,1198,30,80,96,4.2,all_demo_regions,True,True
+OFF-EQ006-SU014,SU014,EQ006,set,DemoLine-1,EQ006-M14,20 modules per set; clearance/load design pending,71500.0,1351,9,85,83,4.6,all_demo_regions,True,True
+OFF-EQ006-SU015,SU015,EQ006,set,DemoLine-2,EQ006-M15,20 modules per set; clearance/load design pending,57200.0,737,16,90,90,1.0,all_demo_regions,True,True
+OFF-EQ006-SU016,SU016,EQ006,set,DemoLine-3,EQ006-M16,20 modules per set; clearance/load design pending,64350.0,891,23,95,97,1.4,all_demo_regions,True,True
+OFF-EQ006-SU017,SU017,EQ006,set,DemoLine-4,EQ006-M17,20 modules per set; clearance/load design pending,71500.0,1044,30,75,84,1.8,all_demo_regions,True,True
+OFF-EQ007-SU011,SU011,EQ007,each,DemoLine-5,EQ007-M11,Illustrative support count; geotechnical design pending,2574.0,17801,19,98,83,3.8,all_demo_regions,True,True
+OFF-EQ007-SU012,SU012,EQ007,each,DemoLine-6,EQ007-M12,Illustrative support count; geotechnical design pending,2090.0,20870,26,78,90,4.2,all_demo_regions,True,True
+OFF-EQ007-SU013,SU013,EQ007,each,DemoLine-7,EQ007-M13,Illustrative support count; geotechnical design pending,2332.0,23939,33,83,97,4.6,all_demo_regions,True,True
+OFF-EQ007-SU014,SU014,EQ007,each,DemoLine-1,EQ007-M14,Illustrative support count; geotechnical design pending,2574.0,27008,12,88,84,1.0,all_demo_regions,True,True
+OFF-EQ007-SU015,SU015,EQ007,each,DemoLine-2,EQ007-M15,Illustrative support count; geotechnical design pending,2090.0,14732,19,93,91,1.4,all_demo_regions,True,True
+OFF-EQ007-SU016,SU016,EQ007,each,DemoLine-3,EQ007-M16,Illustrative support count; geotechnical design pending,2332.0,17801,26,98,98,1.8,all_demo_regions,True,True
+OFF-EQ007-SU017,SU017,EQ007,each,DemoLine-4,EQ007-M17,Illustrative support count; geotechnical design pending,2574.0,20870,33,78,85,2.2,all_demo_regions,True,True
+OFF-EQ007-SU018,SU018,EQ007,each,DemoLine-5,EQ007-M18,Illustrative support count; geotechnical design pending,2090.0,23939,12,83,92,2.6,all_demo_regions,True,True
+OFF-EQ007-SU019,SU019,EQ007,each,DemoLine-6,EQ007-M19,Illustrative support count; geotechnical design pending,2332.0,27008,19,88,99,3.0,all_demo_regions,True,True
+OFF-EQ007-SU020,SU020,EQ007,each,DemoLine-7,EQ007-M20,Illustrative support count; geotechnical design pending,2574.0,14732,26,93,86,3.4,all_demo_regions,True,True
+OFF-EQ007-SU021,SU021,EQ007,each,DemoLine-1,EQ007-M21,Illustrative support count; geotechnical design pending,2090.0,17801,33,98,93,3.8,all_demo_regions,True,True
+OFF-EQ007-SU022,SU022,EQ007,each,DemoLine-2,EQ007-M22,Illustrative support count; geotechnical design pending,2332.0,20870,12,78,80,4.2,all_demo_regions,True,True
+OFF-EQ008-SU011,SU011,EQ008,m,DemoLine-5,EQ008-M11,6 mm²; cable sizing pending,63.7,711823,22,76,84,4.2,all_demo_regions,True,True
+OFF-EQ008-SU012,SU012,EQ008,m,DemoLine-6,EQ008-M12,6 mm²; cable sizing pending,71.4,834551,29,81,91,4.6,all_demo_regions,True,True
+OFF-EQ008-SU013,SU013,EQ008,m,DemoLine-7,EQ008-M13,6 mm²; cable sizing pending,79.1,957279,8,86,98,1.0,all_demo_regions,True,True
+OFF-EQ008-SU014,SU014,EQ008,m,DemoLine-1,EQ008-M14,6 mm²; cable sizing pending,63.7,1080007,15,91,85,1.4,all_demo_regions,True,True
+OFF-EQ008-SU015,SU015,EQ008,m,DemoLine-2,EQ008-M15,6 mm²; cable sizing pending,71.4,589095,22,96,92,1.8,all_demo_regions,True,True
+OFF-EQ008-SU016,SU016,EQ008,m,DemoLine-3,EQ008-M16,6 mm²; cable sizing pending,79.1,711823,29,76,99,2.2,all_demo_regions,True,True
+OFF-EQ008-SU017,SU017,EQ008,m,DemoLine-4,EQ008-M17,6 mm²; cable sizing pending,63.7,834551,8,81,86,2.6,all_demo_regions,True,True
+OFF-EQ008-SU018,SU018,EQ008,m,DemoLine-5,EQ008-M18,6 mm²; cable sizing pending,71.4,957279,15,86,93,3.0,all_demo_regions,True,True
+OFF-EQ008-SU019,SU019,EQ008,m,DemoLine-6,EQ008-M19,6 mm²; cable sizing pending,79.1,1080007,22,91,80,3.4,all_demo_regions,True,True
+OFF-EQ008-SU020,SU020,EQ008,m,DemoLine-7,EQ008-M20,6 mm²; cable sizing pending,63.7,589095,29,96,87,3.8,all_demo_regions,True,True
+OFF-EQ008-SU021,SU021,EQ008,m,DemoLine-1,EQ008-M21,6 mm²; cable sizing pending,71.4,711823,8,76,94,4.2,all_demo_regions,True,True
+OFF-EQ008-SU022,SU022,EQ008,m,DemoLine-2,EQ008-M22,6 mm²; cable sizing pending,79.1,834551,15,81,81,4.6,all_demo_regions,True,True
+OFF-EQ009-SU011,SU011,EQ009,pair,DemoLine-5,EQ009-M11,Matched connector pair; simulated,176.4,93428,25,79,85,4.6,all_demo_regions,True,True
+OFF-EQ009-SU012,SU012,EQ009,pair,DemoLine-6,EQ009-M12,Matched connector pair; simulated,196.2,109537,32,84,92,1.0,all_demo_regions,True,True
+OFF-EQ009-SU013,SU013,EQ009,pair,DemoLine-7,EQ009-M13,Matched connector pair; simulated,156.6,125645,11,89,99,1.4,all_demo_regions,True,True
+OFF-EQ009-SU014,SU014,EQ009,pair,DemoLine-1,EQ009-M14,Matched connector pair; simulated,176.4,141753,18,94,86,1.8,all_demo_regions,True,True
+OFF-EQ009-SU015,SU015,EQ009,pair,DemoLine-2,EQ009-M15,Matched connector pair; simulated,196.2,77320,25,99,93,2.2,all_demo_regions,True,True
+OFF-EQ009-SU016,SU016,EQ009,pair,DemoLine-3,EQ009-M16,Matched connector pair; simulated,156.6,93428,32,79,80,2.6,all_demo_regions,True,True
+OFF-EQ009-SU017,SU017,EQ009,pair,DemoLine-4,EQ009-M17,Matched connector pair; simulated,176.4,109537,11,84,87,3.0,all_demo_regions,True,True
+OFF-EQ009-SU018,SU018,EQ009,pair,DemoLine-5,EQ009-M18,Matched connector pair; simulated,196.2,125645,18,89,94,3.4,all_demo_regions,True,True
+OFF-EQ009-SU019,SU019,EQ009,pair,DemoLine-6,EQ009-M19,Matched connector pair; simulated,156.6,141753,25,94,81,3.8,all_demo_regions,True,True
+OFF-EQ009-SU020,SU020,EQ009,pair,DemoLine-7,EQ009-M20,Matched connector pair; simulated,176.4,77320,32,99,88,4.2,all_demo_regions,True,True
+OFF-EQ009-SU021,SU021,EQ009,pair,DemoLine-1,EQ009-M21,Matched connector pair; simulated,196.2,93428,11,79,95,4.6,all_demo_regions,True,True
+OFF-EQ009-SU022,SU022,EQ009,pair,DemoLine-2,EQ009-M22,Matched connector pair; simulated,156.6,109537,18,84,82,1.0,all_demo_regions,True,True
+OFF-EQ010-SU016,SU016,EQ010,each,DemoLine-3,EQ010-M16,DC isolation/protection; coordination pending,11280.0,145,35,82,81,3.0,all_demo_regions,True,True
+OFF-EQ010-SU017,SU017,EQ010,each,DemoLine-4,EQ010-M17,DC isolation/protection; coordination pending,12600.0,170,14,87,88,3.4,all_demo_regions,True,True
+OFF-EQ010-SU018,SU018,EQ010,each,DemoLine-5,EQ010-M18,DC isolation/protection; coordination pending,13920.0,195,21,92,95,3.8,all_demo_regions,True,True
+OFF-EQ010-SU019,SU019,EQ010,each,DemoLine-6,EQ010-M19,DC isolation/protection; coordination pending,11280.0,221,28,97,82,4.2,all_demo_regions,True,True
+OFF-EQ010-SU020,SU020,EQ010,each,DemoLine-7,EQ010-M20,DC isolation/protection; coordination pending,12600.0,120,35,77,89,4.6,all_demo_regions,True,True
+OFF-EQ010-SU021,SU021,EQ010,each,DemoLine-1,EQ010-M21,DC isolation/protection; coordination pending,13920.0,145,14,82,96,1.0,all_demo_regions,True,True
+OFF-EQ010-SU022,SU022,EQ010,each,DemoLine-2,EQ010-M22,DC isolation/protection; coordination pending,11280.0,170,21,87,83,1.4,all_demo_regions,True,True
+OFF-EQ010-SU023,SU023,EQ010,each,DemoLine-3,EQ010-M23,DC isolation/protection; coordination pending,12600.0,195,28,92,90,1.8,all_demo_regions,True,True
+OFF-EQ010-SU024,SU024,EQ010,each,DemoLine-4,EQ010-M24,DC isolation/protection; coordination pending,13920.0,221,35,97,97,2.2,all_demo_regions,True,True
+OFF-EQ010-SU025,SU025,EQ010,each,DemoLine-5,EQ010-M25,DC isolation/protection; coordination pending,11280.0,120,14,77,84,2.6,all_demo_regions,True,True
+OFF-EQ010-SU026,SU026,EQ010,each,DemoLine-6,EQ010-M26,DC isolation/protection; coordination pending,12600.0,145,21,82,91,3.0,all_demo_regions,True,True
+OFF-EQ010-SU027,SU027,EQ010,each,DemoLine-7,EQ010-M27,DC isolation/protection; coordination pending,13920.0,170,28,87,98,3.4,all_demo_regions,True,True
+OFF-EQ011-SU016,SU016,EQ011,m,DemoLine-3,EQ011-M16,Illustrative LV AC cable; sizing pending,707.0,36250,10,85,82,3.4,all_demo_regions,True,True
+OFF-EQ011-SU017,SU017,EQ011,m,DemoLine-4,EQ011-M17,Illustrative LV AC cable; sizing pending,784.0,42500,17,90,89,3.8,all_demo_regions,True,True
+OFF-EQ011-SU018,SU018,EQ011,m,DemoLine-5,EQ011-M18,Illustrative LV AC cable; sizing pending,630.0,48750,24,95,96,4.2,all_demo_regions,True,True
+OFF-EQ011-SU019,SU019,EQ011,m,DemoLine-6,EQ011-M19,Illustrative LV AC cable; sizing pending,707.0,55001,31,75,83,4.6,all_demo_regions,True,True
+OFF-EQ011-SU020,SU020,EQ011,m,DemoLine-7,EQ011-M20,Illustrative LV AC cable; sizing pending,784.0,30000,10,80,90,1.0,all_demo_regions,True,True
+OFF-EQ011-SU021,SU021,EQ011,m,DemoLine-1,EQ011-M21,Illustrative LV AC cable; sizing pending,630.0,36250,17,85,97,1.4,all_demo_regions,True,True
+OFF-EQ011-SU022,SU022,EQ011,m,DemoLine-2,EQ011-M22,Illustrative LV AC cable; sizing pending,707.0,42500,24,90,84,1.8,all_demo_regions,True,True
+OFF-EQ011-SU023,SU023,EQ011,m,DemoLine-3,EQ011-M23,Illustrative LV AC cable; sizing pending,784.0,48750,31,95,91,2.2,all_demo_regions,True,True
+OFF-EQ011-SU024,SU024,EQ011,m,DemoLine-4,EQ011-M24,Illustrative LV AC cable; sizing pending,630.0,55001,10,75,98,2.6,all_demo_regions,True,True
+OFF-EQ011-SU025,SU025,EQ011,m,DemoLine-5,EQ011-M25,Illustrative LV AC cable; sizing pending,707.0,30000,17,80,85,3.0,all_demo_regions,True,True
+OFF-EQ011-SU026,SU026,EQ011,m,DemoLine-6,EQ011-M26,Illustrative LV AC cable; sizing pending,784.0,36250,24,85,92,3.4,all_demo_regions,True,True
+OFF-EQ011-SU027,SU027,EQ011,m,DemoLine-7,EQ011-M27,Illustrative LV AC cable; sizing pending,630.0,42500,31,90,99,3.8,all_demo_regions,True,True
+OFF-EQ012-SU016,SU016,EQ012,each,DemoLine-3,EQ012-M16,LV AC panel; rating pending,194400.0,37,13,88,83,3.8,all_demo_regions,True,True
+OFF-EQ012-SU017,SU017,EQ012,each,DemoLine-4,EQ012-M17,LV AC panel; rating pending,154800.0,43,20,93,90,4.2,all_demo_regions,True,True
+OFF-EQ012-SU018,SU018,EQ012,each,DemoLine-5,EQ012-M18,LV AC panel; rating pending,174600.0,49,27,98,97,4.6,all_demo_regions,True,True
+OFF-EQ012-SU019,SU019,EQ012,each,DemoLine-6,EQ012-M19,LV AC panel; rating pending,194400.0,56,34,78,84,1.0,all_demo_regions,True,True
+OFF-EQ012-SU020,SU020,EQ012,each,DemoLine-7,EQ012-M20,LV AC panel; rating pending,154800.0,30,13,83,91,1.4,all_demo_regions,True,True
+OFF-EQ012-SU021,SU021,EQ012,each,DemoLine-1,EQ012-M21,LV AC panel; rating pending,174600.0,37,20,88,98,1.8,all_demo_regions,True,True
+OFF-EQ012-SU022,SU022,EQ012,each,DemoLine-2,EQ012-M22,LV AC panel; rating pending,194400.0,43,27,93,85,2.2,all_demo_regions,True,True
+OFF-EQ012-SU023,SU023,EQ012,each,DemoLine-3,EQ012-M23,LV AC panel; rating pending,154800.0,49,34,98,92,2.6,all_demo_regions,True,True
+OFF-EQ012-SU024,SU024,EQ012,each,DemoLine-4,EQ012-M24,LV AC panel; rating pending,174600.0,56,13,78,99,3.0,all_demo_regions,True,True
+OFF-EQ012-SU025,SU025,EQ012,each,DemoLine-5,EQ012-M25,LV AC panel; rating pending,194400.0,30,20,83,86,3.4,all_demo_regions,True,True
+OFF-EQ012-SU026,SU026,EQ012,each,DemoLine-6,EQ012-M26,LV AC panel; rating pending,154800.0,37,27,88,93,3.8,all_demo_regions,True,True
+OFF-EQ012-SU027,SU027,EQ012,each,DemoLine-7,EQ012-M27,LV AC panel; rating pending,174600.0,43,34,93,80,4.2,all_demo_regions,True,True
+OFF-EQ013-SU021,SU021,EQ013,each,DemoLine-1,EQ013-M21,0.5 MVA; voltage ratio site-specific,884000.0,5,23,91,99,2.2,all_demo_regions,True,True
+OFF-EQ013-SU022,SU022,EQ013,each,DemoLine-2,EQ013-M22,0.5 MVA; voltage ratio site-specific,977500.0,6,30,96,86,2.6,all_demo_regions,True,True
+OFF-EQ013-SU023,SU023,EQ013,each,DemoLine-3,EQ013-M23,0.5 MVA; voltage ratio site-specific,790500.0,6,9,76,93,3.0,all_demo_regions,True,True
+OFF-EQ013-SU024,SU024,EQ013,each,DemoLine-4,EQ013-M24,0.5 MVA; voltage ratio site-specific,884000.0,7,16,81,80,3.4,all_demo_regions,True,True
+OFF-EQ013-SU025,SU025,EQ013,each,DemoLine-5,EQ013-M25,0.5 MVA; voltage ratio site-specific,977500.0,4,23,86,87,3.8,all_demo_regions,True,True
+OFF-EQ013-SU026,SU026,EQ013,each,DemoLine-6,EQ013-M26,0.5 MVA; voltage ratio site-specific,790500.0,5,30,91,94,4.2,all_demo_regions,True,True
+OFF-EQ013-SU027,SU027,EQ013,each,DemoLine-7,EQ013-M27,0.5 MVA; voltage ratio site-specific,884000.0,6,9,96,81,4.6,all_demo_regions,True,True
+OFF-EQ013-SU028,SU028,EQ013,each,DemoLine-1,EQ013-M28,0.5 MVA; voltage ratio site-specific,977500.0,6,16,76,88,1.0,all_demo_regions,True,True
+OFF-EQ013-SU029,SU029,EQ013,each,DemoLine-2,EQ013-M29,0.5 MVA; voltage ratio site-specific,790500.0,7,23,81,95,1.4,all_demo_regions,True,True
+OFF-EQ013-SU030,SU030,EQ013,each,DemoLine-3,EQ013-M30,0.5 MVA; voltage ratio site-specific,884000.0,4,30,86,82,1.8,all_demo_regions,True,True
+OFF-EQ013-SU031,SU031,EQ013,each,DemoLine-4,EQ013-M31,0.5 MVA; voltage ratio site-specific,977500.0,5,9,91,89,2.2,all_demo_regions,True,True
+OFF-EQ013-SU032,SU032,EQ013,each,DemoLine-5,EQ013-M32,0.5 MVA; voltage ratio site-specific,790500.0,6,16,96,96,2.6,all_demo_regions,True,True
+OFF-EQ014-SU021,SU021,EQ014,each,DemoLine-1,EQ014-M21,1 MVA; voltage ratio site-specific,1498500.0,9,26,94,80,2.6,all_demo_regions,True,True
+OFF-EQ014-SU022,SU022,EQ014,each,DemoLine-2,EQ014-M22,1 MVA; voltage ratio site-specific,1201500.0,11,33,99,87,3.0,all_demo_regions,True,True
+OFF-EQ014-SU023,SU023,EQ014,each,DemoLine-3,EQ014-M23,1 MVA; voltage ratio site-specific,1350000.0,12,12,79,94,3.4,all_demo_regions,True,True
+OFF-EQ014-SU024,SU024,EQ014,each,DemoLine-4,EQ014-M24,1 MVA; voltage ratio site-specific,1498500.0,14,19,84,81,3.8,all_demo_regions,True,True
+OFF-EQ014-SU025,SU025,EQ014,each,DemoLine-5,EQ014-M25,1 MVA; voltage ratio site-specific,1201500.0,8,26,89,88,4.2,all_demo_regions,True,True
+OFF-EQ014-SU026,SU026,EQ014,each,DemoLine-6,EQ014-M26,1 MVA; voltage ratio site-specific,1350000.0,9,33,94,95,4.6,all_demo_regions,True,True
+OFF-EQ014-SU027,SU027,EQ014,each,DemoLine-7,EQ014-M27,1 MVA; voltage ratio site-specific,1498500.0,11,12,99,82,1.0,all_demo_regions,True,True
+OFF-EQ014-SU028,SU028,EQ014,each,DemoLine-1,EQ014-M28,1 MVA; voltage ratio site-specific,1201500.0,12,19,79,89,1.4,all_demo_regions,True,True
+OFF-EQ014-SU029,SU029,EQ014,each,DemoLine-2,EQ014-M29,1 MVA; voltage ratio site-specific,1350000.0,14,26,84,96,1.8,all_demo_regions,True,True
+OFF-EQ014-SU030,SU030,EQ014,each,DemoLine-3,EQ014-M30,1 MVA; voltage ratio site-specific,1498500.0,8,33,89,83,2.2,all_demo_regions,True,True
+OFF-EQ014-SU031,SU031,EQ014,each,DemoLine-4,EQ014-M31,1 MVA; voltage ratio site-specific,1201500.0,9,12,94,90,2.6,all_demo_regions,True,True
+OFF-EQ014-SU032,SU032,EQ014,each,DemoLine-5,EQ014-M32,1 MVA; voltage ratio site-specific,1350000.0,11,19,99,97,3.0,all_demo_regions,True,True
+OFF-EQ015-SU021,SU021,EQ015,each,DemoLine-1,EQ015-M21,2.5 MVA; voltage ratio site-specific,3422000.0,5,29,97,81,3.0,all_demo_regions,True,True
+OFF-EQ015-SU022,SU022,EQ015,each,DemoLine-2,EQ015-M22,2.5 MVA; voltage ratio site-specific,2784000.0,6,8,77,88,3.4,all_demo_regions,True,True
+OFF-EQ015-SU023,SU023,EQ015,each,DemoLine-3,EQ015-M23,2.5 MVA; voltage ratio site-specific,3103000.0,6,15,82,95,3.8,all_demo_regions,True,True
+OFF-EQ015-SU024,SU024,EQ015,each,DemoLine-4,EQ015-M24,2.5 MVA; voltage ratio site-specific,3422000.0,7,22,87,82,4.2,all_demo_regions,True,True
+OFF-EQ015-SU025,SU025,EQ015,each,DemoLine-5,EQ015-M25,2.5 MVA; voltage ratio site-specific,2784000.0,4,29,92,89,4.6,all_demo_regions,True,True
+OFF-EQ015-SU026,SU026,EQ015,each,DemoLine-6,EQ015-M26,2.5 MVA; voltage ratio site-specific,3103000.0,5,8,97,96,1.0,all_demo_regions,True,True
+OFF-EQ015-SU027,SU027,EQ015,each,DemoLine-7,EQ015-M27,2.5 MVA; voltage ratio site-specific,3422000.0,6,15,77,83,1.4,all_demo_regions,True,True
+OFF-EQ015-SU028,SU028,EQ015,each,DemoLine-1,EQ015-M28,2.5 MVA; voltage ratio site-specific,2784000.0,6,22,82,90,1.8,all_demo_regions,True,True
+OFF-EQ015-SU029,SU029,EQ015,each,DemoLine-2,EQ015-M29,2.5 MVA; voltage ratio site-specific,3103000.0,7,29,87,97,2.2,all_demo_regions,True,True
+OFF-EQ015-SU030,SU030,EQ015,each,DemoLine-3,EQ015-M30,2.5 MVA; voltage ratio site-specific,3422000.0,4,8,92,84,2.6,all_demo_regions,True,True
+OFF-EQ015-SU031,SU031,EQ015,each,DemoLine-4,EQ015-M31,2.5 MVA; voltage ratio site-specific,2784000.0,5,15,97,91,3.0,all_demo_regions,True,True
+OFF-EQ015-SU032,SU032,EQ015,each,DemoLine-5,EQ015-M32,2.5 MVA; voltage ratio site-specific,3103000.0,6,22,77,98,3.4,all_demo_regions,True,True
+OFF-EQ016-SU026,SU026,EQ016,each,DemoLine-6,EQ016-M26,5 MVA; voltage ratio site-specific,5814000.0,9,11,75,97,1.4,all_demo_regions,True,True
+OFF-EQ016-SU027,SU027,EQ016,each,DemoLine-7,EQ016-M27,5 MVA; voltage ratio site-specific,4692000.0,11,18,80,84,1.8,all_demo_regions,True,True
+OFF-EQ016-SU028,SU028,EQ016,each,DemoLine-1,EQ016-M28,5 MVA; voltage ratio site-specific,5253000.0,12,25,85,91,2.2,all_demo_regions,True,True
+OFF-EQ016-SU029,SU029,EQ016,each,DemoLine-2,EQ016-M29,5 MVA; voltage ratio site-specific,5814000.0,14,32,90,98,2.6,all_demo_regions,True,True
+OFF-EQ016-SU030,SU030,EQ016,each,DemoLine-3,EQ016-M30,5 MVA; voltage ratio site-specific,4692000.0,8,11,95,85,3.0,all_demo_regions,True,True
+OFF-EQ016-SU031,SU031,EQ016,each,DemoLine-4,EQ016-M31,5 MVA; voltage ratio site-specific,5253000.0,9,18,75,92,3.4,all_demo_regions,True,True
+OFF-EQ016-SU032,SU032,EQ016,each,DemoLine-5,EQ016-M32,5 MVA; voltage ratio site-specific,5814000.0,11,25,80,99,3.8,all_demo_regions,True,True
+OFF-EQ016-SU033,SU033,EQ016,each,DemoLine-6,EQ016-M33,5 MVA; voltage ratio site-specific,4692000.0,12,32,85,86,4.2,all_demo_regions,True,True
+OFF-EQ016-SU034,SU034,EQ016,each,DemoLine-7,EQ016-M34,5 MVA; voltage ratio site-specific,5253000.0,14,11,90,93,4.6,all_demo_regions,True,True
+OFF-EQ016-SU035,SU035,EQ016,each,DemoLine-1,EQ016-M35,5 MVA; voltage ratio site-specific,5814000.0,8,18,95,80,1.0,all_demo_regions,True,True
+OFF-EQ016-SU036,SU036,EQ016,each,DemoLine-2,EQ016-M36,5 MVA; voltage ratio site-specific,4692000.0,9,25,75,87,1.4,all_demo_regions,True,True
+OFF-EQ016-SU037,SU037,EQ016,each,DemoLine-3,EQ016-M37,5 MVA; voltage ratio site-specific,5253000.0,11,32,80,94,1.8,all_demo_regions,True,True
+OFF-EQ017-SU026,SU026,EQ017,each,DemoLine-6,EQ017-M26,11/33 kV class; design pending,369600.0,18,14,78,98,1.8,all_demo_regions,True,True
+OFF-EQ017-SU027,SU027,EQ017,each,DemoLine-7,EQ017-M27,11/33 kV class; design pending,415800.0,21,21,83,85,2.2,all_demo_regions,True,True
+OFF-EQ017-SU028,SU028,EQ017,each,DemoLine-1,EQ017-M28,11/33 kV class; design pending,462000.0,24,28,88,92,2.6,all_demo_regions,True,True
+OFF-EQ017-SU029,SU029,EQ017,each,DemoLine-2,EQ017-M29,11/33 kV class; design pending,369600.0,27,35,93,99,3.0,all_demo_regions,True,True
+OFF-EQ017-SU030,SU030,EQ017,each,DemoLine-3,EQ017-M30,11/33 kV class; design pending,415800.0,15,14,98,86,3.4,all_demo_regions,True,True
+OFF-EQ017-SU031,SU031,EQ017,each,DemoLine-4,EQ017-M31,11/33 kV class; design pending,462000.0,18,21,78,93,3.8,all_demo_regions,True,True
+OFF-EQ017-SU032,SU032,EQ017,each,DemoLine-5,EQ017-M32,11/33 kV class; design pending,369600.0,21,28,83,80,4.2,all_demo_regions,True,True
+OFF-EQ017-SU033,SU033,EQ017,each,DemoLine-6,EQ017-M33,11/33 kV class; design pending,415800.0,24,35,88,87,4.6,all_demo_regions,True,True
+OFF-EQ017-SU034,SU034,EQ017,each,DemoLine-7,EQ017-M34,11/33 kV class; design pending,462000.0,27,14,93,94,1.0,all_demo_regions,True,True
+OFF-EQ017-SU035,SU035,EQ017,each,DemoLine-1,EQ017-M35,11/33 kV class; design pending,369600.0,15,21,98,81,1.4,all_demo_regions,True,True
+OFF-EQ017-SU036,SU036,EQ017,each,DemoLine-2,EQ017-M36,11/33 kV class; design pending,415800.0,18,28,78,88,1.8,all_demo_regions,True,True
+OFF-EQ017-SU037,SU037,EQ017,each,DemoLine-3,EQ017-M37,11/33 kV class; design pending,462000.0,21,35,83,95,2.2,all_demo_regions,True,True
+OFF-EQ018-SU026,SU026,EQ018,m,DemoLine-6,EQ018-M26,11/33 kV class; route/sizing pending,1187.5,9063,17,81,99,2.2,all_demo_regions,True,True
+OFF-EQ018-SU027,SU027,EQ018,m,DemoLine-7,EQ018-M27,11/33 kV class; route/sizing pending,1325.0,10625,24,86,86,2.6,all_demo_regions,True,True
+OFF-EQ018-SU028,SU028,EQ018,m,DemoLine-1,EQ018-M28,11/33 kV class; route/sizing pending,1462.5,12188,31,91,93,3.0,all_demo_regions,True,True
+OFF-EQ018-SU029,SU029,EQ018,m,DemoLine-2,EQ018-M29,11/33 kV class; route/sizing pending,1187.5,13751,10,96,80,3.4,all_demo_regions,True,True
+OFF-EQ018-SU030,SU030,EQ018,m,DemoLine-3,EQ018-M30,11/33 kV class; route/sizing pending,1325.0,7500,17,76,87,3.8,all_demo_regions,True,True
+OFF-EQ018-SU031,SU031,EQ018,m,DemoLine-4,EQ018-M31,11/33 kV class; route/sizing pending,1462.5,9063,24,81,94,4.2,all_demo_regions,True,True
+OFF-EQ018-SU032,SU032,EQ018,m,DemoLine-5,EQ018-M32,11/33 kV class; route/sizing pending,1187.5,10625,31,86,81,4.6,all_demo_regions,True,True
+OFF-EQ018-SU033,SU033,EQ018,m,DemoLine-6,EQ018-M33,11/33 kV class; route/sizing pending,1325.0,12188,10,91,88,1.0,all_demo_regions,True,True
+OFF-EQ018-SU034,SU034,EQ018,m,DemoLine-7,EQ018-M34,11/33 kV class; route/sizing pending,1462.5,13751,17,96,95,1.4,all_demo_regions,True,True
+OFF-EQ018-SU035,SU035,EQ018,m,DemoLine-1,EQ018-M35,11/33 kV class; route/sizing pending,1187.5,7500,24,76,82,1.8,all_demo_regions,True,True
+OFF-EQ018-SU036,SU036,EQ018,m,DemoLine-2,EQ018-M36,11/33 kV class; route/sizing pending,1325.0,9063,31,81,89,2.2,all_demo_regions,True,True
+OFF-EQ018-SU037,SU037,EQ018,m,DemoLine-3,EQ018-M37,11/33 kV class; route/sizing pending,1462.5,10625,10,86,96,2.6,all_demo_regions,True,True
+OFF-EQ019-SU031,SU031,EQ019,each,DemoLine-4,EQ019-M31,Earthing design pending,5915.0,1088,27,84,95,4.6,all_demo_regions,True,True
+OFF-EQ019-SU032,SU032,EQ019,each,DemoLine-5,EQ019-M32,Earthing design pending,6630.0,1275,34,89,82,1.0,all_demo_regions,True,True
+OFF-EQ019-SU033,SU033,EQ019,each,DemoLine-6,EQ019-M33,Earthing design pending,7345.0,1463,13,94,89,1.4,all_demo_regions,True,True
+OFF-EQ019-SU034,SU034,EQ019,each,DemoLine-7,EQ019-M34,Earthing design pending,5915.0,1651,20,99,96,1.8,all_demo_regions,True,True
+OFF-EQ019-SU035,SU035,EQ019,each,DemoLine-1,EQ019-M35,Earthing design pending,6630.0,900,27,79,83,2.2,all_demo_regions,True,True
+OFF-EQ019-SU036,SU036,EQ019,each,DemoLine-2,EQ019-M36,Earthing design pending,7345.0,1088,34,84,90,2.6,all_demo_regions,True,True
+OFF-EQ019-SU037,SU037,EQ019,each,DemoLine-3,EQ019-M37,Earthing design pending,5915.0,1275,13,89,97,3.0,all_demo_regions,True,True
+OFF-EQ019-SU038,SU038,EQ019,each,DemoLine-4,EQ019-M38,Earthing design pending,6630.0,1463,20,94,84,3.4,all_demo_regions,True,True
+OFF-EQ019-SU039,SU039,EQ019,each,DemoLine-5,EQ019-M39,Earthing design pending,7345.0,1651,27,99,91,3.8,all_demo_regions,True,True
+OFF-EQ019-SU040,SU040,EQ019,each,DemoLine-6,EQ019-M40,Earthing design pending,5915.0,900,34,79,98,4.2,all_demo_regions,True,True
+OFF-EQ019-SU041,SU041,EQ019,each,DemoLine-7,EQ019-M41,Earthing design pending,6630.0,1088,13,84,85,4.6,all_demo_regions,True,True
+OFF-EQ019-SU042,SU042,EQ019,each,DemoLine-1,EQ019-M42,Earthing design pending,7345.0,1275,20,89,92,1.0,all_demo_regions,True,True
+OFF-EQ020-SU031,SU031,EQ020,m,DemoLine-4,EQ020-M31,Conductor size and grid design pending,156.8,65250,30,87,96,1.0,all_demo_regions,True,True
+OFF-EQ020-SU032,SU032,EQ020,m,DemoLine-5,EQ020-M32,Conductor size and grid design pending,174.4,76500,9,92,83,1.4,all_demo_regions,True,True
+OFF-EQ020-SU033,SU033,EQ020,m,DemoLine-6,EQ020-M33,Conductor size and grid design pending,139.2,87750,16,97,90,1.8,all_demo_regions,True,True
+OFF-EQ020-SU034,SU034,EQ020,m,DemoLine-7,EQ020-M34,Conductor size and grid design pending,156.8,99001,23,77,97,2.2,all_demo_regions,True,True
+OFF-EQ020-SU035,SU035,EQ020,m,DemoLine-1,EQ020-M35,Conductor size and grid design pending,174.4,54000,30,82,84,2.6,all_demo_regions,True,True
+OFF-EQ020-SU036,SU036,EQ020,m,DemoLine-2,EQ020-M36,Conductor size and grid design pending,139.2,65250,9,87,91,3.0,all_demo_regions,True,True
+OFF-EQ020-SU037,SU037,EQ020,m,DemoLine-3,EQ020-M37,Conductor size and grid design pending,156.8,76500,16,92,98,3.4,all_demo_regions,True,True
+OFF-EQ020-SU038,SU038,EQ020,m,DemoLine-4,EQ020-M38,Conductor size and grid design pending,174.4,87750,23,97,85,3.8,all_demo_regions,True,True
+OFF-EQ020-SU039,SU039,EQ020,m,DemoLine-5,EQ020-M39,Conductor size and grid design pending,139.2,99001,30,77,92,4.2,all_demo_regions,True,True
+OFF-EQ020-SU040,SU040,EQ020,m,DemoLine-6,EQ020-M40,Conductor size and grid design pending,156.8,54000,9,82,99,4.6,all_demo_regions,True,True
+OFF-EQ020-SU041,SU041,EQ020,m,DemoLine-7,EQ020-M41,Conductor size and grid design pending,174.4,65250,16,87,86,1.0,all_demo_regions,True,True
+OFF-EQ020-SU042,SU042,EQ020,m,DemoLine-1,EQ020-M42,Conductor size and grid design pending,139.2,76500,23,92,93,1.4,all_demo_regions,True,True
+OFF-EQ021-SU031,SU031,EQ021,each,DemoLine-4,EQ021-M31,Risk assessment pending,44100.0,73,33,90,97,1.4,all_demo_regions,True,True
+OFF-EQ021-SU032,SU032,EQ021,each,DemoLine-5,EQ021-M32,Risk assessment pending,48720.0,85,12,95,84,1.8,all_demo_regions,True,True
+OFF-EQ021-SU033,SU033,EQ021,each,DemoLine-6,EQ021-M33,Risk assessment pending,39480.0,98,19,75,91,2.2,all_demo_regions,True,True
+OFF-EQ021-SU034,SU034,EQ021,each,DemoLine-7,EQ021-M34,Risk assessment pending,44100.0,111,26,80,98,2.6,all_demo_regions,True,True
+OFF-EQ021-SU035,SU035,EQ021,each,DemoLine-1,EQ021-M35,Risk assessment pending,48720.0,60,33,85,85,3.0,all_demo_regions,True,True
+OFF-EQ021-SU036,SU036,EQ021,each,DemoLine-2,EQ021-M36,Risk assessment pending,39480.0,73,12,90,92,3.4,all_demo_regions,True,True
+OFF-EQ021-SU037,SU037,EQ021,each,DemoLine-3,EQ021-M37,Risk assessment pending,44100.0,85,19,95,99,3.8,all_demo_regions,True,True
+OFF-EQ021-SU038,SU038,EQ021,each,DemoLine-4,EQ021-M38,Risk assessment pending,48720.0,98,26,75,86,4.2,all_demo_regions,True,True
+OFF-EQ021-SU039,SU039,EQ021,each,DemoLine-5,EQ021-M39,Risk assessment pending,39480.0,111,33,80,93,4.6,all_demo_regions,True,True
+OFF-EQ021-SU040,SU040,EQ021,each,DemoLine-6,EQ021-M40,Risk assessment pending,44100.0,60,12,85,80,1.0,all_demo_regions,True,True
+OFF-EQ021-SU041,SU041,EQ021,each,DemoLine-7,EQ021-M41,Risk assessment pending,48720.0,73,19,90,87,1.4,all_demo_regions,True,True
+OFF-EQ021-SU042,SU042,EQ021,each,DemoLine-1,EQ021-M42,Risk assessment pending,39480.0,85,26,95,94,1.8,all_demo_regions,True,True
+OFF-EQ022-SU036,SU036,EQ022,each,DemoLine-2,EQ022-M36,Monitoring and data logging; simulated,262600.0,8,15,93,93,3.8,all_demo_regions,True,True
+OFF-EQ022-SU037,SU037,EQ022,each,DemoLine-3,EQ022-M37,Monitoring and data logging; simulated,291200.0,9,22,98,80,4.2,all_demo_regions,True,True
+OFF-EQ022-SU038,SU038,EQ022,each,DemoLine-4,EQ022-M38,Monitoring and data logging; simulated,234000.0,10,29,78,87,4.6,all_demo_regions,True,True
+OFF-EQ022-SU039,SU039,EQ022,each,DemoLine-5,EQ022-M39,Monitoring and data logging; simulated,262600.0,11,8,83,94,1.0,all_demo_regions,True,True
+OFF-EQ022-SU040,SU040,EQ022,each,DemoLine-6,EQ022-M40,Monitoring and data logging; simulated,291200.0,6,15,88,81,1.4,all_demo_regions,True,True
+OFF-EQ022-SU041,SU041,EQ022,each,DemoLine-7,EQ022-M41,Monitoring and data logging; simulated,234000.0,8,22,93,88,1.8,all_demo_regions,True,True
+OFF-EQ022-SU042,SU042,EQ022,each,DemoLine-1,EQ022-M42,Monitoring and data logging; simulated,262600.0,9,29,98,95,2.2,all_demo_regions,True,True
+OFF-EQ022-SU043,SU043,EQ022,each,DemoLine-2,EQ022-M43,Monitoring and data logging; simulated,291200.0,10,8,78,82,2.6,all_demo_regions,True,True
+OFF-EQ022-SU044,SU044,EQ022,each,DemoLine-3,EQ022-M44,Monitoring and data logging; simulated,234000.0,11,15,83,89,3.0,all_demo_regions,True,True
+OFF-EQ022-SU045,SU045,EQ022,each,DemoLine-4,EQ022-M45,Monitoring and data logging; simulated,262600.0,6,22,88,96,3.4,all_demo_regions,True,True
+OFF-EQ022-SU046,SU046,EQ022,each,DemoLine-5,EQ022-M46,Monitoring and data logging; simulated,291200.0,8,29,93,83,3.8,all_demo_regions,True,True
+OFF-EQ022-SU047,SU047,EQ022,each,DemoLine-6,EQ022-M47,Monitoring and data logging; simulated,234000.0,9,8,98,90,4.2,all_demo_regions,True,True
+OFF-EQ023-SU036,SU036,EQ023,each,DemoLine-2,EQ023-M36,"Irradiance, temperature, wind sensors; demo",194400.0,8,18,96,94,4.2,all_demo_regions,True,True
+OFF-EQ023-SU037,SU037,EQ023,each,DemoLine-3,EQ023-M37,"Irradiance, temperature, wind sensors; demo",154800.0,9,25,76,81,4.6,all_demo_regions,True,True
+OFF-EQ023-SU038,SU038,EQ023,each,DemoLine-4,EQ023-M38,"Irradiance, temperature, wind sensors; demo",174600.0,10,32,81,88,1.0,all_demo_regions,True,True
+OFF-EQ023-SU039,SU039,EQ023,each,DemoLine-5,EQ023-M39,"Irradiance, temperature, wind sensors; demo",194400.0,11,11,86,95,1.4,all_demo_regions,True,True
+OFF-EQ023-SU040,SU040,EQ023,each,DemoLine-6,EQ023-M40,"Irradiance, temperature, wind sensors; demo",154800.0,6,18,91,82,1.8,all_demo_regions,True,True
+OFF-EQ023-SU041,SU041,EQ023,each,DemoLine-7,EQ023-M41,"Irradiance, temperature, wind sensors; demo",174600.0,8,25,96,89,2.2,all_demo_regions,True,True
+OFF-EQ023-SU042,SU042,EQ023,each,DemoLine-1,EQ023-M42,"Irradiance, temperature, wind sensors; demo",194400.0,9,32,76,96,2.6,all_demo_regions,True,True
+OFF-EQ023-SU043,SU043,EQ023,each,DemoLine-2,EQ023-M43,"Irradiance, temperature, wind sensors; demo",154800.0,10,11,81,83,3.0,all_demo_regions,True,True
+OFF-EQ023-SU044,SU044,EQ023,each,DemoLine-3,EQ023-M44,"Irradiance, temperature, wind sensors; demo",174600.0,11,18,86,90,3.4,all_demo_regions,True,True
+OFF-EQ023-SU045,SU045,EQ023,each,DemoLine-4,EQ023-M45,"Irradiance, temperature, wind sensors; demo",194400.0,6,25,91,97,3.8,all_demo_regions,True,True
+OFF-EQ023-SU046,SU046,EQ023,each,DemoLine-5,EQ023-M46,"Irradiance, temperature, wind sensors; demo",154800.0,8,32,96,84,4.2,all_demo_regions,True,True
+OFF-EQ023-SU047,SU047,EQ023,each,DemoLine-6,EQ023-M47,"Irradiance, temperature, wind sensors; demo",174600.0,9,11,76,91,4.6,all_demo_regions,True,True
+OFF-EQ024-SU036,SU036,EQ024,each,DemoLine-2,EQ024-M36,Utility-approved metering required,218500.0,2,21,99,95,4.6,all_demo_regions,True,True
+OFF-EQ024-SU037,SU037,EQ024,each,DemoLine-3,EQ024-M37,Utility-approved metering required,176700.0,2,28,79,82,1.0,all_demo_regions,True,True
+OFF-EQ024-SU038,SU038,EQ024,each,DemoLine-4,EQ024-M38,Utility-approved metering required,197600.0,2,35,84,89,1.4,all_demo_regions,True,True
+OFF-EQ024-SU039,SU039,EQ024,each,DemoLine-5,EQ024-M39,Utility-approved metering required,218500.0,3,14,89,96,1.8,all_demo_regions,True,True
+OFF-EQ024-SU040,SU040,EQ024,each,DemoLine-6,EQ024-M40,Utility-approved metering required,176700.0,2,21,94,83,2.2,all_demo_regions,True,True
+OFF-EQ024-SU041,SU041,EQ024,each,DemoLine-7,EQ024-M41,Utility-approved metering required,197600.0,2,28,99,90,2.6,all_demo_regions,True,True
+OFF-EQ024-SU042,SU042,EQ024,each,DemoLine-1,EQ024-M42,Utility-approved metering required,218500.0,2,35,79,97,3.0,all_demo_regions,True,True
+OFF-EQ024-SU043,SU043,EQ024,each,DemoLine-2,EQ024-M43,Utility-approved metering required,176700.0,2,14,84,84,3.4,all_demo_regions,True,True
+OFF-EQ024-SU044,SU044,EQ024,each,DemoLine-3,EQ024-M44,Utility-approved metering required,197600.0,3,21,89,91,3.8,all_demo_regions,True,True
+OFF-EQ024-SU045,SU045,EQ024,each,DemoLine-4,EQ024-M45,Utility-approved metering required,218500.0,2,28,94,98,4.2,all_demo_regions,True,True
+OFF-EQ024-SU046,SU046,EQ024,each,DemoLine-5,EQ024-M46,Utility-approved metering required,176700.0,2,35,99,85,4.6,all_demo_regions,True,True
+OFF-EQ024-SU047,SU047,EQ024,each,DemoLine-6,EQ024-M47,Utility-approved metering required,197600.0,2,14,79,92,1.0,all_demo_regions,True,True
+OFF-EQ025-SU041,SU041,EQ025,m,DemoLine-7,EQ025-M41,Boundary estimate; replace with survey,721.5,5154,31,77,91,3.0,all_demo_regions,True,True
+OFF-EQ025-SU042,SU042,EQ025,m,DemoLine-1,EQ025-M42,Boundary estimate; replace with survey,578.5,6042,10,82,98,3.4,all_demo_regions,True,True
+OFF-EQ025-SU043,SU043,EQ025,m,DemoLine-2,EQ025-M43,Boundary estimate; replace with survey,650.0,6931,17,87,85,3.8,all_demo_regions,True,True
+OFF-EQ025-SU044,SU044,EQ025,m,DemoLine-3,EQ025-M44,Boundary estimate; replace with survey,721.5,7819,24,92,92,4.2,all_demo_regions,True,True
+OFF-EQ025-SU045,SU045,EQ025,m,DemoLine-4,EQ025-M45,Boundary estimate; replace with survey,578.5,4265,31,97,99,4.6,all_demo_regions,True,True
+OFF-EQ025-SU046,SU046,EQ025,m,DemoLine-5,EQ025-M46,Boundary estimate; replace with survey,650.0,5154,10,77,86,1.0,all_demo_regions,True,True
+OFF-EQ025-SU047,SU047,EQ025,m,DemoLine-6,EQ025-M47,Boundary estimate; replace with survey,721.5,6042,17,82,93,1.4,all_demo_regions,True,True
+OFF-EQ025-SU048,SU048,EQ025,m,DemoLine-7,EQ025-M48,Boundary estimate; replace with survey,578.5,6931,24,87,80,1.8,all_demo_regions,True,True
+OFF-EQ025-SU001,SU001,EQ025,m,DemoLine-2,EQ025-M01,Boundary estimate; replace with survey,650.0,5154,31,77,91,3.0,all_demo_regions,True,True
+OFF-EQ025-SU002,SU002,EQ025,m,DemoLine-3,EQ025-M02,Boundary estimate; replace with survey,721.5,6042,10,82,98,3.4,all_demo_regions,True,True
+OFF-EQ025-SU003,SU003,EQ025,m,DemoLine-4,EQ025-M03,Boundary estimate; replace with survey,578.5,6931,17,87,85,3.8,all_demo_regions,True,True
+OFF-EQ025-SU004,SU004,EQ025,m,DemoLine-5,EQ025-M04,Boundary estimate; replace with survey,650.0,7819,24,92,92,4.2,all_demo_regions,True,True
+OFF-EQ026-SU041,SU041,EQ026,m2,DemoLine-7,EQ026-M41,Illustrative civil allowance; design pending,495.6,28275,34,80,92,3.4,all_demo_regions,True,True
+OFF-EQ026-SU042,SU042,EQ026,m2,DemoLine-1,EQ026-M42,Illustrative civil allowance; design pending,403.2,33150,13,85,99,3.8,all_demo_regions,True,True
+OFF-EQ026-SU043,SU043,EQ026,m2,DemoLine-2,EQ026-M43,Illustrative civil allowance; design pending,449.4,38025,20,90,86,4.2,all_demo_regions,True,True
+OFF-EQ026-SU044,SU044,EQ026,m2,DemoLine-3,EQ026-M44,Illustrative civil allowance; design pending,495.6,42900,27,95,93,4.6,all_demo_regions,True,True
+OFF-EQ026-SU045,SU045,EQ026,m2,DemoLine-4,EQ026-M45,Illustrative civil allowance; design pending,403.2,23400,34,75,80,1.0,all_demo_regions,True,True
+OFF-EQ026-SU046,SU046,EQ026,m2,DemoLine-5,EQ026-M46,Illustrative civil allowance; design pending,449.4,28275,13,80,87,1.4,all_demo_regions,True,True
+OFF-EQ026-SU047,SU047,EQ026,m2,DemoLine-6,EQ026-M47,Illustrative civil allowance; design pending,495.6,33150,20,85,94,1.8,all_demo_regions,True,True
+OFF-EQ026-SU048,SU048,EQ026,m2,DemoLine-7,EQ026-M48,Illustrative civil allowance; design pending,403.2,38025,27,90,81,2.2,all_demo_regions,True,True
+OFF-EQ026-SU001,SU001,EQ026,m2,DemoLine-2,EQ026-M01,Illustrative civil allowance; design pending,449.4,28275,34,80,92,3.4,all_demo_regions,True,True
+OFF-EQ026-SU002,SU002,EQ026,m2,DemoLine-3,EQ026-M02,Illustrative civil allowance; design pending,495.6,33150,13,85,99,3.8,all_demo_regions,True,True
+OFF-EQ026-SU003,SU003,EQ026,m2,DemoLine-4,EQ026-M03,Illustrative civil allowance; design pending,403.2,38025,20,90,86,4.2,all_demo_regions,True,True
+OFF-EQ026-SU004,SU004,EQ026,m2,DemoLine-5,EQ026-M04,Illustrative civil allowance; design pending,449.4,42900,27,95,93,4.6,all_demo_regions,True,True
+OFF-EQ027-SU041,SU041,EQ027,m,DemoLine-7,EQ027-M41,Route and section pending,506.0,21750,9,83,93,3.8,all_demo_regions,True,True
+OFF-EQ027-SU042,SU042,EQ027,m,DemoLine-1,EQ027-M42,Route and section pending,566.5,25500,16,88,80,4.2,all_demo_regions,True,True
+OFF-EQ027-SU043,SU043,EQ027,m,DemoLine-2,EQ027-M43,Route and section pending,627.0,29250,23,93,87,4.6,all_demo_regions,True,True
+OFF-EQ027-SU044,SU044,EQ027,m,DemoLine-3,EQ027-M44,Route and section pending,506.0,33000,30,98,94,1.0,all_demo_regions,True,True
+OFF-EQ027-SU045,SU045,EQ027,m,DemoLine-4,EQ027-M45,Route and section pending,566.5,18000,9,78,81,1.4,all_demo_regions,True,True
+OFF-EQ027-SU046,SU046,EQ027,m,DemoLine-5,EQ027-M46,Route and section pending,627.0,21750,16,83,88,1.8,all_demo_regions,True,True
+OFF-EQ027-SU047,SU047,EQ027,m,DemoLine-6,EQ027-M47,Route and section pending,506.0,25500,23,88,95,2.2,all_demo_regions,True,True
+OFF-EQ027-SU048,SU048,EQ027,m,DemoLine-7,EQ027-M48,Route and section pending,566.5,29250,30,93,82,2.6,all_demo_regions,True,True
+OFF-EQ027-SU001,SU001,EQ027,m,DemoLine-2,EQ027-M01,Route and section pending,627.0,21750,9,83,93,3.8,all_demo_regions,True,True
+OFF-EQ027-SU002,SU002,EQ027,m,DemoLine-3,EQ027-M02,Route and section pending,506.0,25500,16,88,80,4.2,all_demo_regions,True,True
+OFF-EQ027-SU003,SU003,EQ027,m,DemoLine-4,EQ027-M03,Route and section pending,566.5,29250,23,93,87,4.6,all_demo_regions,True,True
+OFF-EQ027-SU004,SU004,EQ027,m,DemoLine-5,EQ027-M04,Route and section pending,627.0,33000,30,98,94,1.0,all_demo_regions,True,True
+OFF-EQ028-SU046,SU046,EQ028,set,DemoLine-5,EQ028-M46,Manual/semi-automatic cleaning kit,22000.0,73,19,86,89,2.2,all_demo_regions,True,True
+OFF-EQ028-SU047,SU047,EQ028,set,DemoLine-6,EQ028-M47,Manual/semi-automatic cleaning kit,24750.0,85,26,91,96,2.6,all_demo_regions,True,True
+OFF-EQ028-SU048,SU048,EQ028,set,DemoLine-7,EQ028-M48,Manual/semi-automatic cleaning kit,27500.0,98,33,96,83,3.0,all_demo_regions,True,True
+OFF-EQ028-SU001,SU001,EQ028,set,DemoLine-2,EQ028-M01,Manual/semi-automatic cleaning kit,22000.0,73,12,86,94,4.2,all_demo_regions,True,True
+OFF-EQ028-SU002,SU002,EQ028,set,DemoLine-3,EQ028-M02,Manual/semi-automatic cleaning kit,24750.0,85,19,91,81,4.6,all_demo_regions,True,True
+OFF-EQ028-SU003,SU003,EQ028,set,DemoLine-4,EQ028-M03,Manual/semi-automatic cleaning kit,27500.0,98,26,96,88,1.0,all_demo_regions,True,True
+OFF-EQ028-SU004,SU004,EQ028,set,DemoLine-5,EQ028-M04,Manual/semi-automatic cleaning kit,22000.0,111,33,76,95,1.4,all_demo_regions,True,True
+OFF-EQ028-SU005,SU005,EQ028,set,DemoLine-6,EQ028-M05,Manual/semi-automatic cleaning kit,24750.0,60,12,81,82,1.8,all_demo_regions,True,True
+OFF-EQ028-SU006,SU006,EQ028,set,DemoLine-7,EQ028-M06,Manual/semi-automatic cleaning kit,27500.0,73,19,86,89,2.2,all_demo_regions,True,True
+OFF-EQ028-SU007,SU007,EQ028,set,DemoLine-1,EQ028-M07,Manual/semi-automatic cleaning kit,22000.0,85,26,91,96,2.6,all_demo_regions,True,True
+OFF-EQ028-SU008,SU008,EQ028,set,DemoLine-2,EQ028-M08,Manual/semi-automatic cleaning kit,24750.0,98,33,96,83,3.0,all_demo_regions,True,True
+OFF-EQ028-SU009,SU009,EQ028,set,DemoLine-3,EQ028-M09,Manual/semi-automatic cleaning kit,27500.0,111,12,76,90,3.4,all_demo_regions,True,True
+OFF-EQ029-SU046,SU046,EQ029,set,DemoLine-5,EQ029-M46,Site safety allowance; code review needed,17100.0,73,22,89,90,2.6,all_demo_regions,True,True
+OFF-EQ029-SU047,SU047,EQ029,set,DemoLine-6,EQ029-M47,Site safety allowance; code review needed,19080.0,85,29,94,97,3.0,all_demo_regions,True,True
+OFF-EQ029-SU048,SU048,EQ029,set,DemoLine-7,EQ029-M48,Site safety allowance; code review needed,21060.0,98,8,99,84,3.4,all_demo_regions,True,True
+OFF-EQ029-SU001,SU001,EQ029,set,DemoLine-2,EQ029-M01,Site safety allowance; code review needed,17100.0,73,15,89,95,4.6,all_demo_regions,True,True
+OFF-EQ029-SU002,SU002,EQ029,set,DemoLine-3,EQ029-M02,Site safety allowance; code review needed,19080.0,85,22,94,82,1.0,all_demo_regions,True,True
+OFF-EQ029-SU003,SU003,EQ029,set,DemoLine-4,EQ029-M03,Site safety allowance; code review needed,21060.0,98,29,99,89,1.4,all_demo_regions,True,True
+OFF-EQ029-SU004,SU004,EQ029,set,DemoLine-5,EQ029-M04,Site safety allowance; code review needed,17100.0,111,8,79,96,1.8,all_demo_regions,True,True
+OFF-EQ029-SU005,SU005,EQ029,set,DemoLine-6,EQ029-M05,Site safety allowance; code review needed,19080.0,60,15,84,83,2.2,all_demo_regions,True,True
+OFF-EQ029-SU006,SU006,EQ029,set,DemoLine-7,EQ029-M06,Site safety allowance; code review needed,21060.0,73,22,89,90,2.6,all_demo_regions,True,True
+OFF-EQ029-SU007,SU007,EQ029,set,DemoLine-1,EQ029-M07,Site safety allowance; code review needed,17100.0,85,29,94,97,3.0,all_demo_regions,True,True
+OFF-EQ029-SU008,SU008,EQ029,set,DemoLine-2,EQ029-M08,Site safety allowance; code review needed,19080.0,98,8,99,84,3.4,all_demo_regions,True,True
+OFF-EQ029-SU009,SU009,EQ029,set,DemoLine-3,EQ029-M09,Site safety allowance; code review needed,21060.0,111,15,79,91,3.8,all_demo_regions,True,True
+OFF-EQ030-SU046,SU046,EQ030,each,DemoLine-5,EQ030-M46,Row control/gateway compatibility pending,183600.0,76,25,92,91,3.0,all_demo_regions,True,True
+OFF-EQ030-SU047,SU047,EQ030,each,DemoLine-6,EQ030-M47,Row control/gateway compatibility pending,203400.0,89,32,97,98,3.4,all_demo_regions,True,True
+OFF-EQ030-SU048,SU048,EQ030,each,DemoLine-7,EQ030-M48,Row control/gateway compatibility pending,163800.0,102,11,77,85,3.8,all_demo_regions,True,True
+OFF-EQ030-SU001,SU001,EQ030,each,DemoLine-2,EQ030-M01,Row control/gateway compatibility pending,183600.0,76,18,92,96,1.0,all_demo_regions,True,True
+OFF-EQ030-SU002,SU002,EQ030,each,DemoLine-3,EQ030-M02,Row control/gateway compatibility pending,203400.0,89,25,97,83,1.4,all_demo_regions,True,True
+OFF-EQ030-SU003,SU003,EQ030,each,DemoLine-4,EQ030-M03,Row control/gateway compatibility pending,163800.0,102,32,77,90,1.8,all_demo_regions,True,True
+OFF-EQ030-SU004,SU004,EQ030,each,DemoLine-5,EQ030-M04,Row control/gateway compatibility pending,183600.0,115,11,82,97,2.2,all_demo_regions,True,True
+OFF-EQ030-SU005,SU005,EQ030,each,DemoLine-6,EQ030-M05,Row control/gateway compatibility pending,203400.0,63,18,87,84,2.6,all_demo_regions,True,True
+OFF-EQ030-SU006,SU006,EQ030,each,DemoLine-7,EQ030-M06,Row control/gateway compatibility pending,163800.0,76,25,92,91,3.0,all_demo_regions,True,True
+OFF-EQ030-SU007,SU007,EQ030,each,DemoLine-1,EQ030-M07,Row control/gateway compatibility pending,183600.0,89,32,97,98,3.4,all_demo_regions,True,True
+OFF-EQ030-SU008,SU008,EQ030,each,DemoLine-2,EQ030-M08,Row control/gateway compatibility pending,203400.0,102,11,77,85,3.8,all_demo_regions,True,True
+OFF-EQ030-SU009,SU009,EQ030,each,DemoLine-3,EQ030-M09,Row control/gateway compatibility pending,163800.0,115,18,82,92,4.2,all_demo_regions,True,True
+OFF-EQ031-SU003,SU003,EQ031,set,DemoLine-4,EQ031-M03,Guarding/access allowance; site-specific,44100.0,20,35,80,91,2.2,all_demo_regions,True,True
+OFF-EQ031-SU004,SU004,EQ031,set,DemoLine-5,EQ031-M04,Guarding/access allowance; site-specific,49050.0,22,14,85,98,2.6,all_demo_regions,True,True
+OFF-EQ031-SU005,SU005,EQ031,set,DemoLine-6,EQ031-M05,Guarding/access allowance; site-specific,39150.0,12,21,90,85,3.0,all_demo_regions,True,True
+OFF-EQ031-SU006,SU006,EQ031,set,DemoLine-7,EQ031-M06,Guarding/access allowance; site-specific,44100.0,15,28,95,92,3.4,all_demo_regions,True,True
+OFF-EQ031-SU007,SU007,EQ031,set,DemoLine-1,EQ031-M07,Guarding/access allowance; site-specific,49050.0,17,35,75,99,3.8,all_demo_regions,True,True
+OFF-EQ031-SU008,SU008,EQ031,set,DemoLine-2,EQ031-M08,Guarding/access allowance; site-specific,39150.0,20,14,80,86,4.2,all_demo_regions,True,True
+OFF-EQ031-SU009,SU009,EQ031,set,DemoLine-3,EQ031-M09,Guarding/access allowance; site-specific,44100.0,22,21,85,93,4.6,all_demo_regions,True,True
+OFF-EQ031-SU010,SU010,EQ031,set,DemoLine-4,EQ031-M10,Guarding/access allowance; site-specific,49050.0,12,28,90,80,1.0,all_demo_regions,True,True
+OFF-EQ031-SU011,SU011,EQ031,set,DemoLine-5,EQ031-M11,Guarding/access allowance; site-specific,39150.0,15,35,95,87,1.4,all_demo_regions,True,True
+OFF-EQ031-SU012,SU012,EQ031,set,DemoLine-6,EQ031-M12,Guarding/access allowance; site-specific,44100.0,17,14,75,94,1.8,all_demo_regions,True,True
+OFF-EQ031-SU013,SU013,EQ031,set,DemoLine-7,EQ031-M13,Guarding/access allowance; site-specific,49050.0,20,21,80,81,2.2,all_demo_regions,True,True
+OFF-EQ031-SU014,SU014,EQ031,set,DemoLine-1,EQ031-M14,Guarding/access allowance; site-specific,39150.0,22,28,85,88,2.6,all_demo_regions,True,True
+OFF-EQ032-SU003,SU003,EQ032,set,DemoLine-4,EQ032-M03,Prefabricated enclosure allowance,472500.0,10,10,83,92,2.6,all_demo_regions,True,True
+OFF-EQ032-SU004,SU004,EQ032,set,DemoLine-5,EQ032-M04,Prefabricated enclosure allowance,522000.0,11,17,88,99,3.0,all_demo_regions,True,True
+OFF-EQ032-SU005,SU005,EQ032,set,DemoLine-6,EQ032-M05,Prefabricated enclosure allowance,423000.0,6,24,93,86,3.4,all_demo_regions,True,True
+OFF-EQ032-SU006,SU006,EQ032,set,DemoLine-7,EQ032-M06,Prefabricated enclosure allowance,472500.0,8,31,98,93,3.8,all_demo_regions,True,True
+OFF-EQ032-SU007,SU007,EQ032,set,DemoLine-1,EQ032-M07,Prefabricated enclosure allowance,522000.0,9,10,78,80,4.2,all_demo_regions,True,True
+OFF-EQ032-SU008,SU008,EQ032,set,DemoLine-2,EQ032-M08,Prefabricated enclosure allowance,423000.0,10,17,83,87,4.6,all_demo_regions,True,True
+OFF-EQ032-SU009,SU009,EQ032,set,DemoLine-3,EQ032-M09,Prefabricated enclosure allowance,472500.0,11,24,88,94,1.0,all_demo_regions,True,True
+OFF-EQ032-SU010,SU010,EQ032,set,DemoLine-4,EQ032-M10,Prefabricated enclosure allowance,522000.0,6,31,93,81,1.4,all_demo_regions,True,True
+OFF-EQ032-SU011,SU011,EQ032,set,DemoLine-5,EQ032-M11,Prefabricated enclosure allowance,423000.0,8,10,98,88,1.8,all_demo_regions,True,True
+OFF-EQ032-SU012,SU012,EQ032,set,DemoLine-6,EQ032-M12,Prefabricated enclosure allowance,472500.0,9,17,78,95,2.2,all_demo_regions,True,True
+OFF-EQ032-SU013,SU013,EQ032,set,DemoLine-7,EQ032-M13,Prefabricated enclosure allowance,522000.0,10,24,83,82,2.6,all_demo_regions,True,True
+OFF-EQ032-SU014,SU014,EQ032,set,DemoLine-1,EQ032-M14,Prefabricated enclosure allowance,423000.0,11,31,88,89,3.0,all_demo_regions,True,True
+OFF-EQ033-SU003,SU003,EQ033,set,DemoLine-4,EQ033-M03,Auxiliary load design pending,134400.0,10,13,86,93,3.0,all_demo_regions,True,True
+OFF-EQ033-SU004,SU004,EQ033,set,DemoLine-5,EQ033-M04,Auxiliary load design pending,108000.0,11,20,91,80,3.4,all_demo_regions,True,True
+OFF-EQ033-SU005,SU005,EQ033,set,DemoLine-6,EQ033-M05,Auxiliary load design pending,121200.0,6,27,96,87,3.8,all_demo_regions,True,True
+OFF-EQ033-SU006,SU006,EQ033,set,DemoLine-7,EQ033-M06,Auxiliary load design pending,134400.0,8,34,76,94,4.2,all_demo_regions,True,True
+OFF-EQ033-SU007,SU007,EQ033,set,DemoLine-1,EQ033-M07,Auxiliary load design pending,108000.0,9,13,81,81,4.6,all_demo_regions,True,True
+OFF-EQ033-SU008,SU008,EQ033,set,DemoLine-2,EQ033-M08,Auxiliary load design pending,121200.0,10,20,86,88,1.0,all_demo_regions,True,True
+OFF-EQ033-SU009,SU009,EQ033,set,DemoLine-3,EQ033-M09,Auxiliary load design pending,134400.0,11,27,91,95,1.4,all_demo_regions,True,True
+OFF-EQ033-SU010,SU010,EQ033,set,DemoLine-4,EQ033-M10,Auxiliary load design pending,108000.0,6,34,96,82,1.8,all_demo_regions,True,True
+OFF-EQ033-SU011,SU011,EQ033,set,DemoLine-5,EQ033-M11,Auxiliary load design pending,121200.0,8,13,76,89,2.2,all_demo_regions,True,True
+OFF-EQ033-SU012,SU012,EQ033,set,DemoLine-6,EQ033-M12,Auxiliary load design pending,134400.0,9,20,81,96,2.6,all_demo_regions,True,True
+OFF-EQ033-SU013,SU013,EQ033,set,DemoLine-7,EQ033-M13,Auxiliary load design pending,108000.0,10,27,86,83,3.0,all_demo_regions,True,True
+OFF-EQ033-SU014,SU014,EQ033,set,DemoLine-1,EQ033-M14,Auxiliary load design pending,121200.0,11,34,91,90,3.4,all_demo_regions,True,True
+OFF-EQ034-SU008,SU008,EQ034,set,DemoLine-2,EQ034-M08,Protection coordination pending,135000.0,12,23,89,89,1.4,all_demo_regions,True,True
+OFF-EQ034-SU009,SU009,EQ034,set,DemoLine-3,EQ034-M09,Protection coordination pending,107500.0,14,30,94,96,1.8,all_demo_regions,True,True
+OFF-EQ034-SU010,SU010,EQ034,set,DemoLine-4,EQ034-M10,Protection coordination pending,121250.0,8,9,99,83,2.2,all_demo_regions,True,True
+OFF-EQ034-SU011,SU011,EQ034,set,DemoLine-5,EQ034-M11,Protection coordination pending,135000.0,9,16,79,90,2.6,all_demo_regions,True,True
+OFF-EQ034-SU012,SU012,EQ034,set,DemoLine-6,EQ034-M12,Protection coordination pending,107500.0,11,23,84,97,3.0,all_demo_regions,True,True
+OFF-EQ034-SU013,SU013,EQ034,set,DemoLine-7,EQ034-M13,Protection coordination pending,121250.0,12,30,89,84,3.4,all_demo_regions,True,True
+OFF-EQ034-SU014,SU014,EQ034,set,DemoLine-1,EQ034-M14,Protection coordination pending,135000.0,14,9,94,91,3.8,all_demo_regions,True,True
+OFF-EQ034-SU015,SU015,EQ034,set,DemoLine-2,EQ034-M15,Protection coordination pending,107500.0,8,16,99,98,4.2,all_demo_regions,True,True
+OFF-EQ034-SU016,SU016,EQ034,set,DemoLine-3,EQ034-M16,Protection coordination pending,121250.0,9,23,79,85,4.6,all_demo_regions,True,True
+OFF-EQ034-SU017,SU017,EQ034,set,DemoLine-4,EQ034-M17,Protection coordination pending,135000.0,11,30,84,92,1.0,all_demo_regions,True,True
+OFF-EQ034-SU018,SU018,EQ034,set,DemoLine-5,EQ034-M18,Protection coordination pending,107500.0,12,9,89,99,1.4,all_demo_regions,True,True
+OFF-EQ034-SU019,SU019,EQ034,set,DemoLine-6,EQ034-M19,Protection coordination pending,121250.0,14,16,94,86,1.8,all_demo_regions,True,True
+OFF-EQ035-SU008,SU008,EQ035,lot,DemoLine-2,EQ035-M08,One lot; detailed scope pending,287500.0,2,26,92,90,1.8,all_demo_regions,True,True
+OFF-EQ035-SU009,SU009,EQ035,lot,DemoLine-3,EQ035-M09,One lot; detailed scope pending,232500.0,3,33,97,97,2.2,all_demo_regions,True,True
+OFF-EQ035-SU010,SU010,EQ035,lot,DemoLine-4,EQ035-M10,One lot; detailed scope pending,260000.0,2,12,77,84,2.6,all_demo_regions,True,True
+OFF-EQ035-SU011,SU011,EQ035,lot,DemoLine-5,EQ035-M11,One lot; detailed scope pending,287500.0,2,19,82,91,3.0,all_demo_regions,True,True
+OFF-EQ035-SU012,SU012,EQ035,lot,DemoLine-6,EQ035-M12,One lot; detailed scope pending,232500.0,2,26,87,98,3.4,all_demo_regions,True,True
+OFF-EQ035-SU013,SU013,EQ035,lot,DemoLine-7,EQ035-M13,One lot; detailed scope pending,260000.0,2,33,92,85,3.8,all_demo_regions,True,True
+OFF-EQ035-SU014,SU014,EQ035,lot,DemoLine-1,EQ035-M14,One lot; detailed scope pending,287500.0,3,12,97,92,4.2,all_demo_regions,True,True
+OFF-EQ035-SU015,SU015,EQ035,lot,DemoLine-2,EQ035-M15,One lot; detailed scope pending,232500.0,2,19,77,99,4.6,all_demo_regions,True,True
+OFF-EQ035-SU016,SU016,EQ035,lot,DemoLine-3,EQ035-M16,One lot; detailed scope pending,260000.0,2,26,82,86,1.0,all_demo_regions,True,True
+OFF-EQ035-SU017,SU017,EQ035,lot,DemoLine-4,EQ035-M17,One lot; detailed scope pending,287500.0,2,33,87,93,1.4,all_demo_regions,True,True
+OFF-EQ035-SU018,SU018,EQ035,lot,DemoLine-5,EQ035-M18,One lot; detailed scope pending,232500.0,2,12,92,80,1.8,all_demo_regions,True,True
+OFF-EQ035-SU019,SU019,EQ035,lot,DemoLine-6,EQ035-M19,One lot; detailed scope pending,260000.0,3,19,97,87,2.2,all_demo_regions,True,True
+OFF-EQ036-SU008,SU008,EQ036,lot,DemoLine-2,EQ036-M08,One lot; deliverables pending,160200.0,2,29,95,91,2.2,all_demo_regions,True,True
+OFF-EQ036-SU009,SU009,EQ036,lot,DemoLine-3,EQ036-M09,One lot; deliverables pending,180000.0,3,8,75,98,2.6,all_demo_regions,True,True
+OFF-EQ036-SU010,SU010,EQ036,lot,DemoLine-4,EQ036-M10,One lot; deliverables pending,199800.0,2,15,80,85,3.0,all_demo_regions,True,True
+OFF-EQ036-SU011,SU011,EQ036,lot,DemoLine-5,EQ036-M11,One lot; deliverables pending,160200.0,2,22,85,92,3.4,all_demo_regions,True,True
+OFF-EQ036-SU012,SU012,EQ036,lot,DemoLine-6,EQ036-M12,One lot; deliverables pending,180000.0,2,29,90,99,3.8,all_demo_regions,True,True
+OFF-EQ036-SU013,SU013,EQ036,lot,DemoLine-7,EQ036-M13,One lot; deliverables pending,199800.0,2,8,95,86,4.2,all_demo_regions,True,True
+OFF-EQ036-SU014,SU014,EQ036,lot,DemoLine-1,EQ036-M14,One lot; deliverables pending,160200.0,3,15,75,93,4.6,all_demo_regions,True,True
+OFF-EQ036-SU015,SU015,EQ036,lot,DemoLine-2,EQ036-M15,One lot; deliverables pending,180000.0,2,22,80,80,1.0,all_demo_regions,True,True
+OFF-EQ036-SU016,SU016,EQ036,lot,DemoLine-3,EQ036-M16,One lot; deliverables pending,199800.0,2,29,85,87,1.4,all_demo_regions,True,True
+OFF-EQ036-SU017,SU017,EQ036,lot,DemoLine-4,EQ036-M17,One lot; deliverables pending,160200.0,2,8,90,94,1.8,all_demo_regions,True,True
+OFF-EQ036-SU018,SU018,EQ036,lot,DemoLine-5,EQ036-M18,One lot; deliverables pending,180000.0,2,15,95,81,2.2,all_demo_regions,True,True
+OFF-EQ036-SU019,SU019,EQ036,lot,DemoLine-6,EQ036-M19,One lot; deliverables pending,199800.0,3,22,75,88,2.6,all_demo_regions,True,True
+OFF-EQ037-SU013,SU013,EQ037,lot,DemoLine-7,EQ037-M13,One lot; itemized spares pending,177000.0,2,11,98,87,4.6,all_demo_regions,True,True
+OFF-EQ037-SU014,SU014,EQ037,lot,DemoLine-1,EQ037-M14,One lot; itemized spares pending,144000.0,3,18,78,94,1.0,all_demo_regions,True,True
+OFF-EQ037-SU015,SU015,EQ037,lot,DemoLine-2,EQ037-M15,One lot; itemized spares pending,160500.0,2,25,83,81,1.4,all_demo_regions,True,True
+OFF-EQ037-SU016,SU016,EQ037,lot,DemoLine-3,EQ037-M16,One lot; itemized spares pending,177000.0,2,32,88,88,1.8,all_demo_regions,True,True
+OFF-EQ037-SU017,SU017,EQ037,lot,DemoLine-4,EQ037-M17,One lot; itemized spares pending,144000.0,2,11,93,95,2.2,all_demo_regions,True,True
+OFF-EQ037-SU018,SU018,EQ037,lot,DemoLine-5,EQ037-M18,One lot; itemized spares pending,160500.0,2,18,98,82,2.6,all_demo_regions,True,True
+OFF-EQ037-SU019,SU019,EQ037,lot,DemoLine-6,EQ037-M19,One lot; itemized spares pending,177000.0,3,25,78,89,3.0,all_demo_regions,True,True
+OFF-EQ037-SU020,SU020,EQ037,lot,DemoLine-7,EQ037-M20,One lot; itemized spares pending,144000.0,2,32,83,96,3.4,all_demo_regions,True,True
+OFF-EQ037-SU021,SU021,EQ037,lot,DemoLine-1,EQ037-M21,One lot; itemized spares pending,160500.0,2,11,88,83,3.8,all_demo_regions,True,True
+OFF-EQ037-SU022,SU022,EQ037,lot,DemoLine-2,EQ037-M22,One lot; itemized spares pending,177000.0,2,18,93,90,4.2,all_demo_regions,True,True
+OFF-EQ037-SU023,SU023,EQ037,lot,DemoLine-3,EQ037-M23,One lot; itemized spares pending,144000.0,2,25,98,97,4.6,all_demo_regions,True,True
+OFF-EQ037-SU024,SU024,EQ037,lot,DemoLine-4,EQ037-M24,One lot; itemized spares pending,160500.0,3,32,78,84,1.0,all_demo_regions,True,True
+OFF-EQ038-SU013,SU013,EQ038,set,DemoLine-7,EQ038-M13,Illustrative site security kit,69000.0,77,14,76,88,1.0,all_demo_regions,True,True
+OFF-EQ038-SU014,SU014,EQ038,set,DemoLine-1,EQ038-M14,Illustrative site security kit,77250.0,86,21,81,95,1.4,all_demo_regions,True,True
+OFF-EQ038-SU015,SU015,EQ038,set,DemoLine-2,EQ038-M15,Illustrative site security kit,85500.0,47,28,86,82,1.8,all_demo_regions,True,True
+OFF-EQ038-SU016,SU016,EQ038,set,DemoLine-3,EQ038-M16,Illustrative site security kit,69000.0,57,35,91,89,2.2,all_demo_regions,True,True
+OFF-EQ038-SU017,SU017,EQ038,set,DemoLine-4,EQ038-M17,Illustrative site security kit,77250.0,67,14,96,96,2.6,all_demo_regions,True,True
+OFF-EQ038-SU018,SU018,EQ038,set,DemoLine-5,EQ038-M18,Illustrative site security kit,85500.0,77,21,76,83,3.0,all_demo_regions,True,True
+OFF-EQ038-SU019,SU019,EQ038,set,DemoLine-6,EQ038-M19,Illustrative site security kit,69000.0,86,28,81,90,3.4,all_demo_regions,True,True
+OFF-EQ038-SU020,SU020,EQ038,set,DemoLine-7,EQ038-M20,Illustrative site security kit,77250.0,47,35,86,97,3.8,all_demo_regions,True,True
+OFF-EQ038-SU021,SU021,EQ038,set,DemoLine-1,EQ038-M21,Illustrative site security kit,85500.0,57,14,91,84,4.2,all_demo_regions,True,True
+OFF-EQ038-SU022,SU022,EQ038,set,DemoLine-2,EQ038-M22,Illustrative site security kit,69000.0,67,21,96,91,4.6,all_demo_regions,True,True
+OFF-EQ038-SU023,SU023,EQ038,set,DemoLine-3,EQ038-M23,Illustrative site security kit,77250.0,77,28,76,98,1.0,all_demo_regions,True,True
+OFF-EQ038-SU024,SU024,EQ038,set,DemoLine-4,EQ038-M24,Illustrative site security kit,85500.0,86,35,81,85,1.4,all_demo_regions,True,True
+OFF-EQ039-SU013,SU013,EQ039,m,DemoLine-7,EQ039-M13,Communication topology pending,84.15,24375,17,79,89,1.4,all_demo_regions,True,True
+OFF-EQ039-SU014,SU014,EQ039,m,DemoLine-1,EQ039-M14,Communication topology pending,93.5,27501,24,84,96,1.8,all_demo_regions,True,True
+OFF-EQ039-SU015,SU015,EQ039,m,DemoLine-2,EQ039-M15,Communication topology pending,74.8,15000,31,89,83,2.2,all_demo_regions,True,True
+OFF-EQ039-SU016,SU016,EQ039,m,DemoLine-3,EQ039-M16,Communication topology pending,84.15,18125,10,94,90,2.6,all_demo_regions,True,True
+OFF-EQ039-SU017,SU017,EQ039,m,DemoLine-4,EQ039-M17,Communication topology pending,93.5,21250,17,99,97,3.0,all_demo_regions,True,True
+OFF-EQ039-SU018,SU018,EQ039,m,DemoLine-5,EQ039-M18,Communication topology pending,74.8,24375,24,79,84,3.4,all_demo_regions,True,True
+OFF-EQ039-SU019,SU019,EQ039,m,DemoLine-6,EQ039-M19,Communication topology pending,84.15,27501,31,84,91,3.8,all_demo_regions,True,True
+OFF-EQ039-SU020,SU020,EQ039,m,DemoLine-7,EQ039-M20,Communication topology pending,93.5,15000,10,89,98,4.2,all_demo_regions,True,True
+OFF-EQ039-SU021,SU021,EQ039,m,DemoLine-1,EQ039-M21,Communication topology pending,74.8,18125,17,94,85,4.6,all_demo_regions,True,True
+OFF-EQ039-SU022,SU022,EQ039,m,DemoLine-2,EQ039-M22,Communication topology pending,84.15,21250,24,99,92,1.0,all_demo_regions,True,True
+OFF-EQ039-SU023,SU023,EQ039,m,DemoLine-3,EQ039-M23,Communication topology pending,93.5,24375,31,79,99,1.4,all_demo_regions,True,True
+OFF-EQ039-SU024,SU024,EQ039,m,DemoLine-4,EQ039-M24,Communication topology pending,74.8,27501,10,84,86,1.8,all_demo_regions,True,True
+OFF-EQ040-SU018,SU018,EQ040,set,DemoLine-5,EQ040-M18,Optional; water availability pending,85500.0,26,27,82,85,3.8,all_demo_regions,True,True
+OFF-EQ040-SU019,SU019,EQ040,set,DemoLine-6,EQ040-M19,Optional; water availability pending,95400.0,29,34,87,92,4.2,all_demo_regions,True,True
+OFF-EQ040-SU020,SU020,EQ040,set,DemoLine-7,EQ040-M20,Optional; water availability pending,105300.0,16,13,92,99,4.6,all_demo_regions,True,True
+OFF-EQ040-SU021,SU021,EQ040,set,DemoLine-1,EQ040-M21,Optional; water availability pending,85500.0,19,20,97,86,1.0,all_demo_regions,True,True
+OFF-EQ040-SU022,SU022,EQ040,set,DemoLine-2,EQ040-M22,Optional; water availability pending,95400.0,23,27,77,93,1.4,all_demo_regions,True,True
+OFF-EQ040-SU023,SU023,EQ040,set,DemoLine-3,EQ040-M23,Optional; water availability pending,105300.0,26,34,82,80,1.8,all_demo_regions,True,True
+OFF-EQ040-SU024,SU024,EQ040,set,DemoLine-4,EQ040-M24,Optional; water availability pending,85500.0,29,13,87,87,2.2,all_demo_regions,True,True
+OFF-EQ040-SU025,SU025,EQ040,set,DemoLine-5,EQ040-M25,Optional; water availability pending,95400.0,16,20,92,94,2.6,all_demo_regions,True,True
+OFF-EQ040-SU026,SU026,EQ040,set,DemoLine-6,EQ040-M26,Optional; water availability pending,105300.0,19,27,97,81,3.0,all_demo_regions,True,True
+OFF-EQ040-SU027,SU027,EQ040,set,DemoLine-7,EQ040-M27,Optional; water availability pending,85500.0,23,34,77,88,3.4,all_demo_regions,True,True
+OFF-EQ040-SU028,SU028,EQ040,set,DemoLine-1,EQ040-M28,Optional; water availability pending,95400.0,26,13,82,95,3.8,all_demo_regions,True,True
+OFF-EQ040-SU029,SU029,EQ040,set,DemoLine-2,EQ040-M29,Optional; water availability pending,105300.0,29,20,87,82,4.2,all_demo_regions,True,True
+OFF-EQ041-SU018,SU018,EQ041,set,DemoLine-5,EQ041-M18,Electrical safety signage; design pending,9690.0,195,30,85,86,4.2,all_demo_regions,True,True
+OFF-EQ041-SU019,SU019,EQ041,set,DemoLine-6,EQ041-M19,Electrical safety signage; design pending,10735.0,221,9,90,93,4.6,all_demo_regions,True,True
+OFF-EQ041-SU020,SU020,EQ041,set,DemoLine-7,EQ041-M20,Electrical safety signage; design pending,8645.0,120,16,95,80,1.0,all_demo_regions,True,True
+OFF-EQ041-SU021,SU021,EQ041,set,DemoLine-1,EQ041-M21,Electrical safety signage; design pending,9690.0,145,23,75,87,1.4,all_demo_regions,True,True
+OFF-EQ041-SU022,SU022,EQ041,set,DemoLine-2,EQ041-M22,Electrical safety signage; design pending,10735.0,170,30,80,94,1.8,all_demo_regions,True,True
+OFF-EQ041-SU023,SU023,EQ041,set,DemoLine-3,EQ041-M23,Electrical safety signage; design pending,8645.0,195,9,85,81,2.2,all_demo_regions,True,True
+OFF-EQ041-SU024,SU024,EQ041,set,DemoLine-4,EQ041-M24,Electrical safety signage; design pending,9690.0,221,16,90,88,2.6,all_demo_regions,True,True
+OFF-EQ041-SU025,SU025,EQ041,set,DemoLine-5,EQ041-M25,Electrical safety signage; design pending,10735.0,120,23,95,95,3.0,all_demo_regions,True,True
+OFF-EQ041-SU026,SU026,EQ041,set,DemoLine-6,EQ041-M26,Electrical safety signage; design pending,8645.0,145,30,75,82,3.4,all_demo_regions,True,True
+OFF-EQ041-SU027,SU027,EQ041,set,DemoLine-7,EQ041-M27,Electrical safety signage; design pending,9690.0,170,9,80,89,3.8,all_demo_regions,True,True
+OFF-EQ041-SU028,SU028,EQ041,set,DemoLine-1,EQ041-M28,Electrical safety signage; design pending,10735.0,195,16,85,96,4.2,all_demo_regions,True,True
+OFF-EQ041-SU029,SU029,EQ041,set,DemoLine-2,EQ041-M29,Electrical safety signage; design pending,8645.0,221,23,90,83,4.6,all_demo_regions,True,True
+OFF-EQ042-SU018,SU018,EQ042,lot,DemoLine-5,EQ042-M18,Optional; avoid duplicate works costs,381500.0,2,33,88,87,4.6,all_demo_regions,True,True
+OFF-EQ042-SU019,SU019,EQ042,lot,DemoLine-6,EQ042-M19,Optional; avoid duplicate works costs,304500.0,3,12,93,94,1.0,all_demo_regions,True,True
+OFF-EQ042-SU020,SU020,EQ042,lot,DemoLine-7,EQ042-M20,Optional; avoid duplicate works costs,343000.0,2,19,98,81,1.4,all_demo_regions,True,True
+OFF-EQ042-SU021,SU021,EQ042,lot,DemoLine-1,EQ042-M21,Optional; avoid duplicate works costs,381500.0,2,26,78,88,1.8,all_demo_regions,True,True
+OFF-EQ042-SU022,SU022,EQ042,lot,DemoLine-2,EQ042-M22,Optional; avoid duplicate works costs,304500.0,2,33,83,95,2.2,all_demo_regions,True,True
+OFF-EQ042-SU023,SU023,EQ042,lot,DemoLine-3,EQ042-M23,Optional; avoid duplicate works costs,343000.0,2,12,88,82,2.6,all_demo_regions,True,True
+OFF-EQ042-SU024,SU024,EQ042,lot,DemoLine-4,EQ042-M24,Optional; avoid duplicate works costs,381500.0,3,19,93,89,3.0,all_demo_regions,True,True
+OFF-EQ042-SU025,SU025,EQ042,lot,DemoLine-5,EQ042-M25,Optional; avoid duplicate works costs,304500.0,2,26,98,96,3.4,all_demo_regions,True,True
+OFF-EQ042-SU026,SU026,EQ042,lot,DemoLine-6,EQ042-M26,Optional; avoid duplicate works costs,343000.0,2,33,78,83,3.8,all_demo_regions,True,True
+OFF-EQ042-SU027,SU027,EQ042,lot,DemoLine-7,EQ042-M27,Optional; avoid duplicate works costs,381500.0,2,12,83,90,4.2,all_demo_regions,True,True
+OFF-EQ042-SU028,SU028,EQ042,lot,DemoLine-1,EQ042-M28,Optional; avoid duplicate works costs,304500.0,2,19,88,97,4.6,all_demo_regions,True,True
+OFF-EQ042-SU029,SU029,EQ042,lot,DemoLine-2,EQ042-M29,Optional; avoid duplicate works costs,343000.0,3,26,93,84,1.0,all_demo_regions,True,True

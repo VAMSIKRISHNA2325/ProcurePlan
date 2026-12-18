@@ -1,6 +1,7 @@
 .git
 .venv
 .runtime
+ProcurePlan_Solar_Codex_Pack
 .env
 **/node_modules
 **/.next

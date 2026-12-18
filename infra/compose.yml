@@ -6,7 +6,7 @@ services:
       POSTGRES_DB: procureplan_dev
       POSTGRES_USER: procureplan
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env using bootstrap}
-    ports: ["127.0.0.1:55432:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55432}:5432"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U procureplan -d procureplan_dev"]
@@ -20,6 +20,9 @@ services:
       APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3140}
       UPLOAD_DIR: /private/evidence
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      V2_WORKS_MAX_PCT: ${V2_WORKS_MAX_PCT:-100}
+      V2_FEE_MAX_PCT: ${V2_FEE_MAX_PCT:-100}
+      V2_CONTINGENCY_MAX_PCT: ${V2_CONTINGENCY_MAX_PCT:-100}
     command: ["alembic", "-c", "apps/api/alembic.ini", "upgrade", "head"]
     depends_on: {postgres: {condition: service_healthy}}
   api:

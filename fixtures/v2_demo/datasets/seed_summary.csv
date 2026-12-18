@@ -1,0 +1,15 @@
+metric,value,notes
+Customer accounts,10,Local demo only
+Contractor accounts,25,Verified fictional companies
+Supplier accounts,48,Verified fictional companies
+Observer accounts,1,Directory only; no procurement access
+Total credentials,84,example.test reserved domain
+Ground-mounted categories,5,Proposed configurable demo archetypes
+Equipment SKUs,42,All supported catalog variants
+Supplier catalog offers,504,12 distinct suppliers per SKU
+Category BOM rules,172,Default and optional lines
+Sample project briefs,10,Not auto-created in fresh demo by default
+Minimum suppliers per SKU,12,All unique within SKU
+Minimum eligible contractors per sample,15,Before ranking
+Minimum eligible suppliers per sample BOM item,12,Before ranking
+Sample BOM rows,329,Expected generator results

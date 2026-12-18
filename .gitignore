@@ -1,5 +1,17 @@
 .venv/
-.runtime/
+.runtime/*
+# Owner-authorized simulated demo credentials; other runtime artifacts stay local.
+!.runtime/demo-credentials.json
+!.runtime/v2-import-test-credentials.json
+!.runtime/procureplan-pdfux-*-credentials.json
+!.runtime/v2-coverage/
+.runtime/v2-coverage/**
+!.runtime/v2-coverage/*/
+!.runtime/v2-coverage/*/demo-credentials.json
+ProcurePlan_Solar_Codex_Pack/
+# Private reference copies supplied with the V2 package.
+/CHATGPT_PROJECT_CONTEXT.md
+/PROJECT_TECHNICAL_HANDOVER.md
 node_modules/
 .next/
 __pycache__/
@@ -8,6 +20,8 @@ __pycache__/
 *.pyc
 *.tsbuildinfo
 .env
+.env.*
+*.env
 .claude/settings.local.json
 test-results/
 playwright-report/

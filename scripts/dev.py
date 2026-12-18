@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import subprocess
 import sys
@@ -41,17 +42,63 @@ def disposable(url, acknowledged):
     return name
 
 
-def bootstrap():
+def ensure_environment():
+    """Create per-laptop configuration without replacing existing local secrets."""
     env = ROOT / ".env"
     if not env.exists():
+        web_port = int(os.environ.get("WEB_PORT", "3140"))
+        postgres_port = int(os.environ.get("POSTGRES_PORT", "55432"))
+        if not all(1 <= port <= 65535 for port in (web_port, postgres_port)):
+            raise ValueError("WEB_PORT and POSTGRES_PORT must be valid TCP ports")
+        origin = os.environ.get("APP_ORIGIN", f"http://localhost:{web_port}")
+        parsed = urlsplit(origin)
+        if (parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1"}
+                or parsed.port != web_port or parsed.username or parsed.password
+                or parsed.path not in {"", "/"} or parsed.query or parsed.fragment):
+            raise ValueError("Local startup requires APP_ORIGIN=http://localhost:WEB_PORT (or 127.0.0.1)")
         secret = secrets.token_urlsafe(36)
         env.write_text(
-            f"POSTGRES_PASSWORD={secret}\nDATABASE_URL=postgresql+psycopg://procureplan:{secret}@127.0.0.1:55432/procureplan_dev\nAPP_ORIGIN=http://localhost:3140\nWEB_PORT=3140\nENVIRONMENT=development\nUPLOAD_DIR=.runtime/uploads\n",
+            f"POSTGRES_PASSWORD={secret}\nPOSTGRES_PORT={postgres_port}\n"
+            f"DATABASE_URL=postgresql+psycopg://procureplan:{secret}@127.0.0.1:{postgres_port}/procureplan_dev\n"
+            f"APP_ORIGIN={origin.rstrip('/')}\nWEB_PORT={web_port}\nENVIRONMENT=development\nUPLOAD_DIR=.runtime/uploads\n",
             encoding="utf-8",
         )
+    return env
+
+
+def bootstrap():
+    ensure_environment()
     run(["uv", "sync", "--locked"])
     run(["npm.cmd" if os.name == "nt" else "npm", "ci", "--no-fund", "--no-audit"], cwd=ROOT / "apps/web")
     print("Dependencies installed. Private configuration is .env")
+
+
+def start():
+    """Start a complete V2 demo using only host Python's standard library and Docker."""
+    ensure_environment()
+    private_environment()
+    if os.environ.get("ENVIRONMENT") == "production":
+        raise ValueError("Demo startup is unavailable in production")
+    run(COMPOSE + ["up", "-d", "--build", "--wait", "--wait-timeout", "180"])
+    api = COMPOSE + ["exec", "-T", "api", "python"]
+    run(api + ["scripts/import_v2_demo.py", "--import", "--credentials-out", "/app/.runtime/start-credentials.json"])
+    run(api + ["scripts/update_v2_punjab_demo.py", "--apply"])
+    result = run(COMPOSE + ["exec", "-T", "api", "cat", "/app/.runtime/start-credentials.json"],
+                 capture_output=True, text=True, encoding="utf-8")
+    credentials = json.loads(result.stdout)
+    accounts = credentials.get("v2", {}).get("accounts", [])
+    if (len(accounts) != 84 or {row.get("role") for row in accounts} !=
+            {"customer", "contractor", "supplier", "observer"}):
+        raise ValueError("Startup did not return the complete simulated V2 account roster")
+    destination = ROOT / ".runtime" / "local-credentials.json"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(credentials, indent=2), encoding="utf-8")
+    os.replace(temporary, destination)
+    origin = os.environ.get("APP_ORIGIN", "http://localhost:3140")
+    smoke(origin)
+    print(f"Platform ready: {origin.rstrip('/')}/login")
+    print("V2 demo logins: .runtime/local-credentials.json (v2.accounts)")
 
 
 def doctor():
@@ -70,7 +117,7 @@ def doctor():
 
 
 def smoke(origin):
-    for path in ["/api/v1/health", "/api/v1/ready", "/"]:
+    for path in ["/api/v1/health", "/api/v1/ready", "/", "/login"]:
         with urllib.request.urlopen(origin.rstrip("/") + path, timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError(f"Smoke failed: {path}")
@@ -181,10 +228,12 @@ def main(argv=None):
         choices=[
             "doctor",
             "bootstrap",
+            "start",
             "up",
             "down",
             "migrate",
             "seed-demo",
+            "seed-v2",
             "seed-completed",
             "test",
             "acceptance",
@@ -201,6 +250,10 @@ def main(argv=None):
     parser.add_argument("--path")
     parser.add_argument("--origin", default="http://localhost:3140")
     parser.add_argument("--email")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--pack")
+    parser.add_argument("--credentials-out")
+    parser.add_argument("--database-name")
     args = parser.parse_args(argv)
     os.chdir(ROOT)
     private_environment()
@@ -209,6 +262,8 @@ def main(argv=None):
             return int(doctor())
         case "bootstrap":
             bootstrap()
+        case "start":
+            start()
         case "up":
             run(COMPOSE + ["up", "-d", "--build"])
         case "down":
@@ -217,6 +272,21 @@ def main(argv=None):
             run([PYTHON, "-m", "alembic", "-c", "apps/api/alembic.ini", "upgrade", "head"])
         case "seed-demo":
             run([PYTHON, "scripts/seed.py"])
+        case "seed-v2":
+            command_args = [PYTHON, "scripts/import_v2_demo.py"]
+            if args.pack:
+                command_args += ["--pack", args.pack]
+            if args.credentials_out:
+                command_args += ["--credentials-out", args.credentials_out]
+            command_args += ["--dry-run" if args.dry_run else "--import"]
+            environment = os.environ.copy()
+            if args.database_name:
+                if not re.fullmatch(r"[a-z0-9_]{1,63}", args.database_name):
+                    raise ValueError("A test database name must use lowercase letters, digits or underscores")
+                target_url = environment["DATABASE_URL"].rsplit("/", 1)[0] + "/" + args.database_name
+                disposable(target_url, True)
+                environment["DATABASE_URL"] = target_url
+            run(command_args, env=environment)
         case "seed-completed":
             run([PYTHON, "scripts/seed_completed.py"])
         case "test":

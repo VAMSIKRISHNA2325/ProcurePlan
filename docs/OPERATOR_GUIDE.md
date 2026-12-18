@@ -4,6 +4,17 @@ This guide describes the current local academic application. Commands are run fr
 
 ## Install and start the Compose application
 
+For the portable V2 demo, clone branch `feat/procureplan-v2-marketplace`, start Docker
+Desktop and run `python scripts/dev.py start` with host Python 3.10+. That command uses
+only Python's standard library and Docker: it generates local configuration, builds
+the stack, migrates PostgreSQL, imports tracked `fixtures/v2_demo`, applies Punjab
+demo locations and writes `.runtime/local-credentials.json`. Host Node/npm/uv and the
+private original package are unnecessary for this route. It preserves existing data
+and configuration. GitHub's older default `main` is not the current V2 branch.
+
+The commands below install optional host development/test dependencies and the
+separate legacy V1 demo. For normal V2 use, follow the root README's single `start` command.
+
 Install Git, Docker with Compose v2, uv **0.11.26**, and Node **24.x** with npm. Python **3.13.14** is the application interpreter selected by `.python-version`; `uv sync` installs it when necessary. The command wrapper can be invoked with an existing Python 3.10+ interpreter. CI and the web image select Node **24.21.0**; the inspected Windows host used **24.13.1**. Exact libraries and container references are recorded in [BUILD_MANIFEST.json](BUILD_MANIFEST.json).
 
 ```text
@@ -34,6 +45,7 @@ python scripts/dev.py down
 | Variable | Local use |
 | --- | --- |
 | `POSTGRES_PASSWORD` | Generated Compose database credential. |
+| `POSTGRES_PORT` | Local PostgreSQL host port, default 55432; Compose keeps its internal port 5432. |
 | `DATABASE_URL` | Host SQLAlchemy URL; bootstrap selects `procureplan_dev` at port 55432. Compose uses its internal PostgreSQL hostname. |
 | `TEST_DATABASE_URL` | Optional separate disposable PostgreSQL target for tests; name must end in `_test` or `_disposable`. |
 | `APP_ORIGIN` | Exact browser origin; default `http://localhost:3140`. HTTPS enables secure session cookies. |

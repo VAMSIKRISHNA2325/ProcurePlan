@@ -1,0 +1,11 @@
+customer_id,org_id,display_name,home_region,simulated
+CU001,ORG-CU001,Rahul,Punjab,True
+CU002,ORG-CU002,Ian,Kerala,True
+CU003,ORG-CU003,Harmanpreet Kaur,Punjab,True
+CU004,ORG-CU004,Lalith,Telangana,True
+CU005,ORG-CU005,Krish,Gujarat,True
+CU006,ORG-CU006,Hanzil,Kerala,True
+CU007,ORG-CU007,Adith,Tamil Nadu,True
+CU008,ORG-CU008,Henan,Rajasthan,True
+CU009,ORG-CU009,Basil,Kerala,True
+CU010,ORG-CU010,Vamsi,Andhra Pradesh,True

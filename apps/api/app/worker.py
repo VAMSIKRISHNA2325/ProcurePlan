@@ -36,6 +36,14 @@ MAX_BACKOFF_SECONDS = 3600
 BATCH_SIZE = 50
 PROJECT_ZONE = ZoneInfo("Asia/Kolkata")
 TITLE_BY_EVENT = {
+    "v2.tender.invited": "Contractor RFQ available",
+    "v2.tender.changed": "Contractor RFQ baseline revised",
+    "v2.supplier.requested": "Grouped supplier request available",
+    "v2.supplier.responded": "Supplier response received",
+    "v2.bid.submitted": "Contractor bid received",
+    "v2.bid.message": "Bid clarification updated",
+    "v2.supplier.message": "Supplier negotiation updated",
+    "v2.contractor.selected": "Contractor selection recorded",
     "tender.invitation.reminder": "Tender invitation available",
     "rfq.invitation.reminder": "Supplier RFQ invitation available",
     "tender.deadline.due": "Tender response deadline approaching",

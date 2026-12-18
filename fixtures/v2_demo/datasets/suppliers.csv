@@ -1,0 +1,49 @@
+supplier_id,org_id,company_name,contact_name,verification_status,quality_score_100,on_time_pct,risk_score_1_to_5,simulated
+SU001,ORG-SU001,HelioParts (Demo),Aman Shah,verified,83,85,2.2,True
+SU002,ORG-SU002,SunHarbor Supply (Demo),Pooja Shah,verified,90,90,3.4,True
+SU003,ORG-SU003,VoltCraft (Demo),Ravi Shah,verified,97,95,1.0,True
+SU004,ORG-SU004,RayPeak Components (Demo),Nina Shah,verified,80,81,2.2,True
+SU005,ORG-SU005,TerraGrid Supply (Demo),Sahil Shah,verified,87,86,3.4,True
+SU006,ORG-SU006,BrightSpan (Demo),Leena Shah,verified,94,91,1.0,True
+SU007,ORG-SU007,NovaField (Demo),Ritu Shah,verified,77,96,2.2,True
+SU008,ORG-SU008,EcoBeam (Demo),Akhil Shah,verified,84,82,3.4,True
+SU009,ORG-SU009,SolAxis (Demo),Nisha Shah,verified,91,87,1.0,True
+SU010,ORG-SU010,ClearRay (Demo),Kunal Shah,verified,98,92,2.2,True
+SU011,ORG-SU011,SkyVolt (Demo),Maya Shah,verified,81,97,3.4,True
+SU012,ORG-SU012,Prism Supply (Demo),Rakesh Shah,verified,88,83,1.0,True
+SU013,ORG-SU013,GridNest (Demo),Aman Nair,verified,95,88,2.2,True
+SU014,ORG-SU014,Aurora Parts (Demo),Pooja Nair,verified,78,93,3.4,True
+SU015,ORG-SU015,GreenPulse (Demo),Ravi Nair,verified,85,98,1.0,True
+SU016,ORG-SU016,SunForge (Demo),Nina Nair,verified,92,84,2.2,True
+SU017,ORG-SU017,RidgeLine (Demo),Sahil Nair,verified,99,89,3.4,True
+SU018,ORG-SU018,Meadow Electric (Demo),Leena Nair,verified,82,94,1.0,True
+SU019,ORG-SU019,PeakVolt (Demo),Ritu Nair,verified,89,80,2.2,True
+SU020,ORG-SU020,Daystar Supply (Demo),Akhil Nair,verified,96,85,3.4,True
+SU021,ORG-SU021,BlueRay (Demo),Nisha Nair,verified,79,90,1.0,True
+SU022,ORG-SU022,Orion Parts (Demo),Kunal Nair,verified,86,95,2.2,True
+SU023,ORG-SU023,FieldWorks (Demo),Maya Nair,verified,93,81,3.4,True
+SU024,ORG-SU024,EverGrid (Demo),Rakesh Nair,verified,76,86,1.0,True
+SU025,ORG-SU025,Radiant Supply (Demo),Aman Rao,verified,83,91,2.2,True
+SU026,ORG-SU026,Horizon Components (Demo),Pooja Rao,verified,90,96,3.4,True
+SU027,ORG-SU027,Solis Trade (Demo),Ravi Rao,verified,97,82,1.0,True
+SU028,ORG-SU028,SunVale (Demo),Nina Rao,verified,80,87,2.2,True
+SU029,ORG-SU029,Atlas Electric (Demo),Sahil Rao,verified,87,92,3.4,True
+SU030,ORG-SU030,RayCore (Demo),Leena Rao,verified,94,97,1.0,True
+SU031,ORG-SU031,TerraLink (Demo),Ritu Rao,verified,77,83,2.2,True
+SU032,ORG-SU032,Verdant Parts (Demo),Akhil Rao,verified,84,88,3.4,True
+SU033,ORG-SU033,SunMatrix (Demo),Nisha Rao,verified,91,93,1.0,True
+SU034,ORG-SU034,Cobalt Grid (Demo),Kunal Rao,verified,98,98,2.2,True
+SU035,ORG-SU035,Zenith Parts (Demo),Maya Rao,verified,81,84,3.4,True
+SU036,ORG-SU036,NorthField (Demo),Rakesh Rao,verified,88,89,1.0,True
+SU037,ORG-SU037,SolarDock (Demo),Aman Singh,verified,95,94,2.2,True
+SU038,ORG-SU038,PowerLeaf (Demo),Pooja Singh,verified,78,80,3.4,True
+SU039,ORG-SU039,BeamWorks (Demo),Ravi Singh,verified,85,85,1.0,True
+SU040,ORG-SU040,VoltVista (Demo),Nina Singh,verified,92,90,2.2,True
+SU041,ORG-SU041,SunTrail Supply (Demo),Sahil Singh,verified,99,95,3.4,True
+SU042,ORG-SU042,PrimeField (Demo),Leena Singh,verified,82,81,1.0,True
+SU043,ORG-SU043,Cedar Electric (Demo),Ritu Singh,verified,89,86,2.2,True
+SU044,ORG-SU044,Aster Supply (Demo),Akhil Singh,verified,96,91,3.4,True
+SU045,ORG-SU045,GridBridge (Demo),Nisha Singh,verified,79,96,1.0,True
+SU046,ORG-SU046,SilverRay (Demo),Kunal Singh,verified,86,82,2.2,True
+SU047,ORG-SU047,AmberVolt (Demo),Maya Singh,verified,93,87,3.4,True
+SU048,ORG-SU048,Nexa Solar Supply (Demo),Rakesh Singh,verified,76,92,1.0,True

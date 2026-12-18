@@ -1,0 +1,26 @@
+contractor_id,org_id,company_name,contact_name,verification_status,capacity_mw,committed_mw,quality_score_100,on_time_pct,risk_score_1_to_5,base_cost_index,simulated
+CT001,ORG-CT001,Sunridge EPC (Demo),Aarav Mehta,verified,33,0.5,83,84,2.6,0.975,True
+CT002,ORG-CT002,HelioBridge Engineering (Demo),Ishaan Nair,verified,36,0.75,90,95,3.2,1.0,True
+CT003,ORG-CT003,SolVista Projects (Demo),Neha Sharma,verified,39,1.0,97,80,3.8,1.025,True
+CT004,ORG-CT004,TerraVolt EPC (Demo),Arjun Reddy,verified,42,0.25,81,91,4.4,1.05,True
+CT005,ORG-CT005,Aurora Field Systems (Demo),Priya Menon,verified,30,0.5,88,76,2.0,1.075,True
+CT006,ORG-CT006,GreenSpan Solar (Demo),Karan Singh,verified,33,0.75,95,87,2.6,1.1,True
+CT007,ORG-CT007,BrightGrid EPC (Demo),Meera Patel,verified,36,1.0,79,98,3.2,0.95,True
+CT008,ORG-CT008,Rayline Infrastructure (Demo),Dev Verma,verified,39,0.25,86,83,3.8,0.975,True
+CT009,ORG-CT009,Solis Earthworks (Demo),Ananya Rao,verified,42,0.5,93,94,4.4,1.0,True
+CT010,ORG-CT010,Zenith Solar Works (Demo),Rohan Joshi,verified,30,0.75,77,79,2.0,1.025,True
+CT011,ORG-CT011,Daybreak EPC (Demo),Nikhil Das,verified,33,1.0,84,90,2.6,1.05,True
+CT012,ORG-CT012,EcoAxis Engineering (Demo),Sneha Iyer,verified,36,0.25,91,75,3.2,1.075,True
+CT013,ORG-CT013,FieldSpark Solar (Demo),Aditi Bhat,verified,39,0.5,98,86,3.8,1.1,True
+CT014,ORG-CT014,GridHarbor Projects (Demo),Kabir Sethi,verified,42,0.75,82,97,4.4,0.95,True
+CT015,ORG-CT015,SolarMeadow EPC (Demo),Riya Shah,verified,30,1.0,89,82,2.0,0.975,True
+CT016,ORG-CT016,ClearSky Engineering (Demo),Manav Kapoor,verified,33,0.25,96,93,2.6,1.0,True
+CT017,ORG-CT017,NorthStar Solar Works (Demo),Diya Gupta,verified,36,0.5,80,78,3.2,1.025,True
+CT018,ORG-CT018,SunTrail EPC (Demo),Siddharth Pillai,verified,39,0.75,87,89,3.8,1.05,True
+CT019,ORG-CT019,AgriRay Infrastructure (Demo),Tanvi Kulkarni,verified,42,1.0,94,74,4.4,1.075,True
+CT020,ORG-CT020,PeakField Solar (Demo),Harish Kumar,verified,30,0.25,78,85,2.0,1.1,True
+CT021,ORG-CT021,Orion Renewable Works (Demo),Zoya Khan,verified,33,0.5,85,96,2.6,0.95,True
+CT022,ORG-CT022,BlueHorizon EPC (Demo),Varun Prasad,verified,36,0.75,92,81,3.2,0.975,True
+CT023,ORG-CT023,Atlas Sun Engineering (Demo),Kavya Suresh,verified,39,1.0,76,92,3.8,1.0,True
+CT024,ORG-CT024,Verdant Grid Projects (Demo),Aditya Bose,verified,42,0.25,83,77,4.4,1.025,True
+CT025,ORG-CT025,Prism Solar Systems (Demo),Naveen Thomas,verified,30,0.5,90,88,2.0,1.05,True

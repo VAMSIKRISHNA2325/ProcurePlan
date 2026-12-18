@@ -13,6 +13,7 @@ const intros = {
   contractor: { title: 'Contractor workspace', text: 'Build the engineering baseline and keep procurement moving with the schedule.', badge: 'Engineering & procurement' },
   supplier: { title: 'Supplier workspace', text: 'Respond to assigned RFQs and maintain the commitments entrusted to your organization.', badge: 'Supply partner' },
   admin: { title: 'Reviewer workspace', text: 'Verify organizations, review engineering, and inspect the evidence behind decisions.', badge: 'Administration & review' },
+  observer: { title: 'Directory', text: 'Browse simulated organizations.', badge: 'Observer' },
 };
 const customerSteps: Record<string, string> = {
   DRAFT: 'Prepare your brief',
@@ -34,15 +35,16 @@ const customerSteps: Record<string, string> = {
 };
 function Dashboard() {
   const { identity } = useAuth(); const role = identity?.active_membership?.role || 'customer';
-  const projects = useRecords('/projects', identity?.active_membership?.id); const inbox = useRecords('/notifications', identity?.active_membership?.id);
+  const projects = useRecords(role === 'observer' ? null : '/projects', identity?.active_membership?.id); const inbox = useRecords(role === 'observer' ? null : '/notifications', identity?.active_membership?.id);
   const [text, setText] = useState('');
   const rows = projects.rows.filter(p => `${p.name} ${p.location} ${p.status}`.toLowerCase().includes(text.toLowerCase()));
   const attention = projects.rows.filter(p => /REVIEW|APPROVAL|EVALUATION|RECOMMENDED/.test(p.status)); const unread = inbox.rows.filter(n => !n.read_at);
   const intro = intros[role];
+  if (role === 'observer') return <><div className="page-heading"><h1>Directory access</h1></div><p><Link className="button primary" href="/marketplace">Open directory</Link></p></>;
   if (role === 'customer') return <>
     <div className="page-heading">
       <div><h1>Your projects</h1><p>Open a project to see its current step and what to do next.</p></div>
-      <Link className="button primary" href="/projects/new">New solar project</Link>
+      <Link className="button primary" href="/marketplace/new">New solar project</Link>
     </div>
     <Section title="Project register" className="project-register customer-project-register" actions={
       <input className="search" type="search" aria-label="Search projects" placeholder="Search projects…" value={text} onChange={e => setText(e.target.value)} />

@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import UUID, uuid4
+from typing import Literal
 import hashlib
 import secrets
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
@@ -22,6 +23,7 @@ from app.core.security import (
     require_role,
     reviewer,
     token_hash,
+    v2_project_access,
 )
 from app.models import (
     Audit,
@@ -52,6 +54,7 @@ router = APIRouter(prefix="/api/v1")
 class Login(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=1, max_length=256)
+    intended_role: Literal["customer", "contractor", "supplier", "observer", "admin"] | None = None
 
 
 class PasswordReset(BaseModel):
@@ -149,7 +152,8 @@ def login(body: Login, request: Request, response: Response, db=Depends(get_db))
         valid = password_hasher.verify(user.password_hash if user else DUMMY_HASH, body.password)
     except VerificationError:
         pass
-    db.add(AuthAttempt(identity_hash=identity, succeeded=bool(valid and user and user.active)))
+    attempt = AuthAttempt(identity_hash=identity, succeeded=bool(valid and user and user.active))
+    db.add(attempt)
     if not valid or not user or not user.active:
         db.commit()
         raise HTTPException(401, "Email or password is incorrect")
@@ -157,6 +161,11 @@ def login(body: Login, request: Request, response: Response, db=Depends(get_db))
     if not memberships:
         db.commit()
         raise HTTPException(403, "No assigned workspace")
+    requested = [member for member in memberships if member.role == body.intended_role]
+    if body.intended_role is not None and not requested:
+        attempt.succeeded = False
+        db.commit()
+        raise HTTPException(403, "Unable to sign in to this workspace. Check your selection and account details")
     old = request.cookies.get("pp_session")
     if old:
         previous = db.scalar(select(Session).where(Session.token_hash == token_hash(old)))
@@ -165,7 +174,8 @@ def login(body: Login, request: Request, response: Response, db=Depends(get_db))
     raw, csrf = secrets.token_urlsafe(48), secrets.token_urlsafe(32)
     session = Session(
         user_id=user.id,
-        membership_id=memberships[0].id if len(memberships) == 1 else None,
+        membership_id=(requested[0].id if body.intended_role is not None
+                       else memberships[0].id if len(memberships) == 1 else None),
         token_hash=token_hash(raw),
         csrf_hash=token_hash(csrf),
         expires_at=datetime.now(timezone.utc) + timedelta(hours=settings.session_hours),
@@ -656,6 +666,12 @@ def notifications(
         if project_ids
         else {}
     )
+    for project_id in project_ids - set(readable):
+        try:
+            related = v2_project_access(db, actor, project_id)
+            readable[project_id] = related.name
+        except HTTPException:
+            pass
     return {
         "notifications": [
             {**serialize(n), "event": events.get(n.outbox_id), "project_name": readable.get(n.project_id)} for n in rows

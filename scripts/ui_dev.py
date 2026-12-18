@@ -246,7 +246,8 @@ def shot(args):
             for width in [int(w) for w in args.widths.split(",")]:
                 context = browser.new_context(viewport={"width": width, "height": args.height})
                 page = context.new_page()
-                page.goto(f"{ORIGIN}/login", wait_until="networkidle")
+                role = "reviewer" if person["role"] == "admin" else person["role"]
+                page.goto(f"{ORIGIN}/login?role={role}&next=%2Fworkspace", wait_until="networkidle")
                 page.get_by_label("Work email", exact=True).fill(person["email"])
                 page.get_by_label("Password").fill(credentials["password"])
                 page.get_by_role("button", name="Sign in", exact=True).click()

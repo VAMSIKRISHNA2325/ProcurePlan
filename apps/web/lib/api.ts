@@ -1,7 +1,7 @@
 import { parseApiError, type ParsedError } from './errors';
 
 export type Entity = Record<string, any>;
-export type Role = 'customer' | 'contractor' | 'supplier' | 'admin';
+export type Role = 'customer' | 'contractor' | 'supplier' | 'admin' | 'observer';
 export interface Membership { id: string; role: Role; org_id: string; org_name: string }
 export interface Identity { user: { id: string; name: string; email: string }; memberships: Membership[]; active_membership: Membership | null; csrf_token: string }
 export interface Project extends Entity { id: string; name: string; status: string; revision: number; budget: string; capacity_dc: string; capacity_ac: string; simulated: boolean }

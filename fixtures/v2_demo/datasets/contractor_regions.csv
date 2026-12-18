@@ -1,0 +1,176 @@
+contractor_id,region,serviceable,coverage_type,simulated
+CT001,Andhra Pradesh,True,serviceable,True
+CT001,Gujarat,True,serviceable,True
+CT001,Kerala,True,serviceable,True
+CT001,Punjab,True,primary,True
+CT001,Rajasthan,True,serviceable,True
+CT001,Tamil Nadu,True,serviceable,True
+CT001,Telangana,True,serviceable,True
+CT002,Andhra Pradesh,True,serviceable,True
+CT002,Gujarat,True,serviceable,True
+CT002,Kerala,True,primary,True
+CT002,Punjab,True,serviceable,True
+CT002,Rajasthan,True,serviceable,True
+CT002,Tamil Nadu,True,serviceable,True
+CT002,Telangana,True,primary,True
+CT003,Andhra Pradesh,True,serviceable,True
+CT003,Gujarat,True,primary,True
+CT003,Kerala,True,serviceable,True
+CT003,Punjab,True,serviceable,True
+CT003,Rajasthan,True,serviceable,True
+CT003,Tamil Nadu,True,primary,True
+CT003,Telangana,True,serviceable,True
+CT004,Andhra Pradesh,True,primary,True
+CT004,Gujarat,True,serviceable,True
+CT004,Kerala,True,serviceable,True
+CT004,Punjab,True,serviceable,True
+CT004,Rajasthan,True,primary,True
+CT004,Tamil Nadu,True,serviceable,True
+CT004,Telangana,True,serviceable,True
+CT005,Andhra Pradesh,True,serviceable,True
+CT005,Gujarat,True,serviceable,True
+CT005,Kerala,True,serviceable,True
+CT005,Punjab,True,primary,True
+CT005,Rajasthan,True,serviceable,True
+CT005,Tamil Nadu,True,serviceable,True
+CT005,Telangana,True,serviceable,True
+CT006,Andhra Pradesh,True,serviceable,True
+CT006,Gujarat,True,serviceable,True
+CT006,Kerala,True,primary,True
+CT006,Punjab,True,serviceable,True
+CT006,Rajasthan,True,serviceable,True
+CT006,Tamil Nadu,True,serviceable,True
+CT006,Telangana,True,primary,True
+CT007,Andhra Pradesh,True,serviceable,True
+CT007,Gujarat,True,primary,True
+CT007,Kerala,True,serviceable,True
+CT007,Punjab,True,serviceable,True
+CT007,Rajasthan,True,serviceable,True
+CT007,Tamil Nadu,True,primary,True
+CT007,Telangana,True,serviceable,True
+CT008,Andhra Pradesh,True,primary,True
+CT008,Gujarat,True,serviceable,True
+CT008,Kerala,True,serviceable,True
+CT008,Punjab,True,serviceable,True
+CT008,Rajasthan,True,primary,True
+CT008,Tamil Nadu,True,serviceable,True
+CT008,Telangana,True,serviceable,True
+CT009,Andhra Pradesh,True,serviceable,True
+CT009,Gujarat,True,serviceable,True
+CT009,Kerala,True,serviceable,True
+CT009,Punjab,True,primary,True
+CT009,Rajasthan,True,serviceable,True
+CT009,Tamil Nadu,True,serviceable,True
+CT009,Telangana,True,serviceable,True
+CT010,Andhra Pradesh,True,serviceable,True
+CT010,Gujarat,True,serviceable,True
+CT010,Kerala,True,primary,True
+CT010,Punjab,True,serviceable,True
+CT010,Rajasthan,True,serviceable,True
+CT010,Tamil Nadu,True,serviceable,True
+CT010,Telangana,True,primary,True
+CT011,Andhra Pradesh,True,serviceable,True
+CT011,Gujarat,True,primary,True
+CT011,Kerala,True,serviceable,True
+CT011,Punjab,True,serviceable,True
+CT011,Rajasthan,True,serviceable,True
+CT011,Tamil Nadu,True,primary,True
+CT011,Telangana,True,serviceable,True
+CT012,Andhra Pradesh,True,primary,True
+CT012,Gujarat,True,serviceable,True
+CT012,Kerala,True,serviceable,True
+CT012,Punjab,True,serviceable,True
+CT012,Rajasthan,True,primary,True
+CT012,Tamil Nadu,True,serviceable,True
+CT012,Telangana,True,serviceable,True
+CT013,Andhra Pradesh,True,serviceable,True
+CT013,Gujarat,True,serviceable,True
+CT013,Kerala,True,serviceable,True
+CT013,Punjab,True,primary,True
+CT013,Rajasthan,True,serviceable,True
+CT013,Tamil Nadu,True,serviceable,True
+CT013,Telangana,True,serviceable,True
+CT014,Andhra Pradesh,True,serviceable,True
+CT014,Gujarat,True,serviceable,True
+CT014,Kerala,True,primary,True
+CT014,Punjab,True,serviceable,True
+CT014,Rajasthan,True,serviceable,True
+CT014,Tamil Nadu,True,serviceable,True
+CT014,Telangana,True,primary,True
+CT015,Andhra Pradesh,True,serviceable,True
+CT015,Gujarat,True,primary,True
+CT015,Kerala,True,serviceable,True
+CT015,Punjab,True,serviceable,True
+CT015,Rajasthan,True,serviceable,True
+CT015,Tamil Nadu,True,primary,True
+CT015,Telangana,True,serviceable,True
+CT016,Andhra Pradesh,True,primary,True
+CT016,Gujarat,True,serviceable,True
+CT016,Kerala,True,serviceable,True
+CT016,Punjab,True,serviceable,True
+CT016,Rajasthan,True,primary,True
+CT016,Tamil Nadu,True,serviceable,True
+CT016,Telangana,True,serviceable,True
+CT017,Andhra Pradesh,True,serviceable,True
+CT017,Gujarat,True,serviceable,True
+CT017,Kerala,True,serviceable,True
+CT017,Punjab,True,primary,True
+CT017,Rajasthan,True,serviceable,True
+CT017,Tamil Nadu,True,serviceable,True
+CT017,Telangana,True,serviceable,True
+CT018,Andhra Pradesh,True,serviceable,True
+CT018,Gujarat,True,serviceable,True
+CT018,Kerala,True,primary,True
+CT018,Punjab,True,serviceable,True
+CT018,Rajasthan,True,serviceable,True
+CT018,Tamil Nadu,True,serviceable,True
+CT018,Telangana,True,primary,True
+CT019,Andhra Pradesh,True,serviceable,True
+CT019,Gujarat,True,primary,True
+CT019,Kerala,True,serviceable,True
+CT019,Punjab,True,serviceable,True
+CT019,Rajasthan,True,serviceable,True
+CT019,Tamil Nadu,True,primary,True
+CT019,Telangana,True,serviceable,True
+CT020,Andhra Pradesh,True,primary,True
+CT020,Gujarat,True,serviceable,True
+CT020,Kerala,True,serviceable,True
+CT020,Punjab,True,serviceable,True
+CT020,Rajasthan,True,primary,True
+CT020,Tamil Nadu,True,serviceable,True
+CT020,Telangana,True,serviceable,True
+CT021,Andhra Pradesh,True,serviceable,True
+CT021,Gujarat,True,serviceable,True
+CT021,Kerala,True,serviceable,True
+CT021,Punjab,True,primary,True
+CT021,Rajasthan,True,serviceable,True
+CT021,Tamil Nadu,True,serviceable,True
+CT021,Telangana,True,serviceable,True
+CT022,Andhra Pradesh,True,serviceable,True
+CT022,Gujarat,True,serviceable,True
+CT022,Kerala,True,primary,True
+CT022,Punjab,True,serviceable,True
+CT022,Rajasthan,True,serviceable,True
+CT022,Tamil Nadu,True,serviceable,True
+CT022,Telangana,True,primary,True
+CT023,Andhra Pradesh,True,serviceable,True
+CT023,Gujarat,True,primary,True
+CT023,Kerala,True,serviceable,True
+CT023,Punjab,True,serviceable,True
+CT023,Rajasthan,True,serviceable,True
+CT023,Tamil Nadu,True,primary,True
+CT023,Telangana,True,serviceable,True
+CT024,Andhra Pradesh,True,primary,True
+CT024,Gujarat,True,serviceable,True
+CT024,Kerala,True,serviceable,True
+CT024,Punjab,True,serviceable,True
+CT024,Rajasthan,True,primary,True
+CT024,Tamil Nadu,True,serviceable,True
+CT024,Telangana,True,serviceable,True
+CT025,Andhra Pradesh,True,serviceable,True
+CT025,Gujarat,True,serviceable,True
+CT025,Kerala,True,serviceable,True
+CT025,Punjab,True,primary,True
+CT025,Rajasthan,True,serviceable,True
+CT025,Tamil Nadu,True,serviceable,True
+CT025,Telangana,True,serviceable,True

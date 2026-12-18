@@ -1,0 +1,11 @@
+project_id,category_id,bom_line_count,eligible_contractors,grouped_supplier_requests_for_top_contractor,line_supplier_pairs,simulated
+PRJ001,CAT01,32,15,47,160,True
+PRJ002,CAT01,33,15,47,165,True
+PRJ003,CAT02,32,15,47,160,True
+PRJ004,CAT02,33,15,47,165,True
+PRJ005,CAT03,32,15,45,160,True
+PRJ006,CAT03,33,15,46,165,True
+PRJ007,CAT04,33,15,45,165,True
+PRJ008,CAT04,34,15,46,170,True
+PRJ009,CAT05,33,15,48,165,True
+PRJ010,CAT05,34,15,47,170,True
